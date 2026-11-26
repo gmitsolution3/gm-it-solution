@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import useLogout from "@/hooks/useLogout";
-import { useSession } from "@/lib/auth-context";
+import { authClient } from "@/lib/auth-client";
 import { getUserInitials } from "@/utils";
 import { Bell, Menu } from "lucide-react";
 import { useState } from "react";
@@ -25,7 +25,7 @@ import { useState } from "react";
 export function DashboardHeader() {
   const [isDark, setIsDark] = useState(false);
 
-  const { session } = useSession();
+  const { data: session } = authClient.useSession();
 
   const user = session?.user;
 
@@ -85,7 +85,7 @@ export function DashboardHeader() {
               className="relative flex items-center gap-2 px-2"
             >
               <Avatar className="h-8 w-8">
-                <AvatarImage src={user?.image} />
+                <AvatarImage src={user?.image ?? undefined} />
                 <AvatarFallback className="bg-primary text-primary-foreground text-xs">
                   {getUserInitials(user?.name || "")}
                 </AvatarFallback>

@@ -1,10 +1,6 @@
-// app/admin/users/page.tsx
 "use client";
 
-import { useState } from "react";
-import { useFetch } from "@/hooks/swr/useFetch";
-import { useDelete } from "@/hooks/swr/useDelete";
-import { axiosInstance } from "@/lib/axios";
+import { useCallback, useEffect, useState } from "react";
 import {
   Table,
   TableBody,
@@ -16,6 +12,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -32,168 +29,180 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import {
-  Eye,
-  MoreHorizontal,
+  Ban,
   Calendar,
-  Mail,
-  User,
-  Shield,
+  CheckCircle2,
   Crown,
+  Mail,
+  MoreHorizontal,
+  Search,
+  Shield,
   Trash2,
+  User,
 } from "lucide-react";
 import Swal from "sweetalert2";
 import TableLoader from "@/components/admin-dashboard/loaders/TableLoader";
-import { formatDate, getUserInitials } from "@/utils";
-// import ViewUserModal from "@/components/admin-dashboard/modals/ViewUserModal";
-// import EditUserModal from "@/components/admin-dashboard/modals/EditUserModal";
+import { authClient } from "@/lib/auth-client";
+import { formatDate, getUserInitials, notify } from "@/utils";
 
-interface IUser {
-  _id: string;
+interface AdminUser {
+  id: string;
   name: string;
   email: string;
   emailVerified: boolean;
-  image: string;
-  createdAt: string;
-  updatedAt: string;
-  role: 'user' | 'admin';
-};
+  image: string | null;
+  phone: string | null;
+  createdAt: string | null;
+  updatedAt: string | null;
+  role: "user" | "admin";
+  banned: boolean;
+  banReason: string | null;
+  banExpires: string | null;
+}
 
 export default function AdminUsersPage() {
-  const { data, isLoading, refetch } = useFetch<{ data: IUser[] }>(
-    "/users"
-  );
+  const { data: session } = authClient.useSession();
+  const currentUserId = session?.user?.id;
 
-  const { mutate: deleteUser, isLoading: isDeleting } = useDelete(
-    "/users",
-    {
-      revalidateKey: "/users",
+  const [users, setUsers] = useState<AdminUser[]>([]);
+  const [total, setTotal] = useState(0);
+  const [search, setSearch] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
+  const [isMutating, setIsMutating] = useState(false);
+
+  const fetchUsers = useCallback(async (query = "") => {
+    setIsLoading(true);
+    try {
+      const params = new URLSearchParams({ limit: "50", offset: "0" });
+      if (query.trim()) params.set("search", query.trim());
+
+      const res = await fetch(`/api/admin/users?${params.toString()}`, {
+        cache: "no-store",
+      });
+      const json = await res.json();
+
+      if (!res.ok) {
+        notify.error(json.message || "Failed to load users.");
+        return;
+      }
+
+      setUsers(json.users ?? []);
+      setTotal(json.total ?? 0);
+    } catch {
+      notify.error("Failed to load users.");
+    } finally {
+      setIsLoading(false);
     }
-  );
+  }, []);
 
-  const [isMakingAdmin, setIsMakingAdmin] = useState(false);
-  const users: IUser[] = data?.data || [];
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      void fetchUsers(search);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [search, fetchUsers]);
 
-  const [selectedUser, setSelectedUser] = useState<IUser | null>(
-    null,
-  );
-  const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [userToEdit, setUserToEdit] = useState<IUser | null>(null);
-
-  const handleViewUser = (item: IUser) => {
-    setSelectedUser(item);
-    setIsDetailModalOpen(true);
-  };
-
-  const handleEditUser = (item: IUser) => {
-    setUserToEdit(item);
-    setIsEditModalOpen(true);
-  };
-
-  const handleMakeAdmin = async (user: IUser) => {
-    Swal.fire({
+  const handleRoleChange = async (user: AdminUser) => {
+    const newRole = user.role === "admin" ? "user" : "admin";
+    const result = await Swal.fire({
       title: "Are you sure?",
-      text: `Make "${user.name}" an admin? They will have full access to the admin panel.`,
+      text:
+        newRole === "admin"
+          ? `Make "${user.name}" an admin? They will have full access to the admin panel.`
+          : `Remove admin privileges from "${user.name}"?`,
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#232156",
       cancelButtonColor: "#d33",
-      confirmButtonText: "Yes, make admin!",
-    }).then(async (result) => {
-      if (result.isConfirmed) {
-        setIsMakingAdmin(true);
-        try {
-          Swal.fire({
-            title: "Updating...",
-            text: "Please wait",
-            allowOutsideClick: false,
-            showConfirmButton: false,
-            willOpen: () => {
-              Swal.showLoading();
-            },
-          });
-
-          await axiosInstance.patch(
-            `/users/${user.email}/make-admin`,
-          );
-
-          Swal.fire({
-            title: "Success!",
-            text: `${user.name} is now an admin.`,
-            icon: "success",
-            timer: 2000,
-            showConfirmButton: false,
-          });
-
-          refetch();
-        } catch (error: any) {
-          Swal.fire({
-            title: "Error",
-            text:
-              error.response?.data?.message ||
-              "Failed to make user admin",
-            icon: "error",
-          });
-        } finally {
-          setIsMakingAdmin(false);
-        }
-      }
+      confirmButtonText:
+        newRole === "admin" ? "Yes, make admin!" : "Yes, remove admin!",
     });
+
+    if (!result.isConfirmed) return;
+
+    setIsMutating(true);
+    try {
+      const { error } = await authClient.admin.setRole({
+        userId: user.id,
+        role: newRole,
+      });
+
+      if (error) {
+        notify.error(error.message || "Failed to update user role.");
+        return;
+      }
+
+      notify.success(
+        `${user.name || user.email} is now ${newRole === "admin" ? "an admin" : "a user"}.`,
+      );
+      await fetchUsers(search);
+    } finally {
+      setIsMutating(false);
+    }
   };
 
-  const handleRemoveAdmin = async (user: IUser) => {
-    Swal.fire({
-      title: "Are you sure?",
-      text: `Remove admin privileges from "${user.name}"?`,
+  const handleBanToggle = async (user: AdminUser) => {
+    if (user.banned) {
+      const result = await Swal.fire({
+        title: "Unban user?",
+        text: `Restore account access for "${user.name}"?`,
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonColor: "#232156",
+        confirmButtonText: "Yes, unban",
+      });
+
+      if (!result.isConfirmed) return;
+
+      setIsMutating(true);
+      try {
+        const { error } = await authClient.admin.unbanUser({
+          userId: user.id,
+        });
+        if (error) {
+          notify.error(error.message || "Failed to unban user.");
+          return;
+        }
+        notify.success(`${user.name} has been unbanned.`);
+        await fetchUsers(search);
+      } finally {
+        setIsMutating(false);
+      }
+      return;
+    }
+
+    const result = await Swal.fire({
+      title: "Ban user?",
+      text: `Provide a reason for banning "${user.name}"`,
+      input: "text",
+      inputPlaceholder: "Reason for ban (optional)",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#232156",
-      cancelButtonColor: "#d33",
-      confirmButtonText: "Yes, remove admin!",
-    }).then(async (result) => {
-      if (result.isConfirmed) {
-        setIsMakingAdmin(true);
-        try {
-          Swal.fire({
-            title: "Updating...",
-            text: "Please wait",
-            allowOutsideClick: false,
-            showConfirmButton: false,
-            willOpen: () => {
-              Swal.showLoading();
-            },
-          });
-
-          await axiosInstance.patch(
-            `/users/${user.email}/remove-admin`,
-          );
-
-          Swal.fire({
-            title: "Success!",
-            text: `Admin privileges removed from ${user.name}.`,
-            icon: "success",
-            timer: 2000,
-            showConfirmButton: false,
-          });
-
-          refetch();
-        } catch (error: any) {
-          Swal.fire({
-            title: "Error",
-            text:
-              error.response?.data?.message ||
-              "Failed to remove admin privileges",
-            icon: "error",
-          });
-        } finally {
-          setIsMakingAdmin(false);
-        }
-      }
+      confirmButtonColor: "#d33",
+      confirmButtonText: "Ban user",
     });
+
+    if (!result.isConfirmed) return;
+
+    setIsMutating(true);
+    try {
+      const { error } = await authClient.admin.banUser({
+        userId: user.id,
+        banReason: result.value || "Violation of terms",
+      });
+      if (error) {
+        notify.error(error.message || "Failed to ban user.");
+        return;
+      }
+      notify.success(`${user.name} has been banned.`);
+      await fetchUsers(search);
+    } finally {
+      setIsMutating(false);
+    }
   };
 
-  const handleDelete = (user: IUser) => {
-    Swal.fire({
+  const handleDelete = async (user: AdminUser) => {
+    const result = await Swal.fire({
       title: "Are you sure?",
       text: `You won't be able to revert deleting "${user.name}"!`,
       icon: "warning",
@@ -201,61 +210,33 @@ export default function AdminUsersPage() {
       confirmButtonColor: "#232156",
       cancelButtonColor: "#d33",
       confirmButtonText: "Yes, delete it!",
-    }).then(async (result) => {
-      if (result.isConfirmed) {
-        try {
-          Swal.fire({
-            title: "Deleting...",
-            text: "Please wait",
-            allowOutsideClick: false,
-            showConfirmButton: false,
-            willOpen: () => {
-              Swal.showLoading();
-            },
-          });
-
-          await deleteUser(user.email);
-
-          Swal.fire({
-            title: "Deleted!",
-            text: "User has been deleted successfully.",
-            icon: "success",
-            timer: 2000,
-            showConfirmButton: false,
-          });
-
-          refetch();
-        } catch (error: any) {
-          Swal.fire({
-            title: "Error",
-            text:
-              error.response?.data?.message ||
-              "Failed to delete user",
-            icon: "error",
-          });
-        }
-      }
     });
-  };
 
-  // Get role badge color
-  const getRoleBadgeVariant = (role: string) => {
-    switch (role?.toLowerCase()) {
-      case "admin":
-        return "default";
-      case "user":
-        return "secondary";
-      default:
-        return "outline";
+    if (!result.isConfirmed) return;
+
+    setIsMutating(true);
+    try {
+      const { error } = await authClient.admin.removeUser({
+        userId: user.id,
+      });
+
+      if (error) {
+        notify.error(error.message || "Failed to delete user.");
+        return;
+      }
+
+      notify.success("User deleted successfully.");
+      await fetchUsers(search);
+    } finally {
+      setIsMutating(false);
     }
   };
 
-  // Define table columns
-  const columns: ColumnDef<IUser>[] = [
+  const columns: ColumnDef<AdminUser>[] = [
     {
-      accessorKey: "userName",
+      accessorKey: "name",
       header: "User",
-      size: 250,
+      size: 260,
       cell: ({ row }) => (
         <div className="flex items-center gap-3">
           <Avatar className="h-10 w-10 border-2 border-muted">
@@ -264,11 +245,9 @@ export default function AdminUsersPage() {
             </AvatarFallback>
           </Avatar>
           <div className="min-w-0">
-            <div className="font-semibold truncate">
-              {row.original.name}
-            </div>
+            <div className="font-semibold truncate">{row.original.name}</div>
             <div className="text-xs text-muted-foreground truncate flex items-center gap-1 mt-0.5">
-              <Mail className="h-3 w-3 flex-shrink-0" />
+              <Mail className="h-3 w-3 shrink-0" />
               {row.original.email}
             </div>
           </div>
@@ -277,19 +256,22 @@ export default function AdminUsersPage() {
     },
     {
       accessorKey: "role",
-      header: "Role",
-      size: 100,
+      header: "Role & Status",
+      size: 160,
       cell: ({ row }) => (
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {row.original.role === "admin" && (
             <Crown className="h-3.5 w-3.5 text-yellow-500" />
           )}
           <Badge
-            variant={getRoleBadgeVariant(row.original.role)}
+            variant={row.original.role === "admin" ? "default" : "secondary"}
             className="capitalize"
           >
             {row.original.role}
           </Badge>
+          {row.original.banned && (
+            <Badge variant="destructive">Banned</Badge>
+          )}
         </div>
       ),
     },
@@ -299,33 +281,29 @@ export default function AdminUsersPage() {
       size: 150,
       cell: ({ row }) => (
         <div className="flex items-center gap-1.5 text-sm">
-          <Calendar className="h-3.5 w-3.5 text-muted-foreground flex-shrink-0" />
-          <span>{formatDate(row.getValue("createdAt"))}</span>
+          <Calendar className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+          <span>
+            {row.original.createdAt
+              ? formatDate(row.original.createdAt)
+              : "N/A"}
+          </span>
         </div>
       ),
     },
     {
       id: "actions",
       header: "",
-      size: 100,
-      cell: ({ row }) => (
-        <div className="flex items-center gap-1">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-8 w-8 hover:text-white"
-            onClick={() => handleViewUser(row.original)}
-            disabled={isDeleting || isMakingAdmin}
-          >
-            <Eye className="h-4 w-4" />
-          </Button>
+      size: 80,
+      cell: ({ row }) => {
+        const isCurrentUser = row.original.id === currentUserId;
+        return (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-8 w-8 hover:text-white"
-                disabled={isDeleting || isMakingAdmin}
+                className="h-8 w-8"
+                disabled={isMutating}
               >
                 <MoreHorizontal className="h-4 w-4" />
               </Button>
@@ -333,47 +311,54 @@ export default function AdminUsersPage() {
             <DropdownMenuContent align="end" className="w-48">
               <DropdownMenuLabel>Actions</DropdownMenuLabel>
               <DropdownMenuSeparator />
+
               <DropdownMenuItem
-                onSelect={() => handleViewUser(row.original)}
+                onSelect={() => void handleRoleChange(row.original)}
+                disabled={isMutating || isCurrentUser}
               >
-                <Eye className="h-4 w-4 mr-2" />
-                View details
+                {row.original.role === "user" ? (
+                  <>
+                    <Crown className="h-4 w-4 mr-2" />
+                    Make Admin
+                  </>
+                ) : (
+                  <>
+                    <Shield className="h-4 w-4 mr-2" />
+                    Remove Admin
+                  </>
+                )}
               </DropdownMenuItem>
 
-              {/* Role management options */}
-              {row.original.role === "user" ? (
-                <DropdownMenuItem
-                  onSelect={() => handleMakeAdmin(row.original)}
-                  className="text-primary"
-                  disabled={isMakingAdmin}
-                >
-                  <Crown className="h-4 w-4 mr-2" />
-                  Make Admin
-                </DropdownMenuItem>
-              ) : (
-                <DropdownMenuItem
-                  onSelect={() => handleRemoveAdmin(row.original)}
-                  className="text-yellow-600"
-                  disabled={isMakingAdmin}
-                >
-                  <Shield className="h-4 w-4 mr-2" />
-                  Remove Admin
-                </DropdownMenuItem>
-              )}
+              <DropdownMenuItem
+                onSelect={() => void handleBanToggle(row.original)}
+                disabled={isMutating || isCurrentUser}
+              >
+                {row.original.banned ? (
+                  <>
+                    <CheckCircle2 className="h-4 w-4 mr-2" />
+                    Unban User
+                  </>
+                ) : (
+                  <>
+                    <Ban className="h-4 w-4 mr-2" />
+                    Ban User
+                  </>
+                )}
+              </DropdownMenuItem>
 
               <DropdownMenuSeparator />
               <DropdownMenuItem
-                onClick={() => handleDelete(row.original)}
+                onSelect={() => void handleDelete(row.original)}
                 className="text-destructive"
-                disabled={isDeleting || isMakingAdmin}
+                disabled={isMutating || isCurrentUser}
               >
                 <Trash2 className="h-4 w-4 mr-2" />
                 Delete user
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-        </div>
-      ),
+        );
+      },
     },
   ];
 
@@ -383,31 +368,36 @@ export default function AdminUsersPage() {
     getCoreRowModel: getCoreRowModel(),
   });
 
-  if (isLoading) {
-    return <TableLoader />;
-  }
-
   return (
-    <>
-      <section className="container mx-auto px-5 lg:px-0 py-8">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
-          <div>
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
-              Users
-            </h1>
-            <p className="text-sm text-muted-foreground mt-1.5">
-              Manage your registered users and their roles
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <Badge variant="outline" className="px-3 py-1 text-base">
-              Total: {users.length} users
-            </Badge>
-          </div>
+    <section className="container mx-auto px-5 lg:px-0 py-8">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+        <div>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
+            Users
+          </h1>
+          <p className="text-sm text-muted-foreground mt-1.5">
+            Manage registered users, roles, and account status
+          </p>
         </div>
+        <div className="flex items-center gap-3 w-full sm:w-auto">
+          <div className="relative flex-1 sm:w-64">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search by name or email..."
+              className="pl-9"
+            />
+          </div>
+          <Badge variant="outline" className="px-3 py-1.5 text-sm shrink-0">
+            Total: {total}
+          </Badge>
+        </div>
+      </div>
 
-        {/* Table */}
+      {isLoading ? (
+        <TableLoader />
+      ) : (
         <Card className="overflow-hidden border shadow-sm p-0">
           <div className="overflow-x-auto">
             <Table className="table-fixed w-full">
@@ -439,8 +429,7 @@ export default function AdminUsersPage() {
                   table.getRowModel().rows.map((row) => (
                     <TableRow
                       key={row.id}
-                      data-state={row.getIsSelected() && "selected"}
-                      className="hover:bg-muted/50 transition-colors group border-b last:border-0"
+                      className="hover:bg-muted/50 transition-colors border-b last:border-0"
                     >
                       {row.getVisibleCells().map((cell) => (
                         <TableCell
@@ -482,25 +471,7 @@ export default function AdminUsersPage() {
             </Table>
           </div>
         </Card>
-      </section>
-
-      {/* Modals - commented until conversion */}
-      {/* {isDetailModalOpen && selectedUser && (
-        <ViewUserModal
-          isModalOpen={isDetailModalOpen}
-          setIsModalOpen={setIsDetailModalOpen}
-          selectedUser={selectedUser}
-        />
       )}
-
-      {isEditModalOpen && userToEdit && (
-        <EditUserModal
-          isModalOpen={isEditModalOpen}
-          setIsModalOpen={setIsEditModalOpen}
-          userData={userToEdit}
-          onSuccess={refetch}
-        />
-      )} */}
-    </>
+    </section>
   );
 }

@@ -1,14 +1,14 @@
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { DashboardSidebar } from "@/layout/admin/DashboardSidebar";
 import { DashboardHeader } from "@/layout/admin/DashboardHeader";
-import { requireAuth } from "@/lib/requireAuth";
+import { requireRole } from "@/lib/auth-guards";
 
 export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  await requireAuth(["admin"]);
+  await requireRole("admin", "/admin-dashboard");
 
   return (
     <SidebarProvider>

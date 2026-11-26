@@ -20,7 +20,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import useLogout from "@/hooks/useLogout";
-import { useSession } from "@/lib/auth-context";
+import { authClient } from "@/lib/auth-client";
 import { getUserInitials } from "@/utils";
 import { LogOut } from "lucide-react";
 import Image from "next/image";
@@ -34,7 +34,7 @@ export function DashboardSidebar() {
   const { state } = useSidebar();
   const isCollapsed = state === "collapsed";
 
-  const { session } = useSession();
+  const { data: session } = authClient.useSession();
 
   const user = session?.user;
 
@@ -114,7 +114,7 @@ export function DashboardSidebar() {
       <SidebarFooter className="border-t p-4">
         <div className="flex items-center gap-3">
           <Avatar className="h-10 w-10 shrink-0">
-            <AvatarImage src={user?.image} />
+            <AvatarImage src={user?.image ?? undefined} />
             <AvatarFallback className="bg-primary text-primary-foreground">
               {getUserInitials(user?.name || "")}
             </AvatarFallback>

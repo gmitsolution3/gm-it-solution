@@ -1,4 +1,5 @@
 import axios from "axios";
+import { authClient } from "@/lib/auth-client";
 
 const baseUrl =
   process.env.NODE_ENV === "development"
@@ -10,10 +11,29 @@ const axiosInstance = axios.create({
   withCredentials: true,
 });
 
+axiosInstance.interceptors.request.use(async (config) => {
+  try {
+    const { data: session } = await authClient.getSession();
+    const token = session?.session?.token;
+
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+  } catch {
+    // Proceed without Authorization header if session lookup fails
+  }
+
+  return config;
+});
+
 axiosInstance.interceptors.response.use(
   (res) => res,
-  (error) => {
-    return Promise.reject(error.response.data);
+  (error: unknown) => {
+    if (axios.isAxiosError(error)) {
+      return Promise.reject(error.response?.data ?? error);
+    }
+
+    return Promise.reject(error);
   },
 );
 
