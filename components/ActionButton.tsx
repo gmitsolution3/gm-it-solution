@@ -21,9 +21,9 @@ const variantStyles: Record<
 > = {
   filled: {
     button:
-      "bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]",
-    icon: "bg-[var(--hl)] text-[var(--hl-ink)]",
-    fill: "bg-[var(--primary-soft)]",
+      "bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] hover:shadow-[0_12px_28px_-12px_rgba(34,158,218,0.55)]",
+    icon: "bg-[var(--hl)] text-[var(--hl-ink)] transition-colors duration-[350ms] ease-[var(--ease)] group-hover:bg-[var(--primary)]",
+    fill: "bg-[var(--hl)]",
   },
   outline: {
     button:
@@ -123,7 +123,7 @@ export function ActionButton({
       aria-hidden="true"
       style={{ left: coords.x, top: coords.y }}
       className={cn(
-        "pointer-events-none absolute z-0 aspect-square w-[260%] -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-500 ease-[var(--ease)]",
+        "pointer-events-none absolute z-0 aspect-square w-[260%] -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-[750ms] ease-[var(--ease)]",
         styles.fill,
         fillClassName,
         isHovered ? "scale-100" : "scale-0",
