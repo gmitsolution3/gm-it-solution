@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
+import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -68,25 +69,43 @@ const HeaderComponent = () => {
           aria-label="Main navigation"
         >
           <ul className="flex items-center gap-[2px] p-[5px] border border-[var(--line)] rounded-full bg-[var(--glass)] backdrop-blur-[14px] max-[1199.98px]:flex-col max-[1199.98px]:items-stretch max-[1199.98px]:p-[10px] max-[1199.98px]:rounded-[var(--radius-lg)] max-[1199.98px]:bg-[var(--card)] max-[1199.98px]:shadow-[var(--shadow)]">
-            {navLinks.map((link) => (
-              <li key={link.path}>
-                <Link
-                  href={link.path}
-                  className={`inline-flex items-center gap-[3px] px-3 py-[9px] rounded-full text-[0.9rem] font-medium transition-colors hover:bg-[var(--card-2)] hover:text-[var(--heading)] max-[1199.98px]:px-4 max-[1199.98px]:py-3 max-[1199.98px]:text-base ${
-                    pathname === link.path
-                      ? "bg-[var(--card-2)] text-[var(--heading)]"
-                      : "text-[var(--text)]"
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              </li>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = pathname === link.path;
+              return (
+                <li key={link.path}>
+                  <Link
+                    href={link.path}
+                    className={`relative inline-flex max-[1199.98px]:w-full items-center gap-[3px] px-3 py-[9px] rounded-full text-[0.9rem] font-medium transition-colors max-[1199.98px]:px-4 max-[1199.98px]:py-3 max-[1199.98px]:text-base ${
+                      isActive
+                        ? "text-white"
+                        : "text-[var(--text)] hover:bg-[var(--card-2)] hover:text-[var(--heading)]"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="header-active-pill"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 32,
+                        }}
+                        className="absolute inset-0 z-0 rounded-full bg-[var(--primary)]"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10">{link.name}</span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
         <div className="flex items-center gap-[10px]">
-          <ActionButton href="/contact" className="max-[1199.98px]:hidden">
+          <ActionButton
+            href="/contact"
+            className="max-[1199.98px]:hidden"
+          >
             Book a Free Call
           </ActionButton>
           <button
