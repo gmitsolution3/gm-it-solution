@@ -1,6 +1,12 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useSpring,
+} from "motion/react";
 import Link from "next/link";
 import * as React from "react";
 
@@ -21,9 +27,9 @@ const variantStyles: Record<
   },
   outline: {
     button:
-      "border-[var(--line-strong)] bg-transparent text-[var(--heading)] hover:bg-transparent hover:text-[var(--heading)]",
-    icon: "bg-[var(--card-2)] text-[var(--heading)]",
-    fill: "bg-[var(--card-2)]",
+      "border-[var(--line-strong)] bg-transparent text-[var(--heading)] hover:border-[var(--primary)] hover:bg-transparent hover:text-white",
+    icon: "bg-[var(--card-2)] text-[var(--heading)] transition-colors duration-[350ms] ease-[var(--ease)] group-hover:bg-[var(--hl)] group-hover:text-[var(--hl-ink)]",
+    fill: "bg-[var(--primary)]",
   },
   ink: {
     button:
@@ -34,10 +40,10 @@ const variantStyles: Record<
 };
 
 const baseButtonClasses =
-  "group relative inline-flex h-auto items-center gap-[14px] rounded-full border border-transparent py-[7px] pr-[7px] pl-[26px] font-[family-name:var(--heading-font)] text-[0.95rem] leading-none font-semibold whitespace-nowrap cursor-pointer overflow-hidden transition-[box-shadow,border-color] duration-[350ms] ease-[var(--ease)] active:translate-y-0";
+  "group relative inline-flex h-auto items-center gap-[14px] rounded-full border border-transparent py-[7px] pr-[7px] pl-[26px] font-[family-name:var(--heading-font)] text-[0.95rem] leading-none font-semibold whitespace-nowrap cursor-pointer overflow-hidden transition-[color,box-shadow,border-color] duration-[350ms] ease-[var(--ease)] active:translate-y-0";
 
 const baseIconClasses =
-  "relative z-10 grid size-[42px] shrink-0 place-items-center rounded-full text-[1.15rem] transition-transform duration-[400ms] ease-[var(--ease)] group-hover:-rotate-45";
+  "relative z-10 grid size-[42px] shrink-0 place-items-center overflow-hidden rounded-full text-[1.15rem]";
 
 export interface ActionButtonBaseProps {
   children: React.ReactNode;
@@ -73,12 +79,40 @@ export function ActionButton({
   const [coords, setCoords] = React.useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = React.useState(false);
 
+  const magX = useMotionValue(0);
+  const magY = useMotionValue(0);
+  const springX = useSpring(magX, { stiffness: 260, damping: 20, mass: 0.4 });
+  const springY = useSpring(magY, { stiffness: 260, damping: 20, mass: 0.4 });
+
+  const spotX = useMotionValue(0);
+  const spotY = useMotionValue(0);
+  const spotlightColor =
+    variant === "outline"
+      ? "rgba(34, 158, 218, 0.22)"
+      : "rgba(255, 255, 255, 0.18)";
+  const spotlightBg = useMotionTemplate`radial-gradient(120px circle at ${spotX}px ${spotY}px, ${spotlightColor}, transparent 70%)`;
+
   const updateCoords = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     setCoords({
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
     });
+  };
+
+  const updateMagnet = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    spotX.set(x);
+    spotY.set(y);
+    magX.set((x / rect.width - 0.5) * 10);
+    magY.set((y / rect.height - 0.5) * 8);
+  };
+
+  const resetMagnet = () => {
+    magX.set(0);
+    magY.set(0);
   };
 
   const styles = variantStyles[variant];
@@ -97,16 +131,32 @@ export function ActionButton({
     />
   );
 
+  const iconContent = icon ?? <ArrowUpRight className="w-4 h-4" />;
+
   const contentNodes = (
     <>
       {fillNode}
+      <motion.span
+        aria-hidden="true"
+        style={{ background: spotlightBg }}
+        className={cn(
+          "pointer-events-none absolute inset-0 z-[1] rounded-full transition-opacity duration-300",
+          isHovered ? "opacity-100" : "opacity-0",
+        )}
+      />
       <span className="relative z-10">{children}</span>
-      <span
+      <motion.span
+        style={{ x: springX, y: springY }}
         className={cn(baseIconClasses, styles.icon, iconClassName)}
         aria-hidden="true"
       >
-        {icon ?? <ArrowUpRight className="w-4 h-4" />}
-      </span>
+        <span className="grid place-items-center transition-transform duration-[400ms] ease-[var(--ease)] group-hover:translate-x-8 group-hover:-translate-y-8">
+          {iconContent}
+        </span>
+        <span className="absolute inset-0 grid place-items-center -translate-x-8 translate-y-8 transition-transform duration-[400ms] ease-[var(--ease)] group-hover:translate-x-0 group-hover:translate-y-0">
+          {iconContent}
+        </span>
+      </motion.span>
     </>
   );
 
@@ -116,18 +166,26 @@ export function ActionButton({
       target,
       rel,
       onMouseEnter,
+      onMouseMove,
       onMouseLeave,
       ...anchorProps
     } = props;
 
     const handleMouseEnter: React.MouseEventHandler<HTMLAnchorElement> = (e) => {
       updateCoords(e);
+      updateMagnet(e);
       setIsHovered(true);
       onMouseEnter?.(e);
     };
 
+    const handleMouseMove: React.MouseEventHandler<HTMLAnchorElement> = (e) => {
+      updateMagnet(e);
+      onMouseMove?.(e);
+    };
+
     const handleMouseLeave: React.MouseEventHandler<HTMLAnchorElement> = (e) => {
       updateCoords(e);
+      resetMagnet();
       setIsHovered(false);
       onMouseLeave?.(e);
     };
@@ -147,6 +205,7 @@ export function ActionButton({
             target={target}
             rel={rel}
             onMouseEnter={handleMouseEnter}
+            onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             {...anchorProps}
           >
@@ -161,6 +220,7 @@ export function ActionButton({
         <Link
           href={href}
           onMouseEnter={handleMouseEnter}
+          onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
           {...anchorProps}
         >
@@ -173,18 +233,26 @@ export function ActionButton({
   const {
     type = "button",
     onMouseEnter,
+    onMouseMove,
     onMouseLeave,
     ...buttonProps
   } = props as Omit<ActionButtonAsButtonProps, keyof ActionButtonBaseProps>;
 
   const handleMouseEnter: React.MouseEventHandler<HTMLButtonElement> = (e) => {
     updateCoords(e);
+    updateMagnet(e);
     setIsHovered(true);
     onMouseEnter?.(e);
   };
 
+  const handleMouseMove: React.MouseEventHandler<HTMLButtonElement> = (e) => {
+    updateMagnet(e);
+    onMouseMove?.(e);
+  };
+
   const handleMouseLeave: React.MouseEventHandler<HTMLButtonElement> = (e) => {
     updateCoords(e);
+    resetMagnet();
     setIsHovered(false);
     onMouseLeave?.(e);
   };
@@ -193,6 +261,7 @@ export function ActionButton({
     <Button
       type={type}
       onMouseEnter={handleMouseEnter}
+      onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       {...buttonProps}
       variant="ghost"
