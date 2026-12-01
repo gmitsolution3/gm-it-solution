@@ -1,151 +1,131 @@
-"use client";
-
-import { memo } from "react";
-
 import Link from "next/link";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  FileText,
+  MessageCircle,
+  Sparkles,
+} from "lucide-react";
 
-import { motion } from "framer-motion";
-
-import { ArrowRight, MessageCircle } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
-
-const stats = [
-  {
-    value: "100+",
-    label: "Projects Completed",
-  },
-  {
-    value: "50+",
-    label: "Happy Clients",
-  },
-  {
-    value: "5+",
-    label: "Years Experience",
-  },
-];
-
-const CTAComponent = () => {
+export default function CTA() {
   return (
-    <section className="py-16 sm:py-20 md:py-24 relative overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/10" />
+    <section className="cta">
+      <span className="cta__word" aria-hidden="true">
+        GM IT
+      </span>
 
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] sm:w-[600px] md:w-[800px] h-[200px] sm:h-[300px] md:h-[400px] bg-primary/20 rounded-full blur-[60px] sm:blur-[80px] md:blur-[120px]" />
+      {/* Left Column: Headline & Actions */}
+      <div className="reveal">
+        <span className="eyebrow">
+          <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+          Ready when you are
+        </span>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 24,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="max-w-3xl mx-auto text-center space-y-6 sm:space-y-7 md:space-y-8"
-        >
-          {/* Heading */}
-          <div className="space-y-3 sm:space-y-4">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight px-4 sm:px-0">
-              Ready to build something{" "}
-              <span className="gradient-text block sm:inline">
-                amazing?
-              </span>
-            </h2>
+        <h2>
+          Ready to build something{" "}
+          <span className="serif">that scales?</span>
+        </h2>
 
-            <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto leading-relaxed px-6 sm:px-8 md:px-0">
-              Let's turn your ideas into reality. Get a free
-              consultation today.
-            </p>
-          </div>
+        <p>
+          Book a free 30-minute strategy call. We&apos;ll review your goals,
+          map a clean technical plan, and give you an honest timeline.
+        </p>
 
-          {/* Actions */}
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center px-4 sm:px-0">
-            <Button
-              variant="hero"
-              size="lg"
-              asChild
-              className="rounded-none text-white w-full sm:w-auto"
-            >
-              <Link
-                href="/contact"
-                className="flex items-center justify-center"
-              >
-                Start Your Project
-                <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-2" />
-              </Link>
-            </Button>
+        <div className="cta__actions">
+          <Link href="/contact" className="btn-x">
+            Start Your Project
+            <span className="btn-x__icon" aria-hidden="true">
+              <ArrowUpRight className="w-4 h-4" />
+            </span>
+          </Link>
 
-            <Button
-              variant="hero-outline"
-              size="lg"
-              asChild
-              className="rounded-none w-full sm:w-auto"
-            >
-              <a
-                href="https://wa.me/15551234567"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center"
-              >
-                <MessageCircle className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
-                Chat on WhatsApp
-              </a>
-            </Button>
-          </div>
-
-          {/* Stats */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{
-              opacity: 1,
+          <a
+            href="https://wa.me/8801898796506"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-x btn-x--ghost"
+            style={{
+              background: "rgba(255,255,255,0.14)",
+              color: "#FFFFFF",
+              borderColor: "rgba(255,255,255,0.35)",
             }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.5,
-              delay: 0.15,
-            }}
-            className="pt-4 sm:pt-6 md:pt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 md:gap-10 max-w-sm sm:max-w-none mx-auto"
           >
-            {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="flex flex-col items-center bg-background/50 backdrop-blur-sm p-4 sm:p-0 sm:bg-transparent sm:backdrop-blur-none rounded-lg sm:rounded-none border border-border/50 sm:border-none"
-              >
-                <span className="text-xl sm:text-2xl md:text-2xl font-bold text-foreground">
-                  {stat.value}
-                </span>
+            Chat on WhatsApp
+            <span className="btn-x__icon" aria-hidden="true">
+              <MessageCircle className="w-4 h-4" />
+            </span>
+          </a>
+        </div>
 
-                <span className="text-xs sm:text-xs md:text-sm text-muted-foreground mt-0.5 sm:mt-1">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
-          </motion.div>
+        <ul className="cta__perks">
+          <li>
+            <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+            Free 30-min consultation
+          </li>
+          <li>
+            <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+            Clear milestones
+          </li>
+          <li>
+            <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+            100+ projects shipped
+          </li>
+        </ul>
+      </div>
 
-          {/* Mobile Trust Badge */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{
-              opacity: 1,
-            }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.5,
-              delay: 0.2,
-            }}
-            className="text-xs text-muted-foreground/60 block sm:hidden mt-4"
-          >
-            Trusted by 50+ businesses worldwide
-          </motion.p>
-        </motion.div>
+      {/* Right Column: Free Strategy Call Card */}
+      <div className="cta__book reveal d-1">
+        <div className="cta__book-head">
+          <span className="person__av av-a" aria-hidden="true">
+            GM
+          </span>
+          <div>
+            <b>Free 30-min Strategy Call</b>
+            <span>With our senior engineering lead</span>
+          </div>
+        </div>
+
+        <span className="cta__label">What happens on your call</span>
+
+        <ol className="cta__agenda">
+          <li>
+            <span className="cta__time">0–10m</span>
+            <div>
+              <b>Goals &amp; Bottlenecks</b>
+              <span>We review your product idea or current system.</span>
+            </div>
+          </li>
+          <li>
+            <span className="cta__time">10–20m</span>
+            <div>
+              <b>Architecture &amp; Stack</b>
+              <span>We map the cleanest, fastest way to build it.</span>
+            </div>
+          </li>
+          <li>
+            <span className="cta__time">20–30m</span>
+            <div>
+              <b>Timeline &amp; Estimate</b>
+              <span>You leave with a concrete plan—zero pressure.</span>
+            </div>
+          </li>
+        </ol>
+
+        <div className="cta__gift">
+          <span className="ico ico--grad" aria-hidden="true">
+            <FileText className="w-5 h-5" />
+          </span>
+          <div>
+            <b>Free Technical Roadmap</b>
+            <span>Sent to your inbox right after the call</span>
+          </div>
+        </div>
+
+        <div className="cta__avail">
+          <span className="dot" aria-hidden="true" />
+          Accepting new projects this week
+        </div>
       </div>
     </section>
   );
-};
-
-const CTA = memo(CTAComponent);
-export default CTA;
+}

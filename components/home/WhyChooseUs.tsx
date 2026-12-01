@@ -1,123 +1,144 @@
-"use client";
-import { motion } from "framer-motion";
 import {
-  Award,
+  ArrowRight,
   Clock,
-  Shield,
-  Target,
-  Users,
+  Code2,
+  Scale,
+  ShieldCheck,
+  Sparkles,
   Zap,
 } from "lucide-react";
-import Link from "next/link";
-
-const features = [
-  {
-    icon: Award,
-    title: "Actually experienced people",
-    description:
-      "No junior devs learning on your project. Just senior folks who've built stuff like this before.",
-  },
-  {
-    icon: Clock,
-    title: "We show up on time",
-    description:
-      "Deadlines matter. We respect yours like we'd want you to respect ours.",
-  },
-  {
-    icon: Target,
-    title: "Built for your bottom line",
-    description:
-      "Pretty designs don't pay the bills. We build stuff that actually moves the needle.",
-  },
-  {
-    icon: Users,
-    title: "We don't ghost you",
-    description:
-      "Got a problem at 2 AM? We're here. Well, maybe not at 2 AM, but you get the point.",
-  },
-  {
-    icon: Zap,
-    title: "Tech that won't embarrass you",
-    description:
-      "No legacy spaghetti. Just clean, modern code that'll age better than your competitors'.",
-  },
-  {
-    icon: Shield,
-    title: "Serious about security",
-    description:
-      "Because getting hacked sucks. We make sure it doesn't happen to you.",
-  },
-];
 
 export default function WhyChooseUs() {
   return (
-    <section className="py-24 relative overflow-hidden bg-muted/20">
-      {/* Simple background - nothing fancy */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent" />
-
-      <div className="container mx-auto px-4 lg:px-8 relative">
-        {/* The header - keeping it real */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-sm uppercase tracking-widest text-primary font-medium">
-            Here's the deal
-          </span>
-
-          <h2 className="text-3xl md:text-4xl font-bold mt-4 mb-4">
-            Why Choose Us?
-          </h2>
-
-          <p className="text-base text-muted-foreground">
-            Look, there are a lot of agencies out there. Here's why
-            people stick with us.
+    <section className="sec" id="compare">
+      <div className="wrap">
+        <div className="sec-head">
+          <div className="reveal">
+            <span className="eyebrow">
+              <Scale className="w-3.5 h-3.5" aria-hidden="true" />
+              Typical Agencies vs. GM IT Solution
+            </span>
+            <h2>
+              Why teams switch to{" "}
+              <span className="serif grad-text">GM IT Solution</span>
+            </h2>
+          </div>
+          <p className="reveal d-1">
+            Skip the agency guesswork, junior handoffs, and missed deadlines.
+            Work with senior engineers who ship on schedule.
           </p>
         </div>
 
-        {/* The good stuff */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {features.map((feature, index) => {
-            const Icon = feature.icon;
+        <div className="cover reveal">
+          <div className="cover__head">
+            <h3>Project delivery cadence, week by week</h3>
+            <div className="cover__legend" aria-hidden="true">
+              <span>
+                <i className="is-on" />
+                Active shipping
+              </span>
+              <span>
+                <i className="is-miss" />
+                Agency bottleneck
+              </span>
+            </div>
+          </div>
 
-            return (
-              <div key={feature.title} className="group relative">
-                <motion.div
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.2 }}
-                  className="relative p-8 bg-background rounded-none border border-border hover:border-primary/20 transition-all hover:shadow-md"
-                >
-                  {/* Icon */}
-                  <div className="w-12 h-12 rounded-none bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/20 transition-colors">
-                    <Icon className="w-6 h-6 text-primary" />
-                  </div>
+          <div className="cover__row">
+            <span className="cover__who">
+              <span className="person__av av-d" aria-hidden="true">
+                TA
+              </span>
+              Typical agency
+            </span>
+            <div className="cover__bar">
+              <span className="cover__seg cover__seg--am" />
+              <span className="cover__seg cover__seg--pm" />
+              <span className="cover__miss cover__miss--1" />
+              <span className="cover__miss cover__miss--2" />
+              <span className="cover__miss cover__miss--3" />
+              <span className="cover__miss cover__miss--4" />
+            </div>
+            <b className="cover__total">Delayed</b>
+          </div>
 
-                  {/* Content */}
-                  <h3 className="text-xl font-semibold mb-3">
-                    {feature.title}
-                  </h3>
+          <div className="cover__row cover__row--ai">
+            <span className="cover__who">
+              <span className="cover__ai" aria-hidden="true">
+                <Sparkles className="w-4 h-4" />
+              </span>
+              GM IT Solution
+            </span>
+            <div className="cover__bar">
+              <span className="cover__seg cover__seg--all">
+                <span>Weekly demos · Zero radio silence</span>
+              </span>
+            </div>
+            <b className="cover__total">On time</b>
+          </div>
 
-                  <p className="text-muted-foreground leading-relaxed">
-                    {feature.description}
-                  </p>
-
-                  {/* Tiny detail */}
-                  <div className="absolute top-4 right-4 text-4xl text-primary/5 font-bold">
-                    {(index + 1).toString().padStart(2, "0")}
-                  </div>
-                </motion.div>
-              </div>
-            );
-          })}
+          <div className="cover__axis" aria-hidden="true">
+            <span>Week 1</span>
+            <span>Week 2</span>
+            <span>Week 4</span>
+            <span>Week 6</span>
+            <span>Launch</span>
+          </div>
         </div>
 
-        {/* Footer */}
-        <p className="text-center text-sm text-muted-foreground mt-12">
-          Still reading?{" "}
-          <Link
-            href="/contact"
-            className="text-primary hover:text-primary/80 font-medium underline-offset-2 hover:underline"
-          >
-            Let's talk
-          </Link>
-        </p>
+        <div className="duel">
+          <article className="duel__item reveal">
+            <span className="duel__label">
+              <Clock className="w-4 h-4" aria-hidden="true" />
+              Response time
+            </span>
+            <div className="duel__vals">
+              <s>2–5 days</s>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <b>&lt;2 hrs</b>
+            </div>
+            <p>Direct Slack &amp; WhatsApp access to the engineers building your product.</p>
+          </article>
+
+          <article className="duel__item reveal d-1">
+            <span className="duel__label">
+              <Zap className="w-4 h-4" aria-hidden="true" />
+              MVP launch
+            </span>
+            <div className="duel__vals">
+              <s>6 mos</s>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <b>4–6 wks</b>
+            </div>
+            <p>Focused weekly sprints that put real software in users&apos; hands fast.</p>
+          </article>
+
+          <article className="duel__item reveal d-2">
+            <span className="duel__label">
+              <Code2 className="w-4 h-4" aria-hidden="true" />
+              Codebase
+            </span>
+            <div className="duel__vals">
+              <s>Templates</s>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <b>Custom</b>
+            </div>
+            <p>Clean TypeScript, Next.js, and scalable APIs you fully own.</p>
+          </article>
+
+          <article className="duel__item duel__item--dark reveal d-3">
+            <span className="duel__label">
+              <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+              Missed deadlines
+            </span>
+            <div className="duel__vals">
+              <s>Often</s>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <b>0</b>
+            </div>
+            <p>100+ projects delivered across 50+ businesses with 99.9% reliability.</p>
+          </article>
+        </div>
       </div>
     </section>
   );

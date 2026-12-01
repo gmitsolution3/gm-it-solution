@@ -1,421 +1,437 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
 import {
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
+  ArrowDown,
+  ArrowUpRight,
+  Calendar,
+  CheckCheck,
+  CheckCircle2,
+  Clock,
+  Cpu,
+  FilePlus2,
+  Globe,
+  Layers,
+  Mail,
+  Send,
+  Smartphone,
   Sparkles,
   Zap,
 } from "lucide-react";
-import Link from "next/link";
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
 
-import { Button } from "@/components/ui/button";
 import { ISlider } from "@/types";
 
 interface HeroSliderClientProps {
   sliders: ISlider[];
 }
 
-const AUTO_SLIDE_DELAY = 7000;
-
 const HeroSliderClient = ({ sliders }: HeroSliderClientProps) => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isHovering, setIsHovering] = useState(false);
-  const [imageLoaded, setImageLoaded] = useState(true);
-
-  const sectionRef = useRef<HTMLElement>(null);
-
-  const currentSlider = sliders[currentSlide];
-
-  const nextSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev + 1) % sliders.length);
-  }, [sliders.length]);
-
-  const prevSlide = useCallback(() => {
-    setCurrentSlide(
-      (prev) => (prev - 1 + sliders.length) % sliders.length,
-    );
-  }, [sliders.length]);
-
-  const goToSlide = useCallback((index: number) => {
-    setCurrentSlide(index);
-  }, []);
-
-  // Preload image when slide changes
-  useEffect(() => {
-    if (!currentSlider?.image) return;
-
-    setImageLoaded(false);
-
-    const img = new Image();
-
-    img.onload = () => setImageLoaded(true);
-    img.onerror = () => setImageLoaded(true);
-    img.src = currentSlider.image;
-  }, [currentSlider?.image]);
-
-  // Auto slide
-  useEffect(() => {
-    if (!sliders.length || isHovering) return;
-
-    const timer = setInterval(nextSlide, AUTO_SLIDE_DELAY);
-
-    return () => clearInterval(timer);
-  }, [isHovering, sliders.length, nextSlide]);
-
-  // Mouse parallax
-  useEffect(() => {
-    const section = sectionRef.current;
-
-    if (!section) return;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = section.getBoundingClientRect();
-
-      setMousePosition({
-        x: (e.clientX - rect.left) / rect.width - 0.5,
-        y: (e.clientY - rect.top) / rect.height - 0.5,
-      });
-    };
-
-    section.addEventListener("mousemove", handleMouseMove);
-
-    return () => {
-      section.removeEventListener("mousemove", handleMouseMove);
-    };
-  }, []);
-
-  // Empty state
-  if (!sliders.length || !currentSlider) {
-    return (
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 bg-gradient-to-br from-background via-background to-muted">
-        <div className="text-center">
-          <h2 className="text-2xl font-semibold mb-2">
-            No Slides Available
-          </h2>
-
-          <p className="text-muted-foreground">
-            Check back soon for updates.
-          </p>
-        </div>
-      </section>
-    );
-  }
+  const firstSlide = sliders[0];
+  const description =
+    firstSlide?.description ||
+    "We design and engineer custom web platforms, mobile apps, and automated workflows that help ambitious teams ship faster and scale without busywork.";
+  const ctaPrimary = firstSlide?.ctaPrimary || "Explore Services";
+  const ctaSecondary = firstSlide?.ctaSecondary || "Book a Free Strategy Call";
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative min-h-screen flex items-center overflow-hidden pt-20"
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
-    >
-      {/* Animated background image for current slide */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentSlide}
-          initial={{ opacity: 0, scale: 1.02 }}
-          animate={{ opacity: imageLoaded ? 1 : 0, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.98 }}
-          transition={{
-            duration: 1.2,
-            ease: "easeInOut",
-          }}
-          className="absolute inset-0 -z-10"
-          style={{
-            backgroundImage: `url(${currentSlider.image})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        />
-      </AnimatePresence>
+    <section className="hero-cc">
+      <span className="grid-bg" aria-hidden="true" />
 
-      {/* Loading skeleton while image loads */}
-      {!imageLoaded && (
-        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-muted via-muted/50 to-muted/30 animate-pulse" />
-      )}
+      {/* Decorative floating cards (wide screens) */}
+      <div className="hero-deco" aria-hidden="true">
+        <div className="hero-deco__apps hero-s__float">
+          <span className="hero-deco__app hero-deco__app--1">
+            <Mail className="w-4 h-4" />
+          </span>
+          <span className="hero-deco__app hero-deco__app--2">
+            <Layers className="w-4 h-4" />
+          </span>
+          <span className="hero-deco__app hero-deco__app--3">
+            <Calendar className="w-4 h-4" />
+          </span>
+          <svg className="hero-deco__path" viewBox="0 0 200 90">
+            <path d="M10 20 C 80 20, 90 80, 190 70" />
+          </svg>
+        </div>
 
-      {/* Dark gradient overlay */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/45 via-black/25 to-transparent dark:from-background/95 dark:via-background/70 dark:to-background/40" />
+        <div className="hero-deco__card hero-deco__card--lead hero-s__float">
+          <div className="hero-deco__row">
+            <span className="person__av av-a">GM</span>
+            <span>
+              <b>Sprint shipped</b>
+              v2.4 · Production API
+            </span>
+          </div>
+          <div className="hero-deco__meter">
+            <span />
+          </div>
+          <div className="hero-deco__row hero-deco__row--split">
+            <span>Uptime 99.9%</span>
+            <span className="hero-deco__hot">Live</span>
+          </div>
+        </div>
 
-      {/* Background elements */}
-      <div className="absolute inset-0 overflow-hidden -z-10">
-        <div
-          className="absolute top-1/4 -left-1/4 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px]"
-          style={{
-            transform: `translate(${mousePosition.x * 20}px, ${mousePosition.y * 20}px)`,
-            transition: "transform 0.2s ease-out",
-          }}
-        />
+        <div className="hero-deco__card hero-deco__card--hours hero-s__float">
+          <span className="hero-deco__label">Projects delivered</span>
+          <div className="hero-deco__row hero-deco__row--split">
+            <b className="hero-deco__big">100+</b>
+            <span className="hero-deco__up">+50 clients</span>
+          </div>
+          <div className="hero-deco__bars">
+            <span className="h-35" />
+            <span className="h-50" />
+            <span className="h-35" />
+            <span className="h-65" />
+            <span className="h-50" />
+            <span className="h-80" />
+            <span className="h-full" />
+          </div>
+        </div>
 
-        <div
-          className="absolute bottom-1/4 -right-1/4 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[100px]"
-          style={{
-            transform: `translate(${mousePosition.x * -30}px, ${mousePosition.y * -30}px)`,
-            transition: "transform 0.3s ease-out",
-          }}
-        />
+        <div className="hero-deco__pill hero-s__float">
+          <CheckCircle2 className="w-4 h-4" />
+          Release #104 deployed
+        </div>
+
+        <div className="hero-deco__chip hero-s__float">
+          <Cpu className="w-5 h-5" />
+        </div>
       </div>
 
-      <div className="container mx-auto px-4 lg:px-8 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Content */}
-          <div className="text-center lg:text-left">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentSlide}
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -40 }}
-                transition={{
-                  duration: 0.6,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-              >
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
-                  className="inline-flex items-center gap-3 px-4 py-2 rounded-none bg-primary/5 border border-primary/10 mb-8 group hover:bg-primary/10 transition-colors cursor-default"
-                >
-                  <Sparkles className="w-4 h-4 text-primary" />
+      {/* Main Centered Hero Content */}
+      <div className="wrap hero-cc__content">
+        <span className="eyebrow reveal">
+          <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+          Software &amp; Digital Engineering Agency
+        </span>
 
-                  <span className="text-sm font-medium text-white">
-                    Hello, we're GM IT Solution
-                  </span>
-                </motion.div>
+        <h1 className="reveal d-1">
+          Build the <span className="serif">software.</span>
+          <br />
+          <span className="grad-text">Scale the business.</span>
+        </h1>
 
-                <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">
-                  <span className="text-white dark:text-foreground">
-                    {currentSlider.title}
-                  </span>
+        <p className="lead-text reveal d-2">{description}</p>
 
-                  <br />
+        <div className="hero-cc__buttons reveal d-3">
+          <Link href="/contact" className="btn-x btn-x--accent">
+            {ctaSecondary}
+            <span className="btn-x__icon" aria-hidden="true">
+              <ArrowUpRight className="w-4 h-4" />
+            </span>
+          </Link>
+          <a href="#services" className="btn-x btn-x--ghost">
+            {ctaPrimary}
+            <span className="btn-x__icon" aria-hidden="true">
+              <ArrowDown className="w-4 h-4" />
+            </span>
+          </a>
+          <span className="doodle" aria-hidden="true">
+            <svg viewBox="0 0 74 46">
+              <path d="M70 6 C 52 30, 30 40, 8 36" />
+              <path d="M18 28 L8 36 L19 42" />
+            </svg>
+            <span>Free 30-min call</span>
+          </span>
+        </div>
 
-                  <span className="bg-gradient-to-r from-primary via-primary to-accent bg-clip-text text-transparent">
-                    {currentSlider.highlight}
-                  </span>
-                </h1>
+        <div className="hero-cc__trust reveal d-3">
+          <span className="stars" aria-hidden="true">
+            ★★★★★
+          </span>
+          <span>
+            <strong>Rated 4.9/5</strong> by 50+ businesses worldwide
+          </span>
+        </div>
 
-                <p className="text-white/80 dark:text-muted-foreground/90 text-base max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed">
-                  {currentSlider.description}
-                </p>
-
-                <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                  <Button
-                    variant="secondary"
-                    size="lg"
-                    asChild
-                    className="group relative overflow-hidden hover:scale-105 transition-transform rounded-none"
-                  >
-                    <Link href="/portfolio">
-                      <span className="relative z-10 flex items-center gap-2 group-hover:text-white">
-                        {currentSlider.ctaPrimary}
-
-                        <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                      </span>
-
-                      <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent opacity-0 group-hover:opacity-100 transition-opacity" />
-
-                      <motion.div
-                        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-                        animate={{
-                          x: ["-100%", "100%"],
-                        }}
-                        transition={{
-                          duration: 2,
-                          repeat: Infinity,
-                          ease: "linear",
-                          repeatDelay: 1,
-                        }}
-                      />
-                    </Link>
-                  </Button>
-
-                  <Button
-                    variant="hero-outline"
-                    size="lg"
-                    asChild
-                    className="hover:bg-primary/5 transition-all hover:scale-105 rounded-none"
-                  >
-                    <Link
-                      href="/contact"
-                      className="flex items-center gap-2 text-white"
-                    >
-                      {currentSlider.ctaSecondary}
-
-                      <Zap className="w-4 h-4" />
-                    </Link>
-                  </Button>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Indicators */}
-            <div className="flex items-center gap-4 mt-12 justify-center lg:justify-start">
-              <button
-                onClick={prevSlide}
-                className="p-3 rounded-xl hover:bg-muted/50 transition-all hover:scale-110 active:scale-95 border border-transparent hover:border-muted text-white"
-                aria-label="Previous slide"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-
-              <div className="flex gap-3">
-                {sliders.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => goToSlide(index)}
-                    className={`relative transition-all duration-500 ${
-                      index === currentSlide
-                        ? "w-10 h-3 bg-primary"
-                        : "w-3 h-3 bg-muted-foreground/20 hover:bg-muted-foreground/40"
-                    } rounded-full overflow-hidden group`}
-                    aria-label={`Go to slide ${index + 1}`}
-                  >
-                    {index === currentSlide && (
-                      <motion.div
-                        className="absolute inset-0 bg-primary"
-                        initial={{ x: "-100%" }}
-                        animate={{ x: 0 }}
-                        transition={{
-                          duration: AUTO_SLIDE_DELAY / 1000,
-                          ease: "linear",
-                        }}
-                      />
-                    )}
-                  </button>
-                ))}
-              </div>
-
-              <button
-                onClick={nextSlide}
-                className="p-3 rounded-xl hover:bg-muted/50 transition-all hover:scale-110 active:scale-95 border border-transparent hover:border-muted text-white"
-                aria-label="Next slide"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            </div>
+        {/* Automara-Style Control Center Showcase */}
+        <div
+          className="console reveal"
+          role="region"
+          aria-label="GM IT Solution delivery workflow"
+        >
+          <div className="console__bar" aria-hidden="true">
+            <span className="console__dots">
+              <span />
+              <span />
+              <span />
+            </span>
+            <span className="console__title">
+              GM IT Control Center · Product Engineering Pipeline
+            </span>
+            <span className="pill">
+              <span className="dot" />
+              Shipping live
+            </span>
           </div>
 
-          <div className="hidden lg:block relative h-[550px]">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{
-                duration: 0.8,
-                delay: 0.4,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="relative w-full h-full"
-            >
-              {/* Floating stat cards */}
-              <motion.div
-                animate={{
-                  y: [0, -20, 0],
-                  rotate: [0, 2, 0],
-                }}
-                transition={{
-                  duration: 6,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  times: [0, 0.5, 1],
-                }}
-                className="absolute top-8 right-12 bg-gradient-to-br from-background/80 to-background/40 backdrop-blur-xl rounded-none p-6 w-64 border border-primary/10 shadow-2xl"
-                style={{
-                  boxShadow: "0 20px 40px -15px rgba(0,0,0,0.3)",
-                }}
+          <div className="console__body" aria-hidden="true">
+            {/* Left Sidebar */}
+            <div className="console__side">
+              <span className="console__label">Core Capabilities</span>
+              <div className="agent-item is-active">
+                <span className="ico ico--grad">
+                  <Globe className="w-4 h-4" />
+                </span>
+                <span>
+                  Web Platforms<small>Next.js &amp; Cloud</small>
+                </span>
+                <span className="dot" />
+              </div>
+              <div className="agent-item">
+                <span className="ico">
+                  <Smartphone className="w-4 h-4" />
+                </span>
+                <span>
+                  Mobile Apps<small>iOS &amp; Android</small>
+                </span>
+                <span className="dot" />
+              </div>
+              <div className="agent-item">
+                <span className="ico">
+                  <Layers className="w-4 h-4" />
+                </span>
+                <span>
+                  UI/UX Systems<small>Figma to Code</small>
+                </span>
+                <span className="dot" />
+              </div>
+              <div className="agent-item">
+                <span className="ico">
+                  <Cpu className="w-4 h-4" />
+                </span>
+                <span>
+                  Automation<small>ERP &amp; Workflows</small>
+                </span>
+                <span className="dot" />
+              </div>
+              <div className="console__usage">
+                Projects delivered
+                <strong>100+</strong>
+                <div className="meter">
+                  <span />
+                </div>
+              </div>
+            </div>
+
+            {/* Center Animated SVG Graph */}
+            <div className="canvas">
+              <svg
+                className="canvas__svg"
+                viewBox="0 0 1000 560"
+                preserveAspectRatio="none"
               >
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-14 h-14 rounded-none bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg">
-                    <span className="text-white font-bold text-xl">
-                      100+
+                <defs>
+                  <linearGradient
+                    id="pulseGrad"
+                    x1="0"
+                    y1="0"
+                    x2="1"
+                    y2="0"
+                  >
+                    <stop offset="0" stopColor="#086FB3" />
+                    <stop offset="1" stopColor="#229EDA" />
+                  </linearGradient>
+                </defs>
+                <path
+                  vectorEffect="non-scaling-stroke"
+                  className="canvas__line"
+                  d="M200 123 C 200 260, 500 160, 500 280"
+                />
+                <path
+                  vectorEffect="non-scaling-stroke"
+                  className="canvas__line"
+                  d="M500 280 C 500 160, 800 250, 800 112"
+                />
+                <path
+                  vectorEffect="non-scaling-stroke"
+                  className="canvas__line"
+                  d="M500 280 C 500 400, 220 330, 220 459"
+                />
+                <path
+                  vectorEffect="non-scaling-stroke"
+                  className="canvas__line"
+                  d="M500 280 C 500 400, 780 330, 780 448"
+                />
+                <path
+                  vectorEffect="non-scaling-stroke"
+                  className="canvas__pulse"
+                  d="M200 123 C 200 260, 500 160, 500 280"
+                />
+                <path
+                  vectorEffect="non-scaling-stroke"
+                  className="canvas__pulse canvas__pulse--2"
+                  d="M500 280 C 500 160, 800 250, 800 112"
+                />
+                <path
+                  vectorEffect="non-scaling-stroke"
+                  className="canvas__pulse canvas__pulse--3"
+                  d="M500 280 C 500 400, 780 330, 780 448"
+                />
+                <path
+                  vectorEffect="non-scaling-stroke"
+                  className="canvas__pulse"
+                  d="M500 280 C 500 400, 220 330, 220 459"
+                />
+              </svg>
+
+              <div className="node node--trigger">
+                <div className="node__head">
+                  <span className="ico">
+                    <FilePlus2 className="w-3.5 h-3.5" />
+                  </span>
+                  Project Brief
+                </div>
+                <div className="node__meta">
+                  <span>Scope</span>
+                  <span>Day 1</span>
+                </div>
+              </div>
+
+              <div className="node node--agent">
+                <div className="node__head">
+                  <span className="ico ico--grad">
+                    <Cpu className="w-3.5 h-3.5" />
+                  </span>
+                  GM IT · Core Team
+                </div>
+                <div className="node__thinking">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <div className="node__meta">
+                  <span>Architecture</span>
+                  <span>Ready</span>
+                </div>
+              </div>
+
+              <div className="node node--crm">
+                <div className="node__head">
+                  <span className="ico">
+                    <Layers className="w-3.5 h-3.5" />
+                  </span>
+                  UI/UX System
+                </div>
+                <div className="node__meta">
+                  <span>Approved</span>
+                  <span>✓</span>
+                </div>
+              </div>
+
+              <div className="node node--mail">
+                <div className="node__head">
+                  <span className="ico">
+                    <Send className="w-3.5 h-3.5" />
+                  </span>
+                  Full-Stack Build
+                </div>
+                <div className="node__meta">
+                  <span>QA Passed</span>
+                  <span>✓</span>
+                </div>
+              </div>
+
+              <div className="node node--cal">
+                <div className="node__head">
+                  <span className="ico">
+                    <Calendar className="w-3.5 h-3.5" />
+                  </span>
+                  Cloud Launch
+                </div>
+                <div className="node__meta">
+                  <span>On Schedule</span>
+                  <span>✓</span>
+                </div>
+              </div>
+
+              <div className="toast toast--qualified">
+                <Zap className="w-4 h-4" />
+                <span>
+                  100+ Projects
+                  <small>5+ years running</small>
+                </span>
+              </div>
+
+              <div className="toast toast--saved">
+                <Clock className="w-4 h-4" />
+                <span>
+                  50+ Clients
+                  <small>4.9/5 average</small>
+                </span>
+              </div>
+            </div>
+
+            {/* Right Live Log */}
+            <div className="console__log">
+              <div className="console__log-head">
+                Recent milestones
+                <span className="pill">
+                  <span className="dot" />
+                  Live
+                </span>
+              </div>
+              <div className="log-viewport">
+                <div className="log-track">
+                  <div className="log-item">
+                    <CheckCheck className="w-4 h-4" />
+                    <span>
+                      <b>Fintech Portal v2</b>Next.js + Stripe API
                     </span>
+                    <time>2d</time>
                   </div>
-
-                  <div>
-                    <p className="font-semibold text-foreground text-lg">
-                      Projects
-                    </p>
-
-                    <p className="text-sm text-muted-foreground">
-                      and counting
-                    </p>
+                  <div className="log-item">
+                    <CheckCheck className="w-4 h-4" />
+                    <span>
+                      <b>Logistics Mobile App</b>iOS &amp; Android release
+                    </span>
+                    <time>5d</time>
+                  </div>
+                  <div className="log-item">
+                    <CheckCheck className="w-4 h-4" />
+                    <span>
+                      <b>ERP Automation</b>40 hrs/wk saved
+                    </span>
+                    <time>1w</time>
+                  </div>
+                  <div className="log-item">
+                    <CheckCheck className="w-4 h-4" />
+                    <span>
+                      <b>Healthcare Booking</b>99.98% uptime
+                    </span>
+                    <time>2w</time>
+                  </div>
+                  <div className="log-item">
+                    <CheckCheck className="w-4 h-4" />
+                    <span>
+                      <b>E-Commerce Suite</b>+180% conversion
+                    </span>
+                    <time>3w</time>
+                  </div>
+                  <div className="log-item">
+                    <CheckCheck className="w-4 h-4" />
+                    <span>
+                      <b>Fintech Portal v2</b>Next.js + Stripe API
+                    </span>
+                    <time>2d</time>
+                  </div>
+                  <div className="log-item">
+                    <CheckCheck className="w-4 h-4" />
+                    <span>
+                      <b>Logistics Mobile App</b>iOS &amp; Android release
+                    </span>
+                    <time>5d</time>
+                  </div>
+                  <div className="log-item">
+                    <CheckCheck className="w-4 h-4" />
+                    <span>
+                      <b>ERP Automation</b>40 hrs/wk saved
+                    </span>
+                    <time>1w</time>
                   </div>
                 </div>
-              </motion.div>
-
-              <motion.div
-                animate={{
-                  y: [0, 25, 0],
-                  rotate: [0, -3, 0],
-                }}
-                transition={{
-                  duration: 7,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 1,
-                }}
-                className="absolute top-1/3 left-8 bg-gradient-to-br from-background/80 to-background/40 backdrop-blur-xl rounded-none p-6 w-56 border border-accent/10 shadow-2xl"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-none bg-gradient-to-br from-accent to-primary flex items-center justify-center shadow-lg">
-                    <span className="text-white font-bold text-xl">
-                      50+
-                    </span>
-                  </div>
-
-                  <div>
-                    <p className="font-semibold text-foreground text-lg">
-                      Happy
-                    </p>
-
-                    <p className="text-sm text-muted-foreground">
-                      clients
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-
-              <motion.div
-                animate={{
-                  y: [0, -15, 0],
-                  rotate: [0, 1.5, 0],
-                }}
-                transition={{
-                  duration: 5.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 0.5,
-                }}
-                className="absolute bottom-8 right-16 bg-gradient-to-br from-background/80 to-background/40 backdrop-blur-xl rounded-none p-6 w-60 border border-primary/10 shadow-2xl"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-none bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg">
-                    <span className="text-white font-bold text-xl">
-                      5+
-                    </span>
-                  </div>
-
-                  <div>
-                    <p className="font-semibold text-foreground text-lg">
-                      Years
-                    </p>
-
-                    <p className="text-sm text-muted-foreground">
-                      of fun
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
