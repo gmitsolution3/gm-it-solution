@@ -42,6 +42,7 @@ export default function CTA() {
             icon={<MessageCircle className="w-4 h-4" />}
             className="border-white/35 bg-white/[0.14] text-white hover:bg-white/[0.14] hover:text-white"
             iconClassName="bg-[var(--hl)] text-[var(--hl-ink)]"
+            fillClassName="bg-white/20"
           >
             Chat on WhatsApp
           </ActionButton>
