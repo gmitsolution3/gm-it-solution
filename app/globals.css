@@ -310,51 +310,6 @@
 }
 .spin-badge:hover > i {
   transform: rotate(45deg) scale(1.08);
-} /* Logo strip: count on the left, wordmark marquee on the right */
-.logos__inner {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 40px;
-  padding: 28px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.logos__intro {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding-right: 40px;
-  border-right: 1px solid var(--line);
-}
-.logos__num {
-  color: var(--heading);
-  font-family: var(--heading-font);
-  font-size: 3.2rem;
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 1;
-}
-.logos__intro p {
-  max-width: 170px;
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.4;
-}
-.logos__rating {
-  display: block;
-  margin-top: 6px;
-  color: var(--heading);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-.logos__marquee {
-  min-width: 0;
-}
-.logos__marquee .marquee__track {
-  align-items: center;
-  gap: 64px;
-  padding-right: 64px;
 }
 .logo-mark {
   display: inline-flex;
@@ -3129,16 +3084,6 @@
   .orbit__toast--b {
     right: 0;
   }
-  .logos__inner {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .logos__intro {
-    justify-content: center;
-    padding: 0 0 24px;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
   .hero-s--consult .hero-s__person {
     width: min(100%, 560px);
     margin: 8px auto 0;
@@ -3540,32 +3485,6 @@
 .track::after {
   transform: scaleX(1) !important;
 }
-.logos__marquee {
-  overflow: hidden;
-  display: flex;
-  gap: 32px;
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 10%,
-    #000 90%,
-    transparent
-  );
-}
-.logos__track {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-  flex-shrink: 0;
-  animation: logoScroll 28s linear infinite;
-}
-.logo-item {
-  font-weight: 700;
-  font-size: 15px;
-  color: var(--muted);
-  white-space: nowrap;
-  letter-spacing: -0.01em;
-}
 @keyframes logoScroll {
   from {
     transform: translateX(0);
@@ -3616,18 +3535,6 @@
   opacity: 1 !important;
   transform: none !important;
   filter: none !important;
-}
-.logos__track {
-  gap: 16px !important;
-}
-.logo-item {
-  padding: 8px 18px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--heading) !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
 } /* ===== CTA Section Fixes (alignment, contrast & responsive) ===== */
 .cta {
   padding: clamp(64px, 7vw, 96px)
