@@ -1,10 +1,12 @@
 "use client";
 
+import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { memo, useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+
+import { ActionButton } from "@/components/ActionButton";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -33,9 +35,19 @@ const HeaderComponent = () => {
   }, [pathname]);
 
   return (
-    <header className={`site-header ${isScrolled ? "is-scrolled" : ""}`}>
-      <div className="site-header__inner">
-        <Link href="/" className="brand" aria-label="GM IT Solution home">
+    <header
+      className={`fixed top-0 right-0 left-0 z-[1000] border-b transition-[background,border-color,box-shadow] duration-[350ms] ease-[var(--ease)] ${
+        isScrolled
+          ? "border-[var(--line)] bg-[rgba(255,255,255,0.94)] backdrop-blur-[18px] shadow-[0_8px_30px_-12px_rgba(11,25,44,0.12)]"
+          : "border-transparent bg-transparent"
+      }`}
+    >
+      <div className="mx-auto flex h-[84px] max-md:h-[72px] max-w-[calc(var(--container)+var(--gutter)*2)] items-center justify-between gap-6 px-[var(--gutter)]">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2.5 font-[family-name:var(--heading-font)] text-[1.45rem] font-bold tracking-[-0.04em] text-[var(--heading)]"
+          aria-label="GM IT Solution home"
+        >
           <Image
             src="/logo.png"
             alt="GM IT Solution"
@@ -47,16 +59,24 @@ const HeaderComponent = () => {
         </Link>
 
         <nav
-          className={`menu ${isMobileMenuOpen ? "is-open" : ""}`}
+          className={`max-[1199.98px]:fixed max-[1199.98px]:top-[84px] max-md:top-[72px] max-[1199.98px]:right-[var(--gutter)] max-[1199.98px]:left-[var(--gutter)] max-[1199.98px]:max-h-[calc(100vh-100px)] max-[1199.98px]:overflow-y-auto max-[1199.98px]:transition-all max-[1199.98px]:duration-300 max-[1199.98px]:ease-[var(--ease)] ${
+            isMobileMenuOpen
+              ? "max-[1199.98px]:opacity-100 max-[1199.98px]:visible max-[1199.98px]:translate-y-0"
+              : "max-[1199.98px]:opacity-0 max-[1199.98px]:invisible max-[1199.98px]:-translate-y-2.5"
+          }`}
           id="mainMenu"
           aria-label="Main navigation"
         >
-          <ul className="menu__list">
+          <ul className="flex items-center gap-[2px] p-[5px] border border-[var(--line)] rounded-full bg-[var(--glass)] backdrop-blur-[14px] max-[1199.98px]:flex-col max-[1199.98px]:items-stretch max-[1199.98px]:p-[10px] max-[1199.98px]:rounded-[var(--radius-lg)] max-[1199.98px]:bg-[var(--card)] max-[1199.98px]:shadow-[var(--shadow)]">
             {navLinks.map((link) => (
               <li key={link.path}>
                 <Link
                   href={link.path}
-                  className={`menu__link ${pathname === link.path ? "is-active" : ""}`}
+                  className={`inline-flex items-center gap-[3px] px-3 py-[9px] rounded-full text-[0.9rem] font-medium transition-colors hover:bg-[var(--card-2)] hover:text-[var(--heading)] max-[1199.98px]:px-4 max-[1199.98px]:py-3 max-[1199.98px]:text-base ${
+                    pathname === link.path
+                      ? "bg-[var(--card-2)] text-[var(--heading)]"
+                      : "text-[var(--text)]"
+                  }`}
                 >
                   {link.name}
                 </Link>
@@ -65,16 +85,13 @@ const HeaderComponent = () => {
           </ul>
         </nav>
 
-        <div className="site-header__actions">
-          <Link href="/contact" className="btn-x btn-x--accent site-header__cta">
+        <div className="flex items-center gap-[10px]">
+          <ActionButton href="/contact" className="max-[1199.98px]:hidden">
             Book a Free Call
-            <span className="btn-x__icon" aria-hidden="true">
-              <ArrowUpRight className="w-4 h-4" />
-            </span>
-          </Link>
+          </ActionButton>
           <button
             type="button"
-            className="menu-toggle"
+            className="hidden max-[1199.98px]:grid place-items-center w-12 h-12 border border-[var(--line)] rounded-full bg-[var(--card)] text-[var(--heading)] text-[1.3rem] cursor-pointer"
             aria-label="Toggle menu"
             aria-controls="mainMenu"
             aria-expanded={isMobileMenuOpen}

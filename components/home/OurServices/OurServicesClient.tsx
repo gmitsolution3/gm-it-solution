@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, FolderOpen, Layers } from "lucide-react";
 
+import { ActionButton } from "@/components/ActionButton";
 import { IService } from "@/types";
 
 interface ServicesClientProps {
@@ -26,12 +27,13 @@ const ServicesClient = ({ services }: ServicesClientProps) => {
             </h2>
           </div>
           <div className="reveal d-1">
-            <Link href="/services" className="btn-x btn-x--ghost">
+            <ActionButton
+              href="/services"
+              variant="outline"
+              icon={<ArrowRight className="w-4 h-4" />}
+            >
               All Services
-              <span className="btn-x__icon" aria-hidden="true">
-                <ArrowRight className="w-4 h-4" />
-              </span>
-            </Link>
+            </ActionButton>
           </div>
         </div>
 

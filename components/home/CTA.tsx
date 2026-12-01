@@ -1,11 +1,11 @@
-import Link from "next/link";
 import {
-  ArrowUpRight,
   CheckCircle2,
   FileText,
   MessageCircle,
   Sparkles,
 } from "lucide-react";
+
+import { ActionButton } from "@/components/ActionButton";
 
 export default function CTA() {
   return (
@@ -32,29 +32,19 @@ export default function CTA() {
         </p>
 
         <div className="cta__actions">
-          <Link href="/contact" className="btn-x">
-            Start Your Project
-            <span className="btn-x__icon" aria-hidden="true">
-              <ArrowUpRight className="w-4 h-4" />
-            </span>
-          </Link>
+          <ActionButton href="/contact">Start Your Project</ActionButton>
 
-          <a
+          <ActionButton
             href="https://wa.me/8801898796506"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-x btn-x--ghost"
-            style={{
-              background: "rgba(255,255,255,0.14)",
-              color: "#FFFFFF",
-              borderColor: "rgba(255,255,255,0.35)",
-            }}
+            variant="outline"
+            icon={<MessageCircle className="w-4 h-4" />}
+            className="border-white/35 bg-white/[0.14] text-white hover:bg-white/[0.14] hover:text-white"
+            iconClassName="bg-[var(--hl)] text-[var(--hl-ink)]"
           >
             Chat on WhatsApp
-            <span className="btn-x__icon" aria-hidden="true">
-              <MessageCircle className="w-4 h-4" />
-            </span>
-          </a>
+          </ActionButton>
         </div>
 
         <ul className="cta__perks">

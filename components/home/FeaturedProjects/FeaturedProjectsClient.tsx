@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Award, FolderOpen } from "lucide-react";
 
+import { ActionButton } from "@/components/ActionButton";
 import { IPortfolioItem } from "@/types";
 
 interface FeaturedProjectsClientProps {
@@ -40,12 +41,13 @@ const FeaturedProjectsClient = ({
             </h2>
           </div>
           <div className="reveal d-1">
-            <Link href="/portfolio" className="btn-x btn-x--ghost">
+            <ActionButton
+              href="/portfolio"
+              variant="outline"
+              icon={<ArrowRight className="w-4 h-4" />}
+            >
               All Projects
-              <span className="btn-x__icon" aria-hidden="true">
-                <ArrowRight className="w-4 h-4" />
-              </span>
-            </Link>
+            </ActionButton>
           </div>
         </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ActionButton } from "@/components/ActionButton";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -114,18 +115,20 @@ const HeroSliderClient = ({ sliders }: HeroSliderClientProps) => {
         <p className="lead-text reveal d-2">{description}</p>
 
         <div className="hero-cc__buttons reveal d-3">
-          <Link href="/contact" className="btn-x btn-x--accent">
+          <ActionButton
+            href="/contact"
+            className="max-[420px]:w-full max-[420px]:justify-between"
+          >
             {ctaSecondary}
-            <span className="btn-x__icon" aria-hidden="true">
-              <ArrowUpRight className="w-4 h-4" />
-            </span>
-          </Link>
-          <a href="#services" className="btn-x btn-x--ghost">
+          </ActionButton>
+          <ActionButton
+            href="#services"
+            variant="outline"
+            icon={<ArrowDown className="w-4 h-4" />}
+            className="max-[420px]:w-full max-[420px]:justify-between"
+          >
             {ctaPrimary}
-            <span className="btn-x__icon" aria-hidden="true">
-              <ArrowDown className="w-4 h-4" />
-            </span>
-          </a>
+          </ActionButton>
           <span className="doodle" aria-hidden="true">
             <svg viewBox="0 0 74 46">
               <path d="M70 6 C 52 30, 30 40, 8 36" />
