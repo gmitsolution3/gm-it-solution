@@ -4,7 +4,7 @@ import CaseStudyDetailLoading from "@/components/caseStudyDetail/CaseStudyDetail
 import CaseStudyDetailNotFound from "@/components/caseStudyDetail/CaseStudyDetailNotFound";
 import { useFetchById } from "@/hooks/swr/useFetchById";
 import { ICaseStudy } from "@/types";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 

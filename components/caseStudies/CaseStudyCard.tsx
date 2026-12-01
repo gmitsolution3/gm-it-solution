@@ -1,5 +1,5 @@
 import { ICaseStudy } from "@/types";
-import { Variants, motion } from "framer-motion";
+import { Variants, motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";

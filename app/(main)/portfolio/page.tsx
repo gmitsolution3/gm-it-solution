@@ -5,7 +5,7 @@ import PortfolioEmpty from "@/components/portfolio/PortfolioEmpty";
 import PortfolioLoading from "@/components/portfolio/PortfolioLoading";
 import { useFetch } from "@/hooks/swr/useFetch";
 import { IPortfolioItem } from "@/types/portfolio.type";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { memo, useMemo } from "react";
 
 const PortfolioPage = () => {

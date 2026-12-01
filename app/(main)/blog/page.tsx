@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useFetch } from "@/hooks/swr/useFetch";
 import { IBlog } from "@/types";
 import { formatDate } from "@/utils";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { ArrowRight, Calendar, Clock, User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";

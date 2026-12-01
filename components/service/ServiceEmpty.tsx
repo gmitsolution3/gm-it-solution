@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { FolderOpen, Sparkles, Link } from "lucide-react";
 import CTAButton from "../CTAButton";
 import { Button } from "../ui/button";

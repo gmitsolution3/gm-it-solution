@@ -5,7 +5,7 @@ import CareerError from "@/components/career/CareerError";
 import CareerLoading from "@/components/career/CareerLoading";
 import { useFetch } from "@/hooks/swr/useFetch";
 import { formatDate, formatSalary } from "@/utils";
-import { motion, Variants } from "framer-motion";
+import { motion, Variants } from "motion/react";
 import {
   Briefcase,
   Calendar,

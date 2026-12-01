@@ -3,7 +3,7 @@
 import { PdfUploader } from "@/components/pdf-uploader";
 import { usePost } from "@/hooks/swr/usePost";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import {
   AlertCircle,
   CheckCircle,

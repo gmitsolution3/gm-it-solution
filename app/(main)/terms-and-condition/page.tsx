@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { motion, Variants } from "framer-motion";
+import { motion, Variants } from "motion/react";
 
 import Logo from "@/public/logo.png";
 

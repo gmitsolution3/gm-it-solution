@@ -6,7 +6,7 @@ import ServiceLoading from "@/components/service/ServiceLoading";
 import ServiceEmpty from "@/components/service/ServiceEmpty";
 import { useFetch } from "@/hooks/swr/useFetch";
 import { IService } from "@/types";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { Check } from "lucide-react";
 import Image from "next/image";
 import { memo } from "react";

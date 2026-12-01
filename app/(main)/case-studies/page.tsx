@@ -6,7 +6,7 @@ import CaseStudyCard from "@/components/caseStudies/CaseStudyCard";
 import { useFetch } from "@/hooks/swr/useFetch";
 import Logo from "@/public/logo.png";
 import { ICaseStudy } from "@/types";
-import { motion, Variants } from "framer-motion";
+import { motion, Variants } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 
