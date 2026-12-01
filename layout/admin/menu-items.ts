@@ -3,7 +3,6 @@ import {
   ClipboardCheck,
   FileStack,
   GalleryVerticalEnd,
-  Images,
   LayoutDashboard,
   LayoutList,
   LibraryBig,
@@ -21,11 +20,6 @@ export const mainMenuItems = [
     title: "Dashboard",
     url: dashboardMenu.defineUrl("/"),
     icon: LayoutDashboard,
-  },
-  {
-    title: "Sliders",
-    url: dashboardMenu.defineUrl("/sliders"),
-    icon: Images,
   },
   {
     title: "Services",

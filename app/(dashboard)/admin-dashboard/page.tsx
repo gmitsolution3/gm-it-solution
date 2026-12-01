@@ -8,7 +8,6 @@ import {
   TrendingUp,
   TrendingDown,
   ClipboardCheck,
-  Images,
 } from "lucide-react";
 import {
   Card,
@@ -236,21 +235,6 @@ export default function DashboardPage() {
                     <span className="font-medium">Add Portfolio</span>
                     <span className="text-xs">
                       Add a new portfolio item
-                    </span>
-                  </div>
-                </Link>
-              </Button>
-              <Button
-                variant="outline"
-                className="justify-start h-auto p-4 hover:text-white"
-                asChild
-              >
-                <Link href="/admin-dashboard/sliders">
-                  <div className="flex flex-col items-start">
-                    <Images className="h-5 w-5 mb-2" />
-                    <span className="font-medium">Manage Slider</span>
-                    <span className="text-xs">
-                      Add or edit sliders
                     </span>
                   </div>
                 </Link>

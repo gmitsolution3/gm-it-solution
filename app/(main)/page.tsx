@@ -2,7 +2,7 @@ import dynamic from "next/dynamic";
 
 import CTA from "@/components/home/CTA";
 import FeaturedProjects from "@/components/home/FeaturedProjects/FeaturedProjects";
-import HeroSlider from "@/components/home/HeroSlider/HeroSlider";
+import Hero from "@/components/home/hero/Hero";
 import OurServices from "@/components/home/OurServices/OurServices";
 import ProcessSection from "@/components/home/ProcessSection";
 import TrustStrip from "@/components/home/TrustStrip";
@@ -15,7 +15,7 @@ const Testimonials = dynamic(
 export default function Home() {
   return (
     <>
-      <HeroSlider />
+      <Hero />
       <TrustStrip />
       <WhyChooseUs />
       <OurServices />
