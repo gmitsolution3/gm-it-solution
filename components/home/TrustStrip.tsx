@@ -22,9 +22,8 @@ export default function TrustStrip() {
   return (
     <section className="border-y border-[var(--line)] bg-[var(--surface)]/70 py-[clamp(36px,4.5vw,56px)]">
       <div className="mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-[var(--gutter)]">
-        <div className="mb-7 flex flex-wrap items-center justify-center gap-2.5 text-center text-sm">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--primary)_20%,transparent)] bg-[color-mix(in_srgb,var(--primary)_8%,var(--card))] px-3.5 py-1 font-semibold text-[var(--primary)]">
-            <span className="inline-block size-2 rounded-full bg-[var(--success)] shadow-[0_0_0_4px_color-mix(in_srgb,var(--success)_22%,transparent)]" />
+        <div className="mb-4 flex flex-wrap items-center justify-center gap-2.5 text-center text-sm">
+          <span className="inline-flex items-center rounded-full border border-[color-mix(in_srgb,var(--primary)_20%,transparent)] bg-[color-mix(in_srgb,var(--primary)_8%,var(--card))] px-3.5 py-1 font-semibold text-[var(--primary)]">
             Trusted by 50+ businesses
           </span>
           <span className="text-[var(--muted)]">
@@ -32,7 +31,7 @@ export default function TrustStrip() {
           </span>
         </div>
 
-        <div className="group flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+        <div className="group flex overflow-hidden py-3 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
           {[0, 1].map((trackIdx) => (
             <div
               key={trackIdx}
