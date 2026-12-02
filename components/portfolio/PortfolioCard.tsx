@@ -1,8 +1,10 @@
-import { IPortfolioItem } from "@/types";
+"use client";
+
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import { Button } from "../ui/button";
+
+import { IPortfolioItem } from "@/types";
 
 export default function PortfolioCard({
   project,
@@ -11,139 +13,99 @@ export default function PortfolioCard({
   project: IPortfolioItem;
   index: number;
 }) {
+  const num = (index + 1).toString().padStart(2, "0");
+
   return (
-    <motion.div
+    <motion.article
       layout
-      initial={{
-        opacity: 0,
-        rotateX: -15,
-        y: 30,
-      }}
-      animate={{
-        opacity: 1,
-        rotateX: 0,
-        y: 0,
-      }}
-      exit={{
-        opacity: 0,
-        rotateX: 15,
-        y: -30,
-      }}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96 }}
       transition={{
-        duration: 0.6,
-        delay: index * 0.1,
-        type: "spring",
-        stiffness: 100,
+        duration: 0.4,
+        delay: Math.min(index * 0.06, 0.3),
+        ease: [0.22, 1, 0.36, 1],
       }}
-      whileHover={{
-        scale: 1.02,
-        rotateY: 5,
-        transition: {
-          duration: 0.3,
-        },
-      }}
-      className="h-full perspective-[2000px]"
-      style={{
-        transformStyle: "preserve-3d",
-      }}
+      className="h-full"
     >
       <a
         href={project.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="group block h-full"
+        onMouseMove={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          e.currentTarget.style.setProperty(
+            "--spot-x",
+            `${e.clientX - rect.left}px`,
+          );
+          e.currentTarget.style.setProperty(
+            "--spot-y",
+            `${e.clientY - rect.top}px`,
+          );
+        }}
+        className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-line bg-surface-card transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-[0_24px_48px_-14px_rgba(12,108,171,0.2)]"
       >
-        <div className="relative h-full">
-          <div className="relative h-full bg-card rounded-none overflow-hidden border-2 border-border/50 group-hover:border-primary/30 transition-all duration-500">
-            {/* Image */}
-            <div className="relative h-48 sm:h-52 md:h-56 overflow-hidden">
-              {/* Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-accent/30 mix-blend-overlay z-10" />
+        {/* Cursor spotlight */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 rounded-[24px] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          style={{
+            background:
+              "radial-gradient(300px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(12,108,171,0.08), transparent 70%)",
+          }}
+        />
 
-              {/* Image */}
-              <div className="absolute inset-0 overflow-hidden">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="w-full h-[200%] object-cover object-top transition-transform duration-[8000ms] ease-out group-hover:-translate-y-1/2"
-                  style={{
-                    objectPosition: "top",
-                    transform: "translateY(0)",
-                  }}
-                />
-              </div>
+        {/* Preview Image */}
+        <div className="relative aspect-[16/11] overflow-hidden bg-card-2">
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover object-top transition-transform duration-700 ease-brand group-hover:scale-[1.07]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-heading/45 via-heading/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          />
 
-              {/* Diagonal Cut */}
-              <div className="absolute -bottom-10 -right-10 w-20 h-20 bg-card transform rotate-12 z-20" />
+          {project.category && (
+            <span className="absolute top-4 left-4 inline-flex items-center rounded-full border border-brand/20 bg-white/95 px-3.5 py-1 text-[0.75rem] font-semibold text-brand shadow-[0_6px_18px_rgba(12,24,42,0.14)] backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-0.5">
+              {project.category}
+            </span>
+          )}
 
-              {/* Badge */}
-              <motion.div
-                className="absolute top-4 right-4 z-30"
-                whileHover={{
-                  scale: 1.1,
-                  rotate: 5,
-                }}
-              >
-                <span className="px-4 py-2 text-xs font-bold uppercase bg-black/20 text-white rounded-full shadow-lg backdrop-blur-sm">
-                  {project.category}
-                </span>
-              </motion.div>
+          <span className="absolute right-4 bottom-4 rounded-full bg-surface-card/95 px-3 py-1.5 text-[0.75rem] font-extrabold text-heading shadow-[0_6px_20px_rgba(12,24,42,0.12)] backdrop-blur-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:bg-brand group-hover:text-white">
+            {num}
+          </span>
 
-              {/* Scroll */}
-              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                <div className="flex flex-col items-center">
-                  <span className="text-[10px] text-white/80 uppercase tracking-wider mb-1">
-                    Scroll
-                  </span>
+          <span className="pointer-events-none absolute bottom-4 left-4 inline-flex translate-y-2 items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[0.75rem] font-bold text-heading opacity-0 shadow-md backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+            Live Preview
+            <ArrowUpRight className="h-3.5 w-3.5 text-brand" />
+          </span>
+        </div>
 
-                  <div className="w-5 h-8 border-2 border-white/30 rounded-full flex justify-center">
-                    <div className="w-1 h-2 bg-white/60 rounded-full mt-1 animate-bounce" />
-                  </div>
-                </div>
-              </div>
-            </div>
+        {/* Body */}
+        <div className="relative z-10 flex flex-1 flex-col p-6 sm:p-7">
+          <h3 className="m-0 mb-2.5 font-heading text-[1.15rem] font-bold leading-[1.35] tracking-[-0.02em] text-heading transition-colors duration-200 group-hover:text-brand">
+            {project.title}
+          </h3>
 
-            {/* Content */}
-            <div className="relative -mt-8 p-6 pt-4 bg-card rounded-t-3xl z-30">
-              <h3 className="text-2xl font-black mb-2 transition-colors group-hover:text-primary">
-                {project.title}
-              </h3>
+          <p className="mb-5 line-clamp-2 text-sm leading-relaxed text-body">
+            {project.description}
+          </p>
 
-              <p className="text-muted-foreground text-sm leading-relaxed mb-4 line-clamp-2">
-                {project.description}
-              </p>
-
-              {/* Action */}
-              <div className="flex items-center justify-between pt-3 border-t border-border">
-                <motion.div
-                  whileHover={{ x: 5 }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 400,
-                  }}
-                >
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="gap-1 text-primary hover:text-primary/80"
-                  >
-                    <span>Explore</span>
-
-                    <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
-                  </Button>
-                </motion.div>
-              </div>
-            </div>
-
-            {/* Corners */}
-            <div className="absolute top-0 left-0 w-12 h-12 border-l-4 border-t-4 border-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-            <div className="absolute bottom-0 right-0 w-12 h-12 border-r-4 border-b-4 border-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-          </div>
+          <span className="mt-auto inline-flex items-center gap-2 border-t border-line pt-4 font-heading text-sm font-semibold text-heading transition-colors duration-200 group-hover:text-brand">
+            <span className="relative after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 group-hover:after:scale-x-100">
+              View Project
+            </span>
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-300 ease-brand group-hover:translate-x-1.5"
+              aria-hidden="true"
+            />
+          </span>
         </div>
       </a>
-    </motion.div>
+    </motion.article>
   );
 }
