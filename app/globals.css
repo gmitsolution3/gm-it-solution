@@ -2226,158 +2226,7 @@
 .big-marquee .ic {
   color: var(--hl-text);
   font-size: clamp(2.2rem, 5vw, 4.4rem);
-} /* ===== 25b. Creative Elements End ===== */ /* Home 3: roadmap track with milestones */
-.track {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin: 0;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 28px;
-  background: var(--card);
-  list-style: none;
-}
-.track::before,
-.track::after {
-  content: "";
-  position: absolute;
-  top: 50px;
-  right: 44px;
-  left: 44px;
-  height: 4px;
-  border-radius: 4px;
-  background: var(--card-2);
-} /* The progress line draws itself when the track is revealed */
-.track::after {
-  background: var(--primary);
-  transform-origin: left;
-  scale: 0 1;
-  transition: scale 1.6s var(--ease) 0.3s;
-}
-.track.is-visible::after {
-  scale: 1 1;
-}
-.track__phase {
-  position: relative;
-  z-index: 1;
-  padding: 72px 22px 24px;
-}
-.track__dot {
-  position: absolute;
-  top: 30px;
-  left: 22px;
-  width: 20px;
-  height: 20px;
-  border: 4px solid var(--card);
-  border-radius: 50%;
-  background: var(--primary);
-  box-shadow: 0 0 0 1.5px var(--primary);
-}
-.track__week {
-  position: absolute;
-  top: 29px;
-  left: 52px;
-  padding: 2px 10px;
-  border: 1px solid var(--line-strong);
-  border-radius: 100px;
-  background: var(--card);
-  color: var(--heading);
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-.track__num {
-  display: block;
-  color: transparent;
-  font-size: 3.2rem;
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 1;
-  -webkit-text-stroke: 1.5px var(--muted);
-}
-.track__phase h3 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 12px 0 8px;
-  font-size: 1.25rem;
-}
-.track__phase h3 .ic {
-  color: var(--hl-text);
-}
-.track__phase p {
-  margin: 0 0 16px;
-  font-size: 0.93rem;
-}
-.track__out {
-  margin: 0 0 16px;
-  padding: 14px 0 0;
-  border-top: 1px dashed var(--line-strong);
-  list-style: none;
-}
-.track__out li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--heading);
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-.track__out li + li {
-  margin-top: 8px;
-}
-.track__out .ic {
-  color: var(--muted);
-}
-.track__roi {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 100px;
-  background: var(--hl);
-  color: var(--hl-ink);
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-.track__phase--last {
-  border-radius: 20px;
-  background: var(--primary);
-  color: rgba(255, 255, 255, 0.7);
-}
-.track__phase--last h3 {
-  color: #ffffff;
-}
-.track__phase--last h3 .ic {
-  color: var(--hl);
-}
-.track__phase--last .track__dot {
-  border-color: var(--primary);
-  background: var(--hl);
-  box-shadow: 0 0 0 1.5px var(--hl);
-}
-.track__phase--last .track__week {
-  border-color: rgba(255, 255, 255, 0.2);
-  background: var(--primary);
-  color: #ffffff;
-}
-.track__phase--last .track__num {
-  -webkit-text-stroke-color: rgba(255, 255, 255, 0.4);
-}
-.track__result {
-  padding: 16px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 0.82rem;
-}
-.track__result b {
-  display: block;
-  color: var(--hl);
-  font-size: 2.2rem;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
-} /* Home 3: case cards with a before/after row */
+} /* ===== 25b. Creative Elements End ===== */ /* Home 3: case cards with a before/after row */
 .case-card__client {
   position: absolute;
   right: 16px;
@@ -2724,22 +2573,6 @@
   .voices__score {
     grid-column: 1 / -1;
   }
-  .track {
-    grid-template-columns: 1fr 1fr;
-  }
-  .track::before,
-  .track::after,
-  .track__dot {
-    display: none;
-  }
-  .track__phase {
-    padding: 24px 22px;
-  }
-  .track__week {
-    position: static;
-    display: inline-block;
-    margin-bottom: 14px;
-  }
   .why3__promise {
     flex-wrap: wrap;
     gap: 24px;
@@ -2990,7 +2823,6 @@
   .fx,
   .cx,
   .voices,
-  .track,
   .vplay__side,
   .spot__more {
     grid-template-columns: 1fr;
@@ -3228,9 +3060,6 @@
 .sec-head h2,
 .cta__box h2 {
   font-family: var(--heading-font);
-}
-.track::after {
-  transform: scaleX(1) !important;
 }
 @keyframes logoScroll {
   from {
