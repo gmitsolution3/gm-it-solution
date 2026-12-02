@@ -6,12 +6,13 @@ import {
   motion,
   type MotionValue,
   useInView,
+  useMotionValueEvent,
   useScroll,
   useTransform,
 } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 import { ActionButton } from "@/components/ActionButton";
 import { Container } from "@/components/Container";
@@ -23,26 +24,17 @@ function ServiceStackCard({
   index,
   total,
   progress,
-  onActive,
 }: {
   service: StaticService;
   index: number;
   total: number;
   progress: MotionValue<number>;
-  onActive: (idx: number) => void;
 }) {
   const isEven = index % 2 === 0;
   const num = (index + 1).toString().padStart(2, "0");
   const totalStr = total.toString().padStart(2, "0");
 
   const cardRef = useRef<HTMLDivElement>(null);
-  const isCardInView = useInView(cardRef, { margin: "-35% 0px -35% 0px" });
-
-  useEffect(() => {
-    if (isCardInView) {
-      onActive(index);
-    }
-  }, [isCardInView, index, onActive]);
   const { scrollYProgress: cardProgress } = useScroll({
     target: cardRef,
     offset: ["start end", "center center"],
@@ -286,6 +278,30 @@ export default function ServicesPage() {
     offset: ["start start", "end end"],
   });
 
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const nextIndex = Math.min(
+      servicesData.length - 1,
+      Math.max(0, Math.round(latest * (servicesData.length - 1))),
+    );
+    setActiveIndex(nextIndex);
+  });
+
+  const scrollToService = (index: number, id: string) => {
+    setActiveIndex(index);
+    const el = stackRef.current;
+    if (el && window.innerWidth >= 1024) {
+      const stackTop = el.getBoundingClientRect().top + window.scrollY;
+      const scrollable = Math.max(0, el.offsetHeight - window.innerHeight);
+      const targetY =
+        index === 0
+          ? stackTop - 96
+          : stackTop + (index / (servicesData.length - 1)) * scrollable;
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+      return;
+    }
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <>
       {/* Hero Section */}
@@ -321,16 +337,17 @@ export default function ServicesPage() {
             {/* Quick-jump capability pills */}
             <div className="flex flex-wrap justify-center gap-2">
               {servicesData.map((service, idx) => (
-                <a
+                <button
                   key={`jump-${service.id}`}
-                  href={`#${service.id}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-card px-3.5 py-1.5 text-xs font-semibold text-heading shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand"
+                  type="button"
+                  onClick={() => scrollToService(idx, service.id)}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line bg-surface-card px-3.5 py-1.5 text-xs font-semibold text-heading shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand"
                 >
                   <span className="text-[0.7rem] font-bold text-brand">
                     {(idx + 1).toString().padStart(2, "0")}
                   </span>
                   {service.title}
-                </a>
+                </button>
               ))}
             </div>
           </motion.div>
@@ -348,7 +365,6 @@ export default function ServicesPage() {
                 index={index}
                 total={servicesData.length}
                 progress={scrollYProgress}
-                onActive={setActiveIndex}
               />
             ))}
           </div>
@@ -371,10 +387,11 @@ export default function ServicesPage() {
               const num = (idx + 1).toString().padStart(2, "0");
 
               return (
-                <a
+                <button
                   key={`rail-${service.id}`}
-                  href={`#${service.id}`}
-                  className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors duration-200 ${
+                  type="button"
+                  onClick={() => scrollToService(idx, service.id)}
+                  className={`relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors duration-200 ${
                     isActive
                       ? "text-white"
                       : "text-heading hover:text-brand"
@@ -395,7 +412,7 @@ export default function ServicesPage() {
                   <span className="relative z-10 hidden sm:inline">
                     {service.title.split(" ")[0]}
                   </span>
-                </a>
+                </button>
               );
             })}
           </motion.nav>
