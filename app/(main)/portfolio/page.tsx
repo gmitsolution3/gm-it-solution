@@ -1,8 +1,11 @@
 "use client";
 
+import { ExternalLink, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { memo, useMemo, useState } from "react";
+import Image from "next/image";
+import { memo, useEffect, useMemo, useState } from "react";
 
+import { ActionButton } from "@/components/ActionButton";
 import { Container } from "@/components/Container";
 import CTA from "@/components/home/CTA";
 import PortfolioCard from "@/components/portfolio/PortfolioCard";
@@ -14,6 +17,28 @@ import { IPortfolioItem } from "@/types/portfolio.type";
 const PortfolioPage = () => {
   const { data, isLoading } = useFetch("/portfolios");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [selectedProject, setSelectedProject] = useState<IPortfolioItem | null>(
+    null,
+  );
+
+  useEffect(() => {
+    if (!selectedProject) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedProject(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedProject]);
 
   const portfolioList = useMemo(
     () => (data?.data || []) as IPortfolioItem[],
@@ -145,6 +170,7 @@ const PortfolioPage = () => {
                       key={project._id}
                       project={project}
                       index={index}
+                      onSelect={setSelectedProject}
                     />
                   ))}
                 </AnimatePresence>
@@ -153,6 +179,102 @@ const PortfolioPage = () => {
           )}
         </Container>
       </section>
+
+      {/* Shared-Element Quick-View Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setSelectedProject(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-heading/60 p-4 backdrop-blur-sm sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="portfolio-modal-title"
+          >
+            <motion.div
+              layoutId={`portfolio-card-${selectedProject._id}`}
+              transition={{ type: "spring", stiffness: 320, damping: 28 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-[28px] border border-line bg-surface-card shadow-2xl"
+            >
+              {/* Preview Header Image with Live Scroll Peek on Hover */}
+              <div className="group/preview relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-card-2">
+                <Image
+                  src={selectedProject.image}
+                  alt={selectedProject.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 768px"
+                  className="object-cover object-top transition-[object-position] duration-[3500ms] ease-linear group-hover/preview:object-bottom"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-heading/45 via-transparent to-transparent"
+                />
+
+                {/* Mini Live Scroll Track Indicator */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-16 right-4 bottom-4 z-10 w-1 rounded-full bg-white/25 opacity-0 backdrop-blur-xs transition-opacity duration-300 group-hover/preview:opacity-100"
+                >
+                  <span className="block h-1/3 w-full translate-y-0 rounded-full bg-white transition-transform duration-[3500ms] ease-linear group-hover/preview:translate-y-[200%]" />
+                </div>
+
+                <span className="pointer-events-none absolute bottom-3.5 left-4 rounded-full bg-heading/65 px-3 py-1 text-[0.7rem] font-medium text-white/90 backdrop-blur-md transition-opacity duration-300 group-hover/preview:opacity-0">
+                  Hover preview to scroll page
+                </span>
+
+                {selectedProject.category && (
+                  <span className="absolute top-4 left-4 inline-flex items-center rounded-full border border-brand/20 bg-white/95 px-3.5 py-1 text-xs font-semibold text-brand shadow-md backdrop-blur-sm">
+                    {selectedProject.category}
+                  </span>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(null)}
+                  aria-label="Close preview"
+                  className="absolute top-4 right-4 grid size-10 cursor-pointer place-items-center rounded-full bg-white/95 text-heading shadow-md backdrop-blur-sm transition-colors duration-200 hover:bg-brand hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              {/* Scrollable Details */}
+              <div className="overflow-y-auto p-6 sm:p-8">
+                <h2
+                  id="portfolio-modal-title"
+                  className="m-0 mb-3 font-heading text-2xl font-bold leading-[1.25] tracking-[-0.02em] text-heading sm:text-3xl"
+                >
+                  {selectedProject.title}
+                </h2>
+
+                <p className="mb-7 text-[0.98rem] leading-[1.7] text-body">
+                  {selectedProject.description}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3 border-t border-line pt-6">
+                  {selectedProject.url && (
+                    <ActionButton
+                      href={selectedProject.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      icon={<ExternalLink className="h-4 w-4" />}
+                    >
+                      Visit Live Site
+                    </ActionButton>
+                  )}
+                  <ActionButton href="/contact" variant="outline">
+                    Build Something Similar
+                  </ActionButton>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <CTA />
     </>

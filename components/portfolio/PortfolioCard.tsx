@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Eye } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 
@@ -9,15 +9,18 @@ import { IPortfolioItem } from "@/types";
 export default function PortfolioCard({
   project,
   index,
+  onSelect,
 }: {
   project: IPortfolioItem;
   index: number;
+  onSelect: (project: IPortfolioItem) => void;
 }) {
   const num = (index + 1).toString().padStart(2, "0");
 
   return (
     <motion.article
       layout
+      layoutId={`portfolio-card-${project._id}`}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
@@ -28,10 +31,9 @@ export default function PortfolioCard({
       }}
       className="h-full"
     >
-      <a
-        href={project.url}
-        target="_blank"
-        rel="noopener noreferrer"
+      <button
+        type="button"
+        onClick={() => onSelect(project)}
         onMouseMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
           e.currentTarget.style.setProperty(
@@ -43,7 +45,7 @@ export default function PortfolioCard({
             `${e.clientY - rect.top}px`,
           );
         }}
-        className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-line bg-surface-card transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-[0_24px_48px_-14px_rgba(12,108,171,0.2)]"
+        className="group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[24px] border border-line bg-surface-card text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-[0_24px_48px_-14px_rgba(12,108,171,0.2)]"
       >
         {/* Cursor spotlight */}
         <div
@@ -56,7 +58,7 @@ export default function PortfolioCard({
         />
 
         {/* Preview Image */}
-        <div className="relative aspect-[16/11] overflow-hidden bg-card-2">
+        <div className="relative aspect-[16/11] w-full overflow-hidden bg-card-2">
           <Image
             src={project.image}
             alt={project.title}
@@ -80,13 +82,13 @@ export default function PortfolioCard({
           </span>
 
           <span className="pointer-events-none absolute bottom-4 left-4 inline-flex translate-y-2 items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[0.75rem] font-bold text-heading opacity-0 shadow-md backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-            Live Preview
-            <ArrowUpRight className="h-3.5 w-3.5 text-brand" />
+            <Eye className="h-3.5 w-3.5 text-brand" />
+            Quick View
           </span>
         </div>
 
         {/* Body */}
-        <div className="relative z-10 flex flex-1 flex-col p-6 sm:p-7">
+        <div className="relative z-10 flex w-full flex-1 flex-col p-6 sm:p-7">
           <h3 className="m-0 mb-2.5 font-heading text-[1.15rem] font-bold leading-[1.35] tracking-[-0.02em] text-heading transition-colors duration-200 group-hover:text-brand">
             {project.title}
           </h3>
@@ -97,7 +99,7 @@ export default function PortfolioCard({
 
           <span className="mt-auto inline-flex items-center gap-2 border-t border-line pt-4 font-heading text-sm font-semibold text-heading transition-colors duration-200 group-hover:text-brand">
             <span className="relative after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 group-hover:after:scale-x-100">
-              View Project
+              Preview Project
             </span>
             <ArrowRight
               className="h-4 w-4 transition-transform duration-300 ease-brand group-hover:translate-x-1.5"
@@ -105,7 +107,7 @@ export default function PortfolioCard({
             />
           </span>
         </div>
-      </a>
+      </button>
     </motion.article>
   );
 }
