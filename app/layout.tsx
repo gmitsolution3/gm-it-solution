@@ -2,7 +2,7 @@ import { ThemeProvider } from "@/components/ui/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Caveat, Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import { Caveat, Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import "./globals.css";
 
@@ -12,10 +12,10 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const instrumentSerif = Instrument_Serif({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-instrument-serif",
-  weight: ["400"],
+  variable: "--font-fraunces",
+  weight: ["500", "600", "700"],
   style: ["normal", "italic"],
 });
 
@@ -42,7 +42,7 @@ export default function RootLayout({
       className={cn(
         "h-full antialiased",
         plusJakarta.variable,
-        instrumentSerif.variable,
+        fraunces.variable,
         caveat.variable,
       )}
       suppressHydrationWarning

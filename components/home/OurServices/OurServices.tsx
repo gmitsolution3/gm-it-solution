@@ -20,7 +20,7 @@ export default function OurServices() {
             <h2 className="m-0 font-heading text-[clamp(2rem,3.6vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.025em] text-heading">
               Solutions built around
               <br />
-              <span className="font-serif text-[1.12em] font-normal italic tracking-[-0.01em] text-hl-text">
+              <span className="font-serif text-[1.06em] font-semibold italic tracking-[-0.02em] text-hl-text">
                 your business
               </span>
             </h2>

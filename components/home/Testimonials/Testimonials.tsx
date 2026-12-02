@@ -59,7 +59,7 @@ function TestimonialCards({ duplicate = false }: { duplicate?: boolean }) {
           >
             ★★★★★
           </div>
-          <blockquote className="m-0 mb-[30px] grow font-serif text-[1.6rem] leading-[1.3] tracking-[-0.01em] text-heading">
+          <blockquote className="m-0 mb-[30px] grow font-serif text-[1.4rem] font-medium leading-[1.35] tracking-[-0.015em] text-heading">
             &ldquo;{t.content}&rdquo;
           </blockquote>
           <figcaption className="flex items-center gap-3">
@@ -96,7 +96,7 @@ export default function Testimonials() {
           </span>
           <h2 className="m-0 mb-[18px] font-heading text-[clamp(2rem,3.6vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.025em] text-heading">
             What our{" "}
-            <span className="font-serif text-[1.12em] font-normal italic tracking-[-0.01em] text-hl-text">
+            <span className="font-serif text-[1.06em] font-semibold italic tracking-[-0.02em] text-hl-text">
               clients say
             </span>
           </h2>

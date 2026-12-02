@@ -12,11 +12,11 @@ export function HeroContent() {
 
       <h1 className="mx-auto mb-[18px] max-w-[1300px] font-heading text-[clamp(2.6rem,5.2vw,4.4rem)] font-bold leading-[1.12] tracking-[-0.025em] text-heading animate-[heroIn_1.2s_var(--ease)_both]">
         Build the{" "}
-        <span className="font-serif text-[1.12em] font-normal italic tracking-[-0.01em] text-hl-text">
+        <span className="font-serif text-[1.06em] font-semibold italic tracking-[-0.02em] text-hl-text">
           software.
         </span>
         <br />
-        <span className="font-serif text-[1.12em] font-normal italic tracking-[-0.01em] text-hl-text">
+        <span className="font-serif text-[1.06em] font-semibold italic tracking-[-0.02em] text-hl-text">
           Scale the business.
         </span>
       </h1>
