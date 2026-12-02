@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 import { memo, useEffect, useState } from "react";
 
 import { ActionButton } from "@/components/ActionButton";
+import { Container } from "@/components/Container";
 import {
   Avatar,
   AvatarFallback,
@@ -61,11 +62,11 @@ const HeaderComponent = () => {
         isScrolled ? "px-4 pt-3 max-md:px-3" : "px-0 pt-0"
       }`}
     >
-      <div
-        className={`mx-auto flex items-center justify-between gap-6 border transition-all duration-500 ease-[var(--ease)] ${
+      <Container
+        className={`flex items-center justify-between gap-6 border transition-all duration-500 ease-[var(--ease)] ${
           isScrolled
             ? "h-[68px] max-md:h-[62px] max-w-[1160px] rounded-full border-white/60 bg-white/45 px-4 max-md:px-3.5 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_12px_36px_-12px_rgba(11,25,44,0.14),inset_0_1px_0_rgba(255,255,255,0.85)]"
-            : "h-[84px] max-md:h-[72px] max-w-[calc(var(--container)+var(--gutter)*2)] rounded-none border-transparent bg-transparent px-[var(--gutter)]"
+            : "h-[84px] max-md:h-[72px] rounded-none border-transparent bg-transparent"
         }`}
       >
         <Link
@@ -251,7 +252,7 @@ const HeaderComponent = () => {
             )}
           </button>
         </div>
-      </div>
+      </Container>
     </header>
   );
 };

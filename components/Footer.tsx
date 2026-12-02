@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 
+import { Container } from "@/components/Container";
+
 import {
   Facebook,
   Instagram,
@@ -77,7 +79,7 @@ const FooterComponent = () => {
 
   return (
     <footer className="border-t border-[var(--line)] bg-[var(--surface)] pt-[clamp(48px,5vw,72px)] pb-6 text-[var(--text)]">
-      <div className="mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-[var(--gutter)]">
+      <Container>
         <div className="grid grid-cols-[1.6fr_1fr_1fr_1fr_1.6fr] gap-10 max-[1199.98px]:grid-cols-3 max-md:grid-cols-2">
           {/* Column 1: Brand & Social */}
           <div className="max-[1199.98px]:col-span-3 max-md:col-span-2">
@@ -263,7 +265,7 @@ const FooterComponent = () => {
             </a>
           </nav>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 };

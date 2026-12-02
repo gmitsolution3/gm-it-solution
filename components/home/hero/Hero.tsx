@@ -1,3 +1,5 @@
+import { Container } from "@/components/Container";
+
 import { HeroContent } from "./HeroContent";
 import { HeroControlCenter } from "./HeroControlCenter";
 import { HeroDecorations } from "./HeroDecorations";
@@ -12,10 +14,10 @@ export default function Hero() {
 
       <HeroDecorations />
 
-      <div className="relative z-[2] mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-[var(--gutter)]">
+      <Container className="relative z-[2]">
         <HeroContent />
         <HeroControlCenter />
-      </div>
+      </Container>
     </section>
   );
 }

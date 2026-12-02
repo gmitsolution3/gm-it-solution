@@ -8,6 +8,8 @@ import {
   Smartphone,
 } from "lucide-react";
 
+import { Container } from "@/components/Container";
+
 const stackItems = [
   { name: "Next.js & React", icon: Code2 },
   { name: "TypeScript", icon: Braces },
@@ -21,7 +23,7 @@ const stackItems = [
 export default function TrustStrip() {
   return (
     <section className="border-y border-[var(--line)] bg-[var(--surface)]/70 py-[clamp(36px,4.5vw,56px)]">
-      <div className="mx-auto w-full max-w-[calc(var(--container)+var(--gutter)*2)] px-[var(--gutter)]">
+      <Container>
         <div className="mb-4 flex flex-wrap items-center justify-center gap-2.5 text-center text-sm">
           <span className="inline-flex items-center rounded-full border border-[color-mix(in_srgb,var(--primary)_20%,transparent)] bg-[color-mix(in_srgb,var(--primary)_8%,var(--card))] px-3.5 py-1 font-semibold text-[var(--primary)]">
             Trusted by 50+ businesses
@@ -52,7 +54,7 @@ export default function TrustStrip() {
             </div>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
