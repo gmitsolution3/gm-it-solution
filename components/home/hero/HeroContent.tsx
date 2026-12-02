@@ -43,7 +43,7 @@ export function HeroContent() {
             Our Stories
           </ActionButton>
           <span
-            className="pointer-events-none hidden rotate-4 items-end gap-1.5 font-hand text-[1.45rem] font-semibold leading-none text-hl-text md:absolute md:right-[calc(100%+14px)] md:bottom-0 md:inline-flex md:whitespace-nowrap"
+            className="pointer-events-none hidden rotate-4 items-end gap-1.5 font-hand text-[1.45rem] font-semibold leading-none text-hl-text lg:absolute lg:right-[calc(100%+14px)] lg:bottom-0 lg:inline-flex lg:whitespace-nowrap"
             aria-hidden="true"
           >
             <span className="mb-[26px] font-hand">
