@@ -2,12 +2,10 @@
 
 import {
   Users,
-  Package,
   GalleryVerticalEnd,
   FileStack,
   TrendingUp,
   TrendingDown,
-  ClipboardCheck,
 } from "lucide-react";
 import {
   Card,
@@ -27,10 +25,6 @@ export default function DashboardPage() {
     "/users"
   );
 
-  const { data: servicesData, isLoading: servicesLoading } = useFetch<{ data: any[] }>(
-    "/services"
-  );
-
   const { data: teamData, isLoading: teamLoading } = useFetch<{ data: any[] }>(
     "/team-members"
   );
@@ -39,7 +33,6 @@ export default function DashboardPage() {
     "/job-postings"
   );
 
-  const servicesList = servicesData?.data || [];
   const teamMembers = teamData?.data || [];
   const jobPostings = jobsData?.data || [];
   const userList = userData?.data || [];
@@ -53,15 +46,6 @@ export default function DashboardPage() {
       icon: Users,
       color: "text-blue-600",
       bgColor: "bg-blue-100",
-    },
-    {
-      title: "Total Services",
-      value: `${servicesList.length}`,
-      change: servicesLoading ? "Loading..." : "",
-      trend: "up",
-      icon: Package,
-      color: "text-purple-600",
-      bgColor: "bg-purple-100",
     },
     {
       title: "Team Members",
@@ -207,23 +191,6 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 gap-3">
-              <Button
-                variant="outline"
-                className="justify-start h-auto p-4 hover:text-white"
-                asChild
-              >
-                <Link href="/admin-dashboard/services">
-                  <div className="flex flex-col items-start">
-                    <ClipboardCheck className="h-5 w-5 mb-2" />
-                    <span className="font-medium">
-                      Add New Service
-                    </span>
-                    <span className="text-xs">
-                      Create a new service offering
-                    </span>
-                  </div>
-                </Link>
-              </Button>
               <Button
                 variant="outline"
                 className="justify-start h-auto p-4 hover:text-white"

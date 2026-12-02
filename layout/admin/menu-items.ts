@@ -1,6 +1,5 @@
 import { DashboardMenu } from "@/utils";
 import {
-  ClipboardCheck,
   FileStack,
   GalleryVerticalEnd,
   LayoutDashboard,
@@ -20,11 +19,6 @@ export const mainMenuItems = [
     title: "Dashboard",
     url: dashboardMenu.defineUrl("/"),
     icon: LayoutDashboard,
-  },
-  {
-    title: "Services",
-    url: dashboardMenu.defineUrl("/services"),
-    icon: ClipboardCheck,
   },
   {
     title: "portfolios",

@@ -2,24 +2,13 @@
 
 import CTAButton from "@/components/CTAButton";
 import CTA from "@/components/home/CTA";
-import ServiceLoading from "@/components/service/ServiceLoading";
-import ServiceEmpty from "@/components/service/ServiceEmpty";
-import { useFetch } from "@/hooks/swr/useFetch";
-import { IService } from "@/types";
+import { servicesData } from "@/data/services";
 import { motion } from "motion/react";
 import { Check } from "lucide-react";
 import Image from "next/image";
 import { memo } from "react";
 
 const ServicesPageComponent = () => {
-  const { data, isLoading } = useFetch("/services");
-
-  const services: IService[] = data?.data || [];
-
-  if (isLoading) {
-    return <ServiceLoading />;
-  }
-
   return (
     <>
       {/* Hero Section */}
@@ -65,113 +54,104 @@ const ServicesPageComponent = () => {
       {/* Services */}
       <section className="py-20">
         <div className="container mx-auto px-4 lg:px-8">
-          {services.length === 0 ? (
-            /* Empty State */
-            <ServiceEmpty />
-          ) : (
-            /* Services Grid */
-            <div className="space-y-24">
-              {services.map((service, index) => {
-                const isEven = index % 2 === 0;
+          <div className="space-y-24">
+            {servicesData.map((service, index) => {
+              const isEven = index % 2 === 0;
 
-                return (
-                  <motion.div
-                    key={service._id}
-                    id={service._id}
-                    initial={{
-                      opacity: 0,
-                      x: isEven ? -120 : 120,
-                      scale: 0.95,
-                    }}
-                    whileInView={{
-                      opacity: 1,
-                      x: 0,
-                      scale: 1,
-                    }}
-                    viewport={{
-                      once: true,
-                      amount: 0.3,
-                    }}
-                    transition={{
-                      duration: 0.9,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="grid lg:grid-cols-2 gap-12 items-center"
-                  >
-                    {/* Content */}
-                    <div className={!isEven ? "lg:order-2" : ""}>
-                      <div className="relative w-16 h-16 rounded-none bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-6 overflow-hidden">
+              return (
+                <motion.div
+                  key={service.id}
+                  id={service.id}
+                  initial={{
+                    opacity: 0,
+                    x: isEven ? -120 : 120,
+                    scale: 0.95,
+                  }}
+                  whileInView={{
+                    opacity: 1,
+                    x: 0,
+                    scale: 1,
+                  }}
+                  viewport={{
+                    once: true,
+                    amount: 0.3,
+                  }}
+                  transition={{
+                    duration: 0.9,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="grid lg:grid-cols-2 gap-12 items-center"
+                >
+                  {/* Content */}
+                  <div className={!isEven ? "lg:order-2" : ""}>
+                    <div className="relative w-16 h-16 rounded-none bg-gradient-to-br from-primary to-accent flex items-center justify-center mb-6 overflow-hidden">
+                      <service.icon
+                        className="w-8 h-8 text-white"
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                      {service.title}
+                    </h2>
+
+                    <p className="text-lg text-muted-foreground mb-8">
+                      {service.description}
+                    </p>
+
+                    <div className="grid sm:grid-cols-2 gap-3 mb-8">
+                      {service.features.map((feature) => (
+                        <div
+                          key={feature}
+                          className="flex items-center gap-2"
+                        >
+                          <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center">
+                            <Check className="w-3 h-3 text-primary" />
+                          </div>
+
+                          <span className="text-muted-foreground">
+                            {feature}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap gap-2 mb-8">
+                      {service.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-3 py-1 text-sm bg-muted rounded-none text-muted-foreground"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex items-start">
+                      <CTAButton href="/contact">
+                        Get Started
+                      </CTAButton>
+                    </div>
+                  </div>
+
+                  {/* Image */}
+                  <div className={!isEven ? "lg:order-1" : ""}>
+                    <div className="aspect-[4/3] rounded-none bg-gradient-to-br from-primary/10 to-accent/10 p-2 flex items-center justify-center">
+                      <div className="relative w-full h-full overflow-hidden rounded-none">
                         <Image
-                          src={service.icon}
-                          alt={service.title}
+                          src={service.image}
+                          alt={`${service.title} preview`}
                           fill
-                          sizes="64px"
-                          className="object-cover"
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          className="object-cover rounded-none transition-transform duration-700 hover:scale-110"
                         />
                       </div>
-
-                      <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-                        {service.title}
-                      </h2>
-
-                      <p className="text-lg text-muted-foreground mb-8">
-                        {service.description}
-                      </p>
-
-                      <div className="grid sm:grid-cols-2 gap-3 mb-8">
-                        {service.features?.map((feature) => (
-                          <div
-                            key={feature}
-                            className="flex items-center gap-2"
-                          >
-                            <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center">
-                              <Check className="w-3 h-3 text-primary" />
-                            </div>
-
-                            <span className="text-muted-foreground">
-                              {feature}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="flex flex-wrap gap-2 mb-8">
-                        {service.technologies?.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-3 py-1 text-sm bg-muted rounded-none text-muted-foreground"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="flex items-start">
-                        <CTAButton href="/contact">
-                          Get Started
-                        </CTAButton>
-                      </div>
                     </div>
-
-                    {/* Image */}
-                    <div className={!isEven ? "lg:order-1" : ""}>
-                      <div className="aspect-[4/3] rounded-none bg-gradient-to-br from-primary/10 to-accent/10 p-2 flex items-center justify-center">
-                        <div className="relative w-full h-full overflow-hidden rounded-none">
-                          <Image
-                            src={service.image}
-                            alt={`${service.title} preview`}
-                            fill
-                            sizes="(max-width: 1024px) 100vw, 50vw"
-                            className="object-cover rounded-none transition-transform duration-700 hover:scale-110"
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          )}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
