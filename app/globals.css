@@ -3324,6 +3324,26 @@
 @custom-variant dark (&:is(.dark *)); /* =========================================    THEME ========================================= */
 @theme {
   --font-sans: Poppins, system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+  --color-brand: var(--primary);
+  --color-brand-soft: var(--primary-soft);
+  --color-hl: var(--hl);
+  --color-hl-ink: var(--hl-ink);
+  --color-hl-text: var(--hl-text);
+  --color-heading: var(--heading);
+  --color-body: var(--text);
+  --color-subtle: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-glass: var(--glass);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --shadow-brand: var(--shadow);
+  --ease-brand: var(--ease);
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));

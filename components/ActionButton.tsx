@@ -21,26 +21,26 @@ const variantStyles: Record<
 > = {
   filled: {
     button:
-      "bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] hover:shadow-[0_12px_28px_-12px_rgba(34,158,218,0.55)]",
-    icon: "bg-[var(--hl)] text-[var(--hl-ink)] transition-colors duration-[350ms] ease-[var(--ease)] group-hover:bg-[var(--primary)]",
-    fill: "bg-[var(--hl)]",
+      "bg-brand text-white hover:bg-brand hover:text-white hover:shadow-[0_12px_28px_-12px_rgba(34,158,218,0.55)]",
+    icon: "bg-hl text-hl-ink transition-colors duration-[350ms] ease-brand group-hover:bg-brand",
+    fill: "bg-hl",
   },
   outline: {
     button:
-      "border-[var(--line-strong)] bg-transparent text-[var(--heading)] hover:border-[var(--primary)] hover:bg-transparent hover:text-white",
-    icon: "bg-[var(--card-2)] text-[var(--heading)] transition-colors duration-[350ms] ease-[var(--ease)] group-hover:bg-[var(--hl)] group-hover:text-[var(--hl-ink)]",
-    fill: "bg-[var(--primary)]",
+      "border-line-strong bg-transparent text-heading hover:border-brand hover:bg-transparent hover:text-white",
+    icon: "bg-card-2 text-heading transition-colors duration-[350ms] ease-brand group-hover:bg-hl group-hover:text-hl-ink",
+    fill: "bg-brand",
   },
   ink: {
     button:
-      "bg-[var(--heading)] text-[var(--bg)] hover:bg-[var(--heading)] hover:text-[var(--bg)]",
-    icon: "bg-[var(--accent)] text-[var(--accent-ink)]",
-    fill: "bg-[var(--primary)]",
+      "bg-heading text-white hover:bg-heading hover:text-white",
+    icon: "bg-brand text-white",
+    fill: "bg-brand",
   },
 };
 
 const baseButtonClasses =
-  "group relative inline-flex h-auto items-center gap-[14px] rounded-full border border-transparent py-[7px] pr-[7px] pl-[26px] font-[family-name:var(--heading-font)] text-[0.95rem] leading-none font-semibold whitespace-nowrap cursor-pointer overflow-hidden transition-[color,box-shadow,border-color] duration-[350ms] ease-[var(--ease)] active:translate-y-0";
+  "group relative inline-flex h-auto items-center gap-[14px] rounded-full border border-transparent py-[7px] pr-[7px] pl-[26px] font-heading text-[0.95rem] leading-none font-semibold whitespace-nowrap cursor-pointer overflow-hidden transition-[color,box-shadow,border-color] duration-[350ms] ease-brand active:translate-y-0";
 
 const baseIconClasses =
   "relative z-10 grid size-[42px] shrink-0 place-items-center overflow-hidden rounded-full text-[1.15rem]";
@@ -123,7 +123,7 @@ export function ActionButton({
       aria-hidden="true"
       style={{ left: coords.x, top: coords.y }}
       className={cn(
-        "pointer-events-none absolute z-0 aspect-square w-[260%] -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-[750ms] ease-[var(--ease)]",
+        "pointer-events-none absolute z-0 aspect-square w-[260%] -translate-x-1/2 -translate-y-1/2 rounded-full transition-transform duration-[750ms] ease-brand",
         styles.fill,
         fillClassName,
         isHovered ? "scale-100" : "scale-0",
@@ -150,10 +150,10 @@ export function ActionButton({
         className={cn(baseIconClasses, styles.icon, iconClassName)}
         aria-hidden="true"
       >
-        <span className="grid place-items-center transition-transform duration-[400ms] ease-[var(--ease)] group-hover:translate-x-8 group-hover:-translate-y-8">
+        <span className="grid place-items-center transition-transform duration-[400ms] ease-brand group-hover:translate-x-8 group-hover:-translate-y-8">
           {iconContent}
         </span>
-        <span className="absolute inset-0 grid place-items-center -translate-x-8 translate-y-8 transition-transform duration-[400ms] ease-[var(--ease)] group-hover:translate-x-0 group-hover:translate-y-0">
+        <span className="absolute inset-0 grid place-items-center -translate-x-8 translate-y-8 transition-transform duration-[400ms] ease-brand group-hover:translate-x-0 group-hover:translate-y-0">
           {iconContent}
         </span>
       </motion.span>

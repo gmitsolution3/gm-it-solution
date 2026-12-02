@@ -254,16 +254,16 @@ function MilestoneWheelItem({
     <motion.div
       ref={itemRef}
       style={{ scale, opacity }}
-      className="flex snap-center items-start gap-3 border-b border-[var(--line)]/60 px-5 py-3 text-[0.82rem] will-change-transform"
+      className="flex snap-center items-start gap-3 border-b border-line/60 px-5 py-3 text-[0.82rem] will-change-transform"
     >
-      <CheckCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--success)]" />
+      <CheckCheck className="mt-0.5 h-4 w-4 shrink-0 text-success" />
       <span>
-        <b className="block font-medium text-[var(--heading)]">
+        <b className="block font-medium text-heading">
           {item.title}
         </b>
         {item.detail}
       </span>
-      <time className="ml-auto whitespace-nowrap text-[0.75rem] text-[var(--muted)]">
+      <time className="ml-auto whitespace-nowrap text-[0.75rem] text-subtle">
         {item.time}
       </time>
     </motion.div>
@@ -369,7 +369,7 @@ export function HeroControlCenter() {
       className="relative z-[2] mx-auto mt-20 max-md:mt-14 will-change-transform"
     >
       <span
-        className="pointer-events-none absolute -top-11 left-6 z-20 inline-flex -rotate-3 items-end gap-1.5 font-[family-name:var(--hand-font)] text-[1.45rem] font-semibold leading-none text-[var(--hl-text)] max-[1199.98px]:hidden"
+        className="pointer-events-none absolute -top-11 left-6 z-20 inline-flex -rotate-3 items-end gap-1.5 font-hand text-[1.45rem] font-semibold leading-none text-hl-text max-[1199.98px]:hidden"
         aria-hidden="true"
       >
         <svg
@@ -379,23 +379,23 @@ export function HeroControlCenter() {
           <path d="M56 10 C 34 8, 22 22, 24 40" />
           <path d="M16 32 L24 40 L32 31" />
         </svg>
-        <span className="mb-3 font-[family-name:var(--hand-font)]">
+        <span className="mb-3 font-hand">
           We build these — click to explore
         </span>
       </span>
 
       <div
-        className="relative overflow-hidden rounded-t-[28px] border border-b-0 border-[var(--line-strong)] bg-[var(--surface)] text-left shadow-[var(--shadow)]"
+        className="relative overflow-hidden rounded-t-[28px] border border-b-0 border-line-strong bg-surface text-left shadow-brand"
         role="region"
         aria-label="GM IT Solution delivery workflow"
       >
-      <div className="flex items-center gap-4 border-b border-[var(--line)] px-5 py-3.5">
+      <div className="flex items-center gap-4 border-b border-line px-5 py-3.5">
         <span className="flex gap-[7px]" aria-hidden="true">
-          <span className="size-3 rounded-full bg-[var(--card-2)]" />
-          <span className="size-3 rounded-full bg-[var(--card-2)]" />
-          <span className="size-3 rounded-full bg-[var(--card-2)]" />
+          <span className="size-3 rounded-full bg-card-2" />
+          <span className="size-3 rounded-full bg-card-2" />
+          <span className="size-3 rounded-full bg-card-2" />
         </span>
-        <span className="flex-grow text-[0.88rem] font-medium text-[var(--heading)]">
+        <span className="flex-grow text-[0.88rem] font-medium text-heading">
           GM IT Control Center · Product Engineering Pipeline
         </span>
         <span className={`${statusBadgeClass} max-md:hidden`}>
@@ -406,8 +406,8 @@ export function HeroControlCenter() {
 
       <div className="grid min-h-[520px] grid-cols-[240px_1fr_330px] max-[1399.98px]:grid-cols-[210px_1fr_290px] max-[1199.98px]:grid-cols-[1fr_300px] max-[991.98px]:grid-cols-1">
         {/* Left Sidebar */}
-        <div className="border-r border-[var(--line)] px-3.5 py-5 max-[1199.98px]:hidden">
-          <span className="mx-2 mb-3 block text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
+        <div className="border-r border-line px-3.5 py-5 max-[1199.98px]:hidden">
+          <span className="mx-2 mb-3 block text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-subtle">
             Core Capabilities
           </span>
           <div className="flex flex-col gap-1">
@@ -418,44 +418,44 @@ export function HeroControlCenter() {
                   key={cap.id}
                   type="button"
                   onClick={() => setActiveId(cap.id)}
-                  className={`flex w-full cursor-pointer items-center gap-3 rounded-[12px] p-2.5 text-left text-[0.88rem] text-[var(--heading)] transition-colors ${
+                  className={`flex w-full cursor-pointer items-center gap-3 rounded-[12px] p-2.5 text-left text-[0.88rem] text-heading transition-colors ${
                     isActive
-                      ? "bg-[var(--card-2)] font-medium"
-                      : "hover:bg-[var(--card-2)]/60"
+                      ? "bg-card-2 font-medium"
+                      : "hover:bg-card-2/60"
                   }`}
                 >
                   <span
                     className={`grid size-9 shrink-0 place-items-center rounded-[10px] text-[1rem] transition-colors ${
                       isActive
                         ? "bg-[image:var(--grad)] text-white"
-                        : "bg-[var(--card-2)] text-[var(--heading)]"
+                        : "bg-card-2 text-heading"
                     }`}
                   >
                     <cap.icon className="w-4 h-4" />
                   </span>
                   <span className="min-w-0 flex-1">
                     {cap.title}
-                    <small className="block text-[0.75rem] font-normal text-[var(--muted)]">
+                    <small className="block text-[0.75rem] font-normal text-subtle">
                       {cap.subtitle}
                     </small>
                   </span>
                   <span
                     className={`size-2 shrink-0 rounded-full transition-colors ${
                       isActive
-                        ? "bg-[var(--primary)]"
-                        : "bg-[var(--line-strong)]"
+                        ? "bg-brand"
+                        : "bg-line-strong"
                     }`}
                   />
                 </button>
               );
             })}
           </div>
-          <div className="mx-2 mt-6 rounded-[14px] bg-[var(--card)] p-4 text-[0.8rem]">
+          <div className="mx-2 mt-6 rounded-[14px] bg-surface-card p-4 text-[0.8rem]">
             Projects delivered
-            <strong className="block font-[family-name:var(--heading-font)] text-[1.6rem] tabular-nums text-[var(--heading)]">
+            <strong className="block font-heading text-[1.6rem] tabular-nums text-heading">
               {deliveredCount}+
             </strong>
-            <div className="mt-2.5 h-1.5 overflow-hidden rounded-[6px] bg-[var(--card-2)]">
+            <div className="mt-2.5 h-1.5 overflow-hidden rounded-[6px] bg-card-2">
               <motion.span
                 initial={{ width: "0%" }}
                 animate={{ width: isSettled ? "72%" : "0%" }}
@@ -473,8 +473,8 @@ export function HeroControlCenter() {
         <HeroWorkflowGraph graph={activeCapability.graph} />
 
         {/* Right Scrollable Apple-Dial Milestones */}
-        <div className="flex flex-col border-l border-[var(--line)] max-[991.98px]:border-t max-[991.98px]:border-l-0">
-          <div className="flex items-center justify-between border-b border-[var(--line)] px-5 py-[18px] text-[0.88rem] font-semibold text-[var(--heading)]">
+        <div className="flex flex-col border-l border-line max-[991.98px]:border-t max-[991.98px]:border-l-0">
+          <div className="flex items-center justify-between border-b border-line px-5 py-[18px] text-[0.88rem] font-semibold text-heading">
             Recent milestones
             <span className={statusBadgeClass}>
               <span className="size-1.5 rounded-full bg-emerald-500" />
@@ -484,7 +484,7 @@ export function HeroControlCenter() {
           <div className="relative flex-grow">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-3 top-1/2 z-10 h-[58px] -translate-y-1/2 rounded-xl border border-[var(--primary)]/15 bg-[var(--primary)]/[0.04]"
+              className="pointer-events-none absolute inset-x-3 top-1/2 z-10 h-[58px] -translate-y-1/2 rounded-xl border border-brand/15 bg-brand/[0.04]"
             />
             <div
               ref={milestonesScrollRef}

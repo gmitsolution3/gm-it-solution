@@ -61,7 +61,7 @@ const socialLinks = [
 ];
 
 const footerLinkClass =
-  "relative inline-block w-fit pb-0.5 transition-colors hover:text-[var(--primary)] after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-[var(--primary)] after:transition-transform after:duration-300 after:ease-[var(--ease)] hover:after:scale-x-100";
+  "relative inline-block w-fit pb-0.5 transition-colors hover:text-brand after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 after:ease-brand hover:after:scale-x-100";
 
 const FooterComponent = () => {
   const [email, setEmail] = useState("");
@@ -78,14 +78,14 @@ const FooterComponent = () => {
   };
 
   return (
-    <footer className="border-t border-[var(--line)] bg-[var(--surface)] pt-[clamp(48px,5vw,72px)] pb-6 text-[var(--text)]">
+    <footer className="border-t border-line bg-surface pt-[clamp(48px,5vw,72px)] pb-6 text-body">
       <Container>
         <div className="grid grid-cols-[1.6fr_1fr_1fr_1fr_1.6fr] gap-10 max-[1199.98px]:grid-cols-3 max-md:grid-cols-2">
           {/* Column 1: Brand & Social */}
           <div className="max-[1199.98px]:col-span-3 max-md:col-span-2">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 font-[family-name:var(--heading-font)] text-[1.45rem] font-bold tracking-[-0.04em] text-[var(--heading)]"
+              className="inline-flex items-center gap-2.5 font-heading text-[1.45rem] font-bold tracking-[-0.04em] text-heading"
               aria-label="GM IT Solution home"
             >
               <Image
@@ -108,13 +108,13 @@ const FooterComponent = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="group relative grid size-10 place-items-center overflow-hidden rounded-full border border-[color-mix(in_srgb,var(--primary)_20%,transparent)] bg-[color-mix(in_srgb,var(--primary)_8%,var(--card))] text-[var(--primary)] shadow-xs transition-all duration-300 ease-[var(--ease)] hover:-translate-y-1 hover:border-[var(--primary)] hover:text-white hover:shadow-[0_10px_22px_-8px_rgba(8,111,179,0.55)] [&_svg]:size-[18px]"
+                  className="group relative grid size-10 place-items-center overflow-hidden rounded-full border border-[color-mix(in_srgb,var(--primary)_20%,transparent)] bg-[color-mix(in_srgb,var(--primary)_8%,var(--card))] text-brand shadow-xs transition-all duration-300 ease-brand hover:-translate-y-1 hover:border-brand hover:text-white hover:shadow-[0_10px_22px_-8px_rgba(8,111,179,0.55)] [&_svg]:size-[18px]"
                 >
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 translate-y-full rounded-full bg-[image:var(--grad)] transition-transform duration-300 ease-[var(--ease)] group-hover:translate-y-0"
+                    className="pointer-events-none absolute inset-0 translate-y-full rounded-full bg-[image:var(--grad)] transition-transform duration-300 ease-brand group-hover:translate-y-0"
                   />
-                  <span className="relative z-10 grid place-items-center transition-transform duration-300 ease-[var(--ease)] group-hover:scale-110">
+                  <span className="relative z-10 grid place-items-center transition-transform duration-300 ease-brand group-hover:scale-110">
                     <social.icon />
                   </span>
                 </a>
@@ -124,7 +124,7 @@ const FooterComponent = () => {
 
           {/* Column 2: Company */}
           <div>
-            <h2 className="mb-[22px] font-[family-name:var(--heading-font)] text-[1.05rem] font-semibold tracking-[-0.01em] text-[var(--heading)]">
+            <h2 className="mb-[22px] font-heading text-[1.05rem] font-semibold tracking-[-0.01em] text-heading">
               Company
             </h2>
             <ul className="grid gap-3">
@@ -140,7 +140,7 @@ const FooterComponent = () => {
 
           {/* Column 3: Services */}
           <div>
-            <h2 className="mb-[22px] font-[family-name:var(--heading-font)] text-[1.05rem] font-semibold tracking-[-0.01em] text-[var(--heading)]">
+            <h2 className="mb-[22px] font-heading text-[1.05rem] font-semibold tracking-[-0.01em] text-heading">
               Services
             </h2>
             <ul className="grid gap-3">
@@ -156,7 +156,7 @@ const FooterComponent = () => {
 
           {/* Column 4: Resources */}
           <div>
-            <h2 className="mb-[22px] font-[family-name:var(--heading-font)] text-[1.05rem] font-semibold tracking-[-0.01em] text-[var(--heading)]">
+            <h2 className="mb-[22px] font-heading text-[1.05rem] font-semibold tracking-[-0.01em] text-heading">
               Resources
             </h2>
             <ul className="grid gap-3">
@@ -172,14 +172,14 @@ const FooterComponent = () => {
 
           {/* Column 5: Newsletter & Contact */}
           <div className="max-[1199.98px]:col-span-3 max-md:col-span-2">
-            <h2 className="mb-[22px] font-[family-name:var(--heading-font)] text-[1.05rem] font-semibold tracking-[-0.01em] text-[var(--heading)]">
+            <h2 className="mb-[22px] font-heading text-[1.05rem] font-semibold tracking-[-0.01em] text-heading">
               Stay Updated
             </h2>
             <p className="text-sm">
               Get engineering insights and product updates—no spam.
             </p>
             <form
-              className="mt-[18px] flex gap-1.5 rounded-full border border-[var(--line-strong)] bg-[var(--card)] p-1.5"
+              className="mt-[18px] flex gap-1.5 rounded-full border border-line-strong bg-surface-card p-1.5"
               onSubmit={handleSubscribe}
               noValidate
             >
@@ -193,7 +193,7 @@ const FooterComponent = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your email address"
                 required
-                className="min-w-0 flex-grow border-0 bg-transparent px-4 text-[var(--heading)] placeholder:text-[var(--muted)] focus:outline-none"
+                className="min-w-0 flex-grow border-0 bg-transparent px-4 text-heading placeholder:text-subtle focus:outline-none"
               />
               <button
                 type="submit"
@@ -207,15 +207,15 @@ const FooterComponent = () => {
               <p
                 className={`mt-2 min-h-6 text-[0.85rem] ${
                   statusMsg.startsWith("Thanks")
-                    ? "text-[var(--success)]"
-                    : "text-[var(--danger)]"
+                    ? "text-success"
+                    : "text-danger"
                 }`}
                 aria-live="polite"
               >
                 {statusMsg}
               </p>
             )}
-            <div className="mt-4 space-y-2 text-xs text-[var(--text)]">
+            <div className="mt-4 space-y-2 text-xs text-body">
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-[#086FB3] shrink-0" />
                 <span>gmitsolution.net@gmail.com</span>
@@ -224,7 +224,7 @@ const FooterComponent = () => {
                 <Phone className="w-3.5 h-3.5 text-[#086FB3] shrink-0" />
                 <a
                   href="tel:+8801898796506"
-                  className="transition-colors hover:text-[var(--primary)]"
+                  className="transition-colors hover:text-brand"
                 >
                   +880 1898-796506
                 </a>
@@ -238,13 +238,13 @@ const FooterComponent = () => {
         </div>
 
         <div
-          className="mt-7 select-none whitespace-nowrap bg-[linear-gradient(180deg,color-mix(in_srgb,var(--primary)_22%,transparent),transparent)] bg-clip-text text-center font-[family-name:var(--heading-font)] text-[clamp(2.4rem,9vw,6.75rem)] font-extrabold leading-[0.92] tracking-[-0.07em] text-transparent"
+          className="mt-7 select-none whitespace-nowrap bg-[linear-gradient(180deg,color-mix(in_srgb,var(--primary)_22%,transparent),transparent)] bg-clip-text text-center font-heading text-[clamp(2.4rem,9vw,6.75rem)] font-extrabold leading-[0.92] tracking-[-0.07em] text-transparent"
           aria-hidden="true"
         >
           GM IT Solution
         </div>
 
-        <div className="flex flex-wrap justify-between gap-4 border-t border-[var(--line)] pt-7 text-[0.9rem]">
+        <div className="flex flex-wrap justify-between gap-4 border-t border-line pt-7 text-[0.9rem]">
           <span>
             © {new Date().getFullYear()} GM IT Solution. All rights reserved.
           </span>

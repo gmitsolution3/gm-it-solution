@@ -58,12 +58,12 @@ const HeaderComponent = () => {
 
   return (
     <header
-      className={`fixed top-0 right-0 left-0 z-[1000] transition-[padding] duration-500 ease-[var(--ease)] ${
+      className={`fixed top-0 right-0 left-0 z-[1000] transition-[padding] duration-500 ease-brand ${
         isScrolled ? "px-4 pt-3 max-md:px-3" : "px-0 pt-0"
       }`}
     >
       <Container
-        className={`flex items-center justify-between gap-6 border transition-all duration-500 ease-[var(--ease)] ${
+        className={`flex items-center justify-between gap-6 border transition-all duration-500 ease-brand ${
           isScrolled
             ? "h-[68px] max-md:h-[62px] max-w-[1160px] rounded-full border-white/60 bg-white/45 px-4 max-md:px-3.5 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_12px_36px_-12px_rgba(11,25,44,0.14),inset_0_1px_0_rgba(255,255,255,0.85)]"
             : "h-[84px] max-md:h-[72px] rounded-none border-transparent bg-transparent"
@@ -71,7 +71,7 @@ const HeaderComponent = () => {
       >
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 font-[family-name:var(--heading-font)] text-[1.45rem] font-bold tracking-[-0.04em] text-[var(--heading)]"
+          className="inline-flex items-center gap-2.5 font-heading text-[1.45rem] font-bold tracking-[-0.04em] text-heading"
           aria-label="GM IT Solution home"
         >
           <Image
@@ -85,7 +85,7 @@ const HeaderComponent = () => {
         </Link>
 
         <nav
-          className={`max-[1199.98px]:fixed max-[1199.98px]:right-[var(--gutter)] max-[1199.98px]:left-[var(--gutter)] max-[1199.98px]:max-h-[calc(100vh-100px)] max-[1199.98px]:overflow-y-auto max-[1199.98px]:transition-all max-[1199.98px]:duration-300 max-[1199.98px]:ease-[var(--ease)] ${
+          className={`max-[1199.98px]:fixed max-[1199.98px]:right-[var(--gutter)] max-[1199.98px]:left-[var(--gutter)] max-[1199.98px]:max-h-[calc(100vh-100px)] max-[1199.98px]:overflow-y-auto max-[1199.98px]:transition-all max-[1199.98px]:duration-300 max-[1199.98px]:ease-brand ${
             isScrolled
               ? "max-[1199.98px]:top-[86px] max-md:top-[80px]"
               : "max-[1199.98px]:top-[84px] max-md:top-[72px]"
@@ -98,10 +98,10 @@ const HeaderComponent = () => {
           aria-label="Main navigation"
         >
           <ul
-            className={`flex items-center gap-[2px] rounded-full border p-[5px] transition-all duration-500 ease-[var(--ease)] max-[1199.98px]:flex-col max-[1199.98px]:items-stretch max-[1199.98px]:rounded-[var(--radius-lg)] max-[1199.98px]:border-[var(--line)] max-[1199.98px]:bg-[var(--card)] max-[1199.98px]:p-[10px] max-[1199.98px]:shadow-[var(--shadow)] ${
+            className={`flex items-center gap-[2px] rounded-full border p-[5px] transition-all duration-500 ease-brand max-[1199.98px]:flex-col max-[1199.98px]:items-stretch max-[1199.98px]:rounded-[var(--radius-lg)] max-[1199.98px]:border-line max-[1199.98px]:bg-surface-card max-[1199.98px]:p-[10px] max-[1199.98px]:shadow-brand ${
               isScrolled
                 ? "min-[1200px]:border-transparent min-[1200px]:bg-transparent min-[1200px]:backdrop-blur-none"
-                : "border-[var(--line)] bg-[var(--glass)] backdrop-blur-[14px]"
+                : "border-line bg-glass backdrop-blur-[14px]"
             }`}
           >
             {navLinks.map((link) => {
@@ -113,7 +113,7 @@ const HeaderComponent = () => {
                     className={`relative inline-flex max-[1199.98px]:w-full items-center gap-[3px] px-3 py-[9px] rounded-full text-[0.9rem] font-medium transition-colors max-[1199.98px]:px-4 max-[1199.98px]:py-3 max-[1199.98px]:text-base ${
                       isActive
                         ? "text-white"
-                        : "text-[var(--text)] hover:bg-[var(--card-2)] hover:text-[var(--heading)]"
+                        : "text-body hover:bg-card-2 hover:text-heading"
                     }`}
                   >
                     {isActive && (
@@ -124,7 +124,7 @@ const HeaderComponent = () => {
                           stiffness: 380,
                           damping: 32,
                         }}
-                        className="absolute inset-0 z-0 rounded-full bg-[var(--primary)]"
+                        className="absolute inset-0 z-0 rounded-full bg-brand"
                         aria-hidden="true"
                       />
                     )}
@@ -133,19 +133,19 @@ const HeaderComponent = () => {
                 </li>
               );
             })}
-            <li className="mt-1 hidden border-t border-[var(--line)] pt-2.5 max-[1199.98px]:flex max-[1199.98px]:flex-col max-[1199.98px]:gap-2.5">
+            <li className="mt-1 hidden border-t border-line pt-2.5 max-[1199.98px]:flex max-[1199.98px]:flex-col max-[1199.98px]:gap-2.5">
               {!isPending && !user && (
                 <div className="grid grid-cols-2 gap-2">
                   <Link
                     href="/login"
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--line-strong)] bg-transparent px-4 py-2.5 text-sm font-semibold text-[var(--heading)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-line-strong bg-transparent px-4 py-2.5 text-sm font-semibold text-heading transition-colors hover:border-brand hover:text-brand"
                   >
                     <User className="h-4 w-4" />
                     Login
                   </Link>
                   <Link
                     href="/register"
-                    className="inline-flex items-center justify-center rounded-full bg-[var(--card-2)] px-4 py-2.5 text-sm font-semibold text-[var(--heading)] transition-colors hover:bg-[var(--primary)] hover:text-white"
+                    className="inline-flex items-center justify-center rounded-full bg-card-2 px-4 py-2.5 text-sm font-semibold text-heading transition-colors hover:bg-brand hover:text-white"
                   >
                     Register
                   </Link>
@@ -171,7 +171,7 @@ const HeaderComponent = () => {
 
           {isPending ? (
             <div
-              className="size-12 animate-pulse rounded-full border border-[var(--line)] bg-[var(--card-2)]"
+              className="size-12 animate-pulse rounded-full border border-line bg-card-2"
               aria-hidden="true"
             />
           ) : user ? (
@@ -180,14 +180,14 @@ const HeaderComponent = () => {
                 <button
                   type="button"
                   aria-label="Account menu"
-                  className="grid size-12 cursor-pointer place-items-center rounded-full border border-[var(--line)] bg-[var(--card)] p-0.5 transition-colors hover:border-[var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
+                  className="grid size-12 cursor-pointer place-items-center rounded-full border border-line bg-surface-card p-0.5 transition-colors hover:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                 >
                   <Avatar className="size-full">
                     <AvatarImage
                       src={user.image ?? undefined}
                       alt={user.name || "User"}
                     />
-                    <AvatarFallback className="bg-[var(--primary)] text-sm font-semibold text-white">
+                    <AvatarFallback className="bg-brand text-sm font-semibold text-white">
                       {getUserInitials(user.name || user.email || "")}
                     </AvatarFallback>
                   </Avatar>
@@ -196,10 +196,10 @@ const HeaderComponent = () => {
               <DropdownMenuContent align="end" className="z-[1100] w-56">
                 <DropdownMenuLabel className="font-normal">
                   <div className="flex flex-col gap-0.5">
-                    <p className="truncate text-sm font-semibold text-[var(--heading)]">
+                    <p className="truncate text-sm font-semibold text-heading">
                       {user.name || "Account"}
                     </p>
-                    <p className="truncate text-xs text-[var(--muted)]">
+                    <p className="truncate text-xs text-subtle">
                       {user.email}
                     </p>
                   </div>
@@ -239,7 +239,7 @@ const HeaderComponent = () => {
 
           <button
             type="button"
-            className="hidden max-[1199.98px]:grid place-items-center w-12 h-12 border border-[var(--line)] rounded-full bg-[var(--card)] text-[var(--heading)] text-[1.3rem] cursor-pointer"
+            className="hidden max-[1199.98px]:grid place-items-center w-12 h-12 border border-line rounded-full bg-surface-card text-heading text-[1.3rem] cursor-pointer"
             aria-label="Toggle menu"
             aria-controls="mainMenu"
             aria-expanded={isMobileMenuOpen}

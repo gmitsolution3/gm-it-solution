@@ -67,12 +67,13 @@ export default function WhyChooseUs() {
       <Container>
         <div className="mb-12 grid grid-cols-[1.2fr_1fr] items-end gap-8 max-[991.98px]:grid-cols-1 max-[991.98px]:gap-4">
           <div>
-            <span className="mb-[22px] inline-flex items-center text-[0.78rem] font-bold uppercase tracking-[0.14em] text-[var(--primary)]">
+            <span className="mb-[22px] inline-flex items-center text-[0.78rem] font-bold uppercase tracking-[0.14em] text-brand">
               Typical Agencies vs. GM IT Solution
             </span>
-            <h2 className="m-0 font-[family-name:var(--heading-font)] text-[clamp(2rem,3.6vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[var(--heading)]">
-              Why teams switch to{" "}
-              <span className="text-[var(--hl-text)]">
+            <h2 className="m-0 font-heading text-[clamp(2rem,3.6vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.025em] text-heading">
+              Why teams switch to
+              <br />
+              <span className="text-hl-text">
                 GM IT Solution
               </span>
             </h2>
@@ -85,21 +86,21 @@ export default function WhyChooseUs() {
         </div>
 
         {/* Cadence comparison card */}
-        <div className="rounded-[28px] border border-[var(--line)] bg-[var(--surface)] p-[clamp(24px,3vw,40px)]">
+        <div className="rounded-[28px] border border-line bg-surface p-[clamp(24px,3vw,40px)]">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <h3 className="m-0 font-[family-name:var(--heading-font)] text-[1.25rem] font-bold leading-[1.3] tracking-[-0.02em] text-[var(--heading)]">
+            <h3 className="m-0 font-heading text-[1.25rem] font-bold leading-[1.3] tracking-[-0.02em] text-heading">
               Project delivery cadence, week by week
             </h3>
             <div
-              className="flex gap-[18px] text-[0.8rem] font-semibold text-[var(--text)]"
+              className="flex gap-[18px] text-[0.8rem] font-semibold text-body"
               aria-hidden="true"
             >
               <span className="inline-flex items-center gap-2">
-                <i className="h-2 w-4 rounded-[4px] bg-[var(--primary)]" />
+                <i className="h-2 w-4 rounded-[4px] bg-brand" />
                 Active shipping
               </span>
               <span className="inline-flex items-center gap-2">
-                <i className="size-2.5 rounded-full bg-[var(--danger)]" />
+                <i className="size-2.5 rounded-full bg-danger" />
                 Agency bottleneck
               </span>
             </div>
@@ -107,7 +108,7 @@ export default function WhyChooseUs() {
 
           {/* Typical agency row */}
           <div className="grid grid-cols-[200px_1fr_70px] items-center gap-5 py-3.5 max-[991.98px]:grid-cols-[1fr_auto] max-[991.98px]:gap-3">
-            <span className="flex items-center gap-2.5 font-bold text-[var(--heading)]">
+            <span className="flex items-center gap-2.5 font-bold text-heading">
               <span
                 className="grid size-10 shrink-0 place-items-center rounded-full bg-[#fed7aa] text-[0.75rem] font-bold text-[#9a3412]"
                 aria-hidden="true"
@@ -116,7 +117,7 @@ export default function WhyChooseUs() {
               </span>
               Typical agency
             </span>
-            <div className="relative h-[46px] overflow-hidden rounded-[12px] border border-[var(--line)] bg-[var(--card)] bg-[repeating-linear-gradient(90deg,transparent_0_calc(100%/24-1px),var(--line)_calc(100%/24-1px)_calc(100%/24))] max-[991.98px]:col-span-full max-[991.98px]:row-start-2">
+            <div className="relative h-[46px] overflow-hidden rounded-[12px] border border-line bg-surface-card bg-[repeating-linear-gradient(90deg,transparent_0_calc(100%/24-1px),var(--line)_calc(100%/24-1px)_calc(100%/24))] max-[991.98px]:col-span-full max-[991.98px]:row-start-2">
               <motion.span
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
@@ -126,7 +127,7 @@ export default function WhyChooseUs() {
                   delay: 0.15,
                   ease: [0.22, 0.61, 0.36, 1],
                 }}
-                className="absolute inset-y-1.5 left-[37.5%] w-[16.67%] origin-left rounded-[8px] bg-[var(--primary)] opacity-45"
+                className="absolute inset-y-1.5 left-[37.5%] w-[16.67%] origin-left rounded-[8px] bg-brand opacity-45"
               />
               <motion.span
                 initial={{ scaleX: 0 }}
@@ -137,7 +138,7 @@ export default function WhyChooseUs() {
                   delay: 0.35,
                   ease: [0.22, 0.61, 0.36, 1],
                 }}
-                className="absolute inset-y-1.5 left-[58.33%] w-[12.5%] origin-left rounded-[8px] bg-[var(--primary)] opacity-45"
+                className="absolute inset-y-1.5 left-[58.33%] w-[12.5%] origin-left rounded-[8px] bg-brand opacity-45"
               />
               {bottleneckPositions.map((pos, idx) => (
                 <motion.span
@@ -149,17 +150,17 @@ export default function WhyChooseUs() {
                     duration: 0.35,
                     delay: 0.2 + idx * 0.12,
                   }}
-                  className={`absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-[var(--card)] bg-[var(--danger)] shadow-[0_0_0_1px_var(--danger)] ${pos}`}
+                  className={`absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-surface-card bg-danger shadow-[0_0_0_1px_var(--danger)] ${pos}`}
                 />
               ))}
             </div>
-            <b className="text-right text-[1.4rem] font-extrabold tracking-[-0.03em] text-[var(--heading)]">
+            <b className="text-right text-[1.4rem] font-extrabold tracking-[-0.03em] text-heading">
               Delayed
             </b>
           </div>
 
           {/* GM IT Solution row */}
-          <div className="grid grid-cols-[200px_1fr_70px] items-center gap-5 border-t border-dashed border-[var(--line-strong)] py-3.5 max-[991.98px]:grid-cols-[1fr_auto] max-[991.98px]:gap-3">
+          <div className="grid grid-cols-[200px_1fr_70px] items-center gap-5 border-t border-dashed border-line-strong py-3.5 max-[991.98px]:grid-cols-[1fr_auto] max-[991.98px]:gap-3">
             <span className="flex items-center">
               <Image
                 src="/logo.png"
@@ -169,7 +170,7 @@ export default function WhyChooseUs() {
                 className="h-8 w-auto object-contain"
               />
             </span>
-            <div className="relative h-[46px] overflow-hidden rounded-[12px] border border-[var(--line)] bg-[var(--card)] bg-[repeating-linear-gradient(90deg,transparent_0_calc(100%/24-1px),var(--line)_calc(100%/24-1px)_calc(100%/24))] max-[991.98px]:col-span-full max-[991.98px]:row-start-2">
+            <div className="relative h-[46px] overflow-hidden rounded-[12px] border border-line bg-surface-card bg-[repeating-linear-gradient(90deg,transparent_0_calc(100%/24-1px),var(--line)_calc(100%/24-1px)_calc(100%/24))] max-[991.98px]:col-span-full max-[991.98px]:row-start-2">
               <motion.span
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
@@ -186,13 +187,13 @@ export default function WhyChooseUs() {
                 </span>
               </motion.span>
             </div>
-            <b className="text-right text-[1.4rem] font-extrabold tracking-[-0.03em] text-[var(--hl-text)]">
+            <b className="text-right text-[1.4rem] font-extrabold tracking-[-0.03em] text-hl-text">
               On time
             </b>
           </div>
 
           <div
-            className="mt-1 mr-[90px] ml-[220px] flex justify-between text-[0.72rem] font-semibold text-[var(--muted)] max-[991.98px]:mx-0"
+            className="mt-1 mr-[90px] ml-[220px] flex justify-between text-[0.72rem] font-semibold text-subtle max-[991.98px]:mx-0"
             aria-hidden="true"
           >
             <span>Week 1</span>
@@ -208,22 +209,22 @@ export default function WhyChooseUs() {
           {comparisonCards.map((card) => (
             <article
               key={card.label}
-              className={`group rounded-[var(--radius-lg)] border p-6 transition-all duration-300 ease-[var(--ease)] hover:-translate-y-1.5 ${
+              className={`group rounded-[var(--radius-lg)] border p-6 transition-all duration-300 ease-brand hover:-translate-y-1.5 ${
                 card.dark
-                  ? "border-transparent bg-[var(--primary)] text-white/75 hover:brightness-105 hover:shadow-[0_18px_40px_-16px_rgba(8,111,179,0.5)]"
-                  : "border-[var(--line)] bg-[var(--card)] hover:border-[var(--primary)]/40 hover:shadow-[0_18px_40px_-16px_rgba(8,111,179,0.22)]"
+                  ? "border-transparent bg-brand text-white/75 hover:brightness-105 hover:shadow-[0_18px_40px_-16px_rgba(8,111,179,0.5)]"
+                  : "border-line bg-surface-card hover:border-brand/40 hover:shadow-[0_18px_40px_-16px_rgba(8,111,179,0.22)]"
               }`}
             >
               <span
                 className={`inline-flex items-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.08em] ${
-                  card.dark ? "text-white/60" : "text-[var(--muted)]"
+                  card.dark ? "text-white/60" : "text-subtle"
                 }`}
               >
                 <card.icon
-                  className={`h-4 w-4 transition-transform duration-300 ease-[var(--ease)] group-hover:scale-110 ${
+                  className={`h-4 w-4 transition-transform duration-300 ease-brand group-hover:scale-110 ${
                     card.dark
-                      ? "text-[var(--hl)]"
-                      : "text-[var(--hl-text)]"
+                      ? "text-hl"
+                      : "text-hl-text"
                   }`}
                   aria-hidden="true"
                 />
@@ -231,25 +232,25 @@ export default function WhyChooseUs() {
               </span>
               <div className="mt-[18px] mb-2.5 flex flex-wrap items-center gap-2.5">
                 <s
-                  className={`font-semibold decoration-[var(--danger)] ${
+                  className={`font-semibold decoration-danger ${
                     card.dark
                       ? "text-white/55"
-                      : "text-[var(--muted)]"
+                      : "text-subtle"
                   }`}
                 >
                   {card.before}
                 </s>
                 <ArrowRight
-                  className={`h-4 w-4 transition-transform duration-300 ease-[var(--ease)] group-hover:translate-x-1 ${
+                  className={`h-4 w-4 transition-transform duration-300 ease-brand group-hover:translate-x-1 ${
                     card.dark
                       ? "text-white/55"
-                      : "text-[var(--muted)]"
+                      : "text-subtle"
                   }`}
                   aria-hidden="true"
                 />
                 <b
                   className={`text-[2.4rem] font-extrabold leading-none tracking-[-0.05em] ${
-                    card.dark ? "text-white" : "text-[var(--heading)]"
+                    card.dark ? "text-white" : "text-heading"
                   }`}
                 >
                   {card.after}
