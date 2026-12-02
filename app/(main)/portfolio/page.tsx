@@ -17,6 +17,7 @@ import { IPortfolioItem } from "@/types/portfolio.type";
 const PortfolioPage = () => {
   const { data, isLoading } = useFetch("/portfolios");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<IPortfolioItem | null>(
     null,
   );
@@ -170,6 +171,12 @@ const PortfolioPage = () => {
                       key={project._id}
                       project={project}
                       index={index}
+                      isDimmed={
+                        hoveredId !== null && hoveredId !== project._id
+                      }
+                      onHoverChange={(hovered) =>
+                        setHoveredId(hovered ? project._id : null)
+                      }
                       onSelect={setSelectedProject}
                     />
                   ))}

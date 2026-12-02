@@ -9,10 +9,14 @@ import { IPortfolioItem } from "@/types";
 export default function PortfolioCard({
   project,
   index,
+  isDimmed = false,
+  onHoverChange,
   onSelect,
 }: {
   project: IPortfolioItem;
   index: number;
+  isDimmed?: boolean;
+  onHoverChange?: (hovered: boolean) => void;
   onSelect: (project: IPortfolioItem) => void;
 }) {
   const num = (index + 1).toString().padStart(2, "0");
@@ -21,12 +25,17 @@ export default function PortfolioCard({
     <motion.article
       layout
       layoutId={`portfolio-card-${project._id}`}
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 20, filter: "blur(0px)" }}
+      animate={{
+        opacity: isDimmed ? 0.72 : 1,
+        y: 0,
+        scale: isDimmed ? 0.985 : 1,
+        filter: isDimmed ? "blur(2.5px)" : "blur(0px)",
+      }}
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{
-        duration: 0.4,
-        delay: Math.min(index * 0.06, 0.3),
+        duration: 0.28,
+        delay: isDimmed ? 0 : Math.min(index * 0.04, 0.2),
         ease: [0.22, 1, 0.36, 1],
       }}
       className="h-full"
@@ -34,6 +43,8 @@ export default function PortfolioCard({
       <button
         type="button"
         onClick={() => onSelect(project)}
+        onMouseEnter={() => onHoverChange?.(true)}
+        onMouseLeave={() => onHoverChange?.(false)}
         onMouseMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
           e.currentTarget.style.setProperty(
@@ -47,13 +58,13 @@ export default function PortfolioCard({
         }}
         className="group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[24px] border border-line bg-surface-card text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-[0_24px_48px_-14px_rgba(12,108,171,0.2)]"
       >
-        {/* Cursor spotlight */}
+        {/* Bluish cursor-tracked spotlight */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-10 rounded-[24px] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           style={{
             background:
-              "radial-gradient(300px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(12,108,171,0.08), transparent 70%)",
+              "radial-gradient(280px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255,255,255,0.42), rgba(34,158,218,0.16) 42%, transparent 72%)",
           }}
         />
 
