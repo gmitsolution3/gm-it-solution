@@ -1,10 +1,12 @@
 import { MessageSquareQuote } from "lucide-react";
 
+import { Container } from "@/components/Container";
+
 const testimonials = [
   {
     id: 1,
     initials: "SJ",
-    avatarClass: "av-a",
+    avatarBg: "bg-[#229eda]",
     name: "Sarah Johnson",
     role: "CEO, TechStart Inc.",
     content:
@@ -13,7 +15,7 @@ const testimonials = [
   {
     id: 2,
     initials: "MC",
-    avatarClass: "av-b",
+    avatarBg: "bg-[#b8a6ff]",
     name: "Michael Chen",
     role: "Founder, HealthHub",
     content:
@@ -22,7 +24,7 @@ const testimonials = [
   {
     id: 3,
     initials: "ED",
-    avatarClass: "av-c",
+    avatarBg: "bg-[#8ee3ff]",
     name: "Emily Davis",
     role: "Marketing Director, GrowthCo",
     content:
@@ -31,7 +33,7 @@ const testimonials = [
   {
     id: 4,
     initials: "DK",
-    avatarClass: "av-d",
+    avatarBg: "bg-[#ffc9a8]",
     name: "David Kumar",
     role: "CTO, FinanceFlow",
     content:
@@ -39,66 +41,68 @@ const testimonials = [
   },
 ];
 
+function TestimonialCards({ duplicate = false }: { duplicate?: boolean }) {
+  return (
+    <div
+      className="flex shrink-0 animate-[marquee_30s_linear_infinite] gap-4 pr-4 group-hover:[animation-play-state:paused]"
+      aria-hidden={duplicate || undefined}
+    >
+      {testimonials.map((t) => (
+        <figure
+          key={duplicate ? `dup-${t.id}` : t.id}
+          className="m-0 flex w-[min(480px,82vw)] flex-col rounded-[22px] border border-line bg-surface-card p-9 whitespace-normal"
+        >
+          <div
+            className="mb-[18px] text-[#ffc53d]"
+            role={duplicate ? undefined : "img"}
+            aria-label={duplicate ? undefined : "5 out of 5 stars"}
+          >
+            ★★★★★
+          </div>
+          <blockquote className="m-0 mb-[30px] grow font-heading text-[1.35rem] leading-[1.4] tracking-[-0.015em] text-heading">
+            &ldquo;{t.content}&rdquo;
+          </blockquote>
+          <figcaption className="flex items-center gap-3">
+            <span
+              className={`grid size-[50px] shrink-0 place-items-center rounded-full font-heading font-bold text-[#0a0a0f] ${t.avatarBg}`}
+              aria-hidden={!duplicate ? "true" : undefined}
+            >
+              {t.initials}
+            </span>
+            <span>
+              <span className="block font-semibold leading-[1.3] text-heading">
+                {t.name}
+              </span>
+              <span className="text-[0.88rem] text-subtle">{t.role}</span>
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 export default function Testimonials() {
   return (
-    <section className="sec sec--surface" id="testimonials">
-      <div className="wrap">
-        <div className="sec-head sec-head--center reveal">
-          <span className="eyebrow">
-            <MessageSquareQuote className="w-3.5 h-3.5" aria-hidden="true" />
+    <section
+      className="relative bg-surface py-[clamp(72px,8vw,112px)]"
+      id="testimonials"
+    >
+      <Container>
+        <div className="mb-[clamp(40px,4.5vw,60px)] text-center">
+          <span className="mb-[22px] inline-flex items-center justify-center gap-2 text-[0.78rem] font-bold uppercase tracking-[0.14em] text-brand">
+            <MessageSquareQuote className="h-3.5 w-3.5" aria-hidden="true" />
             Testimonials
           </span>
-          <h2>
-            What our <span className="serif grad-text">clients say</span>
+          <h2 className="m-0 mb-[18px] font-heading text-[clamp(2rem,3.6vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.025em] text-heading">
+            What our <span className="text-hl-text">clients say</span>
           </h2>
         </div>
-      </div>
+      </Container>
 
-      <div className="marquee">
-        <div className="marquee__track">
-          {testimonials.map((t) => (
-            <figure key={t.id} className="quote m-0">
-              <div className="quote__stars" role="img" aria-label="5 out of 5 stars">
-                ★★★★★
-              </div>
-              <blockquote className="quote__text">
-                &ldquo;{t.content}&rdquo;
-              </blockquote>
-              <figcaption className="person">
-                <span
-                  className={`person__av ${t.avatarClass}`}
-                  aria-hidden="true"
-                >
-                  {t.initials}
-                </span>
-                <span>
-                  <span className="person__name">{t.name}</span>
-                  <span className="person__role">{t.role}</span>
-                </span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-
-        <div className="marquee__track" aria-hidden="true">
-          {testimonials.map((t) => (
-            <figure key={`dup-${t.id}`} className="quote m-0">
-              <div className="quote__stars">★★★★★</div>
-              <blockquote className="quote__text">
-                &ldquo;{t.content}&rdquo;
-              </blockquote>
-              <figcaption className="person">
-                <span className={`person__av ${t.avatarClass}`}>
-                  {t.initials}
-                </span>
-                <span>
-                  <span className="person__name">{t.name}</span>
-                  <span className="person__role">{t.role}</span>
-                </span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+      <div className="group flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)] [-webkit-mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+        <TestimonialCards />
+        <TestimonialCards duplicate />
       </div>
     </section>
   );
