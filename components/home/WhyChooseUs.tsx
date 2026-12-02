@@ -86,7 +86,7 @@ export default function WhyChooseUs() {
         </div>
 
         {/* Cadence comparison card */}
-        <div className="rounded-[28px] border border-line bg-surface p-[clamp(24px,3vw,40px)]">
+        <div className="rounded-[28px] border border-line bg-surface p-[clamp(24px,3vw,40px)] max-md:rounded-[20px] max-sm:p-4">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <h3 className="m-0 font-heading text-[1.25rem] font-bold leading-[1.3] tracking-[-0.02em] text-heading">
               Project delivery cadence, week by week
@@ -193,7 +193,7 @@ export default function WhyChooseUs() {
           </div>
 
           <div
-            className="mt-1 mr-[90px] ml-[220px] flex justify-between text-[0.72rem] font-semibold text-subtle max-[991.98px]:mx-0"
+            className="mt-1 mr-[90px] ml-[220px] flex justify-between text-[0.72rem] font-semibold text-subtle max-[991.98px]:mx-0 max-sm:text-[0.68rem]"
             aria-hidden="true"
           >
             <span>Week 1</span>
@@ -205,11 +205,11 @@ export default function WhyChooseUs() {
         </div>
 
         {/* Comparison metric cards */}
-        <div className="mt-4 grid grid-cols-4 gap-4 max-[1199.98px]:grid-cols-2 max-md:grid-cols-1">
+        <div className="mt-4 grid grid-cols-4 gap-4 max-[1199.98px]:grid-cols-2 max-md:grid-cols-1 max-sm:gap-3">
           {comparisonCards.map((card) => (
             <article
               key={card.label}
-              className={`group rounded-[var(--radius-lg)] border p-6 transition-all duration-300 ease-brand hover:-translate-y-1.5 ${
+              className={`group rounded-[var(--radius-lg)] border p-6 transition-all duration-300 ease-brand hover:-translate-y-1.5 max-md:p-5 ${
                 card.dark
                   ? "border-transparent bg-brand text-white/75 hover:brightness-105 hover:shadow-[0_18px_40px_-16px_rgba(8,111,179,0.5)]"
                   : "border-line bg-surface-card hover:border-brand/40 hover:shadow-[0_18px_40px_-16px_rgba(8,111,179,0.22)]"

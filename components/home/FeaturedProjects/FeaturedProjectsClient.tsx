@@ -164,8 +164,8 @@ const FeaturedProjectsClient = ({
                       </span>
                     </div>
 
-                    <div className="relative z-10 flex flex-1 flex-col p-7">
-                      <span className="block origin-left font-heading text-[3.6rem] font-semibold leading-none tracking-[-0.05em] text-brand transition-transform duration-300 group-hover:scale-[1.03]">
+                    <div className="relative z-10 flex flex-1 flex-col p-7 max-md:p-5">
+                      <span className="block origin-left font-heading text-[3.6rem] font-semibold leading-none tracking-[-0.05em] text-brand transition-transform duration-300 group-hover:scale-[1.03] max-md:text-[2.8rem]">
                         Live
                       </span>
                       <h3 className="mt-3 mb-3 font-heading text-[1.08rem] font-semibold leading-[1.45] text-heading transition-colors duration-200 group-hover:text-brand">

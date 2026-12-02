@@ -26,7 +26,7 @@ export interface CapabilityGraphData {
 }
 
 const nodeBaseClass =
-  "absolute z-[2] w-[210px] max-[1399.98px]:w-[180px] max-md:w-[160px] -translate-x-1/2 -translate-y-1/2 rounded-[16px] border border-line-strong bg-surface-card p-[14px] max-md:p-2.5 text-[0.8rem] max-md:text-[0.72rem] shadow-brand";
+  "absolute z-[2] w-[210px] max-[1399.98px]:w-[180px] max-md:w-[144px] max-[380px]:w-[132px] -translate-x-1/2 -translate-y-1/2 rounded-[16px] border border-line-strong bg-surface-card p-[14px] max-md:p-2 text-[0.8rem] max-md:text-[0.72rem] shadow-brand";
 
 export function HeroWorkflowGraph({
   graph,
@@ -131,7 +131,7 @@ export function HeroWorkflowGraph({
         </div>
 
         <div
-          className={`${nodeBaseClass} top-[20%] left-[80%] max-md:top-[30%] max-md:left-[73%]`}
+          className={`${nodeBaseClass} top-[20%] left-[80%] max-md:top-[34%] max-md:left-[73%]`}
         >
           <div className="flex items-center gap-2.5 text-[0.88rem] font-semibold text-heading">
             <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-card-2 text-[0.95rem] text-heading">
@@ -175,7 +175,7 @@ export function HeroWorkflowGraph({
           </div>
         </div>
 
-        <div className="absolute top-[46%] left-[6%] z-[3] flex items-center gap-2.5 rounded-[14px] bg-hl px-4 py-3 text-[0.85rem] font-semibold text-hl-ink shadow-brand animate-[floaty_6s_ease-in-out_infinite] max-md:top-[3%] max-md:right-[4%] max-md:left-auto">
+        <div className="absolute top-[46%] left-[6%] z-[3] flex items-center gap-2.5 rounded-[14px] bg-hl px-4 py-3 text-[0.85rem] font-semibold text-hl-ink shadow-brand animate-[floaty_6s_ease-in-out_infinite] max-md:top-3 max-md:right-3 max-md:left-auto max-md:px-3 max-md:py-2 max-md:text-[0.75rem]">
           <Rocket className="w-4 h-4" />
           <span>
             {graph.toastLeft.title}

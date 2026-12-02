@@ -65,8 +65,13 @@ export default function CTA() {
             map a clean technical plan, and give you an honest timeline.
           </p>
 
-          <div className="flex flex-wrap items-center gap-5">
-            <ActionButton href="/contact">Start Your Project</ActionButton>
+          <div className="flex flex-wrap items-center gap-4 max-[480px]:flex-col max-[480px]:items-stretch">
+            <ActionButton
+              href="/contact"
+              className="max-[480px]:w-full max-[480px]:justify-between"
+            >
+              Start Your Project
+            </ActionButton>
 
             <ActionButton
               href="https://wa.me/8801898796506"
@@ -74,7 +79,7 @@ export default function CTA() {
               rel="noopener noreferrer"
               variant="outline"
               icon={<MessageCircle className="h-4 w-4" />}
-              className="border-white/35 bg-white/[0.14] text-white hover:border-white/55 hover:bg-white/[0.14] hover:text-white"
+              className="border-white/35 bg-white/[0.14] text-white hover:border-white/55 hover:bg-white/[0.14] hover:text-white max-[480px]:w-full max-[480px]:justify-between"
               iconClassName="bg-hl text-hl-ink"
               fillClassName="bg-white/20"
             >
@@ -93,7 +98,7 @@ export default function CTA() {
         </div>
 
         {/* Right Column: Free Strategy Call Card */}
-        <div className="w-full max-w-[460px] justify-self-end rounded-[24px] border-2 border-brand bg-surface-card p-7 text-[0.85rem] text-body shadow-[12px_12px_0_var(--primary)] transition-all duration-400 ease-brand hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[16px_16px_0_var(--primary)] max-[991.98px]:max-w-full max-[991.98px]:justify-self-stretch">
+        <div className="w-full max-w-[460px] justify-self-end rounded-[24px] border-2 border-brand bg-surface-card p-7 text-[0.85rem] text-body shadow-[12px_12px_0_var(--primary)] transition-all duration-400 ease-brand hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[16px_16px_0_var(--primary)] max-[991.98px]:max-w-full max-[991.98px]:justify-self-stretch max-md:p-5 max-md:shadow-[6px_6px_0_var(--primary)]">
           <div className="mb-[22px] flex items-center gap-3.5 border-b border-line pb-5">
             <span className="grid size-[52px] shrink-0 place-items-center rounded-full border border-line bg-surface p-2">
               <Image

@@ -50,16 +50,16 @@ function TestimonialCards({ duplicate = false }: { duplicate?: boolean }) {
       {testimonials.map((t) => (
         <figure
           key={duplicate ? `dup-${t.id}` : t.id}
-          className="m-0 flex w-[min(480px,82vw)] flex-col rounded-[22px] border border-line bg-surface-card p-9 whitespace-normal"
+          className="m-0 flex w-[min(480px,84vw)] flex-col rounded-[22px] border border-line bg-surface-card p-9 whitespace-normal max-md:p-6"
         >
           <div
-            className="mb-[18px] text-[#ffc53d]"
+            className="mb-[18px] text-[#ffc53d] max-md:mb-3.5"
             role={duplicate ? undefined : "img"}
             aria-label={duplicate ? undefined : "5 out of 5 stars"}
           >
             ★★★★★
           </div>
-          <blockquote className="m-0 mb-[30px] grow font-serif text-[1.4rem] font-medium leading-[1.35] tracking-[-0.015em] text-heading">
+          <blockquote className="m-0 mb-[30px] grow font-serif text-[1.4rem] font-medium leading-[1.35] tracking-[-0.015em] text-heading max-md:mb-6 max-md:text-[1.18rem]">
             &ldquo;{t.content}&rdquo;
           </blockquote>
           <figcaption className="flex items-center gap-3">
@@ -103,7 +103,7 @@ export default function Testimonials() {
         </div>
       </Container>
 
-      <div className="group flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)] [-webkit-mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+      <div className="group flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)] [-webkit-mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)] max-sm:[mask-image:linear-gradient(90deg,transparent,#000_4%,#000_96%,transparent)] max-sm:[-webkit-mask-image:linear-gradient(90deg,transparent,#000_4%,#000_96%,transparent)]">
         <TestimonialCards />
         <TestimonialCards duplicate />
       </div>

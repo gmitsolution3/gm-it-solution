@@ -22,7 +22,7 @@ const stackItems = [
 
 export default function TrustStrip() {
   return (
-    <section className="border-y border-line bg-surface/70 py-[clamp(36px,4.5vw,56px)]">
+    <section className="border-y border-line bg-surface/70 py-[clamp(32px,4.5vw,56px)]">
       <Container>
         <div className="mb-4 flex flex-wrap items-center justify-center gap-2.5 text-center text-sm">
           <span className="inline-flex items-center rounded-full border border-[color-mix(in_srgb,var(--primary)_20%,transparent)] bg-[color-mix(in_srgb,var(--primary)_8%,var(--card))] px-3.5 py-1 font-semibold text-brand">
@@ -33,7 +33,7 @@ export default function TrustStrip() {
           </span>
         </div>
 
-        <div className="group flex overflow-hidden py-3 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+        <div className="group flex overflow-hidden py-3 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)] max-sm:[mask-image:linear-gradient(90deg,transparent,#000_5%,#000_95%,transparent)]">
           {[0, 1].map((trackIdx) => (
             <div
               key={trackIdx}

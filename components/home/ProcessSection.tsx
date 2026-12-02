@@ -92,7 +92,7 @@ export default function ProcessSection() {
 
         <ol
           ref={listRef}
-          className="relative m-0 grid list-none grid-cols-4 max-[1199.98px]:grid-cols-2 max-[1199.98px]:gap-3 max-md:grid-cols-1"
+          className="relative m-0 grid list-none grid-cols-4 max-[1199.98px]:grid-cols-2 max-[1199.98px]:gap-4 max-md:grid-cols-1 max-md:gap-3.5"
         >
           {phases.map((phase, index) => {
             const isHovered = hoveredIndex === index;
@@ -224,7 +224,7 @@ export default function ProcessSection() {
               </div>
 
               <span
-                className={`block text-[3.2rem] font-extrabold leading-none tracking-[-0.05em] transition-all duration-300 ${
+                className={`block text-[3.2rem] font-extrabold leading-none tracking-[-0.05em] transition-all duration-300 max-md:text-[2.6rem] ${
                   phase.last
                     ? isHovered
                       ? "text-white/25 [-webkit-text-stroke:1.5px_#ffffff]"

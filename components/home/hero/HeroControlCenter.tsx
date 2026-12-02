@@ -385,23 +385,45 @@ export function HeroControlCenter() {
       </span>
 
       <div
-        className="relative overflow-hidden rounded-t-[28px] border border-b-0 border-line-strong bg-surface text-left shadow-brand"
+        className="relative overflow-hidden rounded-t-[28px] border border-b-0 border-line-strong bg-surface text-left shadow-brand max-md:rounded-t-[20px]"
         role="region"
         aria-label="GM IT Solution delivery workflow"
       >
-      <div className="flex items-center gap-4 border-b border-line px-5 py-3.5">
-        <span className="flex gap-[7px]" aria-hidden="true">
-          <span className="size-3 rounded-full bg-card-2" />
-          <span className="size-3 rounded-full bg-card-2" />
-          <span className="size-3 rounded-full bg-card-2" />
+      <div className="flex items-center gap-4 border-b border-line px-5 py-3.5 max-sm:gap-3 max-sm:px-3.5 max-sm:py-3">
+        <span className="flex shrink-0 gap-[7px]" aria-hidden="true">
+          <span className="size-3 rounded-full bg-card-2 max-sm:size-2.5" />
+          <span className="size-3 rounded-full bg-card-2 max-sm:size-2.5" />
+          <span className="size-3 rounded-full bg-card-2 max-sm:size-2.5" />
         </span>
-        <span className="flex-grow text-[0.88rem] font-medium text-heading">
+        <span className="min-w-0 flex-grow truncate text-[0.88rem] font-medium text-heading max-sm:text-[0.78rem]">
           GM IT Control Center · Product Engineering Pipeline
         </span>
-        <span className={`${statusBadgeClass} max-md:hidden`}>
+        <span className={`${statusBadgeClass} shrink-0 max-md:hidden`}>
           <span className="size-1.5 rounded-full bg-emerald-500" />
           Shipping live
         </span>
+      </div>
+
+      {/* Mobile & Tablet Capability Tabs */}
+      <div className="hidden gap-2 overflow-x-auto border-b border-line bg-surface-card/70 px-4 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-[1199.98px]:flex">
+        {capabilities.map((cap) => {
+          const isActive = cap.id === activeId;
+          return (
+            <button
+              key={`mobile-${cap.id}`}
+              type="button"
+              onClick={() => setActiveId(cap.id)}
+              className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-[0.78rem] font-semibold transition-colors ${
+                isActive
+                  ? "border-brand bg-brand text-white"
+                  : "border-line bg-surface-card text-heading hover:border-brand/40"
+              }`}
+            >
+              <cap.icon className="h-3.5 w-3.5" aria-hidden="true" />
+              {cap.title}
+            </button>
+          );
+        })}
       </div>
 
       <div className="grid min-h-[520px] grid-cols-[240px_1fr_330px] max-[1399.98px]:grid-cols-[210px_1fr_290px] max-[1199.98px]:grid-cols-[1fr_300px] max-[991.98px]:grid-cols-1">

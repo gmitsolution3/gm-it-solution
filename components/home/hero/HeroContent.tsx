@@ -10,7 +10,7 @@ export function HeroContent() {
         Software &amp; Digital Engineering Agency
       </span>
 
-      <h1 className="mx-auto mb-[18px] max-w-[1300px] font-heading text-[clamp(2.6rem,5.2vw,4.4rem)] font-bold leading-[1.12] tracking-[-0.025em] text-heading animate-[heroIn_1.2s_var(--ease)_both]">
+      <h1 className="mx-auto mb-[18px] max-w-[1300px] font-heading text-[clamp(2.2rem,5.2vw,4.4rem)] font-bold leading-[1.12] tracking-[-0.025em] text-heading animate-[heroIn_1.2s_var(--ease)_both]">
         Build the{" "}
         <span className="font-serif text-[1.06em] font-semibold italic tracking-[-0.02em] text-hl-text">
           software.
@@ -21,16 +21,16 @@ export function HeroContent() {
         </span>
       </h1>
 
-      <p className="mx-auto mb-10 max-w-[560px] text-[1.15rem] leading-[1.65] text-body">
+      <p className="mx-auto mb-10 max-w-[560px] text-[1.15rem] leading-[1.65] text-body max-md:mb-8 max-md:text-[1.02rem]">
         Every line of code, every pixel—crafted with care. We&apos;re the
         partner who actually reads your emails and answers your calls.
       </p>
 
       <div className="flex justify-center">
-        <div className="relative inline-flex flex-wrap justify-center gap-3">
+        <div className="relative inline-flex flex-wrap justify-center gap-3 max-[480px]:w-full">
           <ActionButton
             href="/contact"
-            className="max-[420px]:w-full max-[420px]:justify-between"
+            className="max-[480px]:w-full max-[480px]:justify-between"
           >
             Start Something
           </ActionButton>
@@ -38,24 +38,24 @@ export function HeroContent() {
             href="#services"
             variant="outline"
             icon={<ArrowDown className="w-4 h-4" />}
-            className="max-[420px]:w-full max-[420px]:justify-between"
+            className="max-[480px]:w-full max-[480px]:justify-between"
           >
             Our Stories
           </ActionButton>
           <span
-            className="pointer-events-none hidden -rotate-4 items-end gap-1.5 font-hand text-[1.45rem] font-semibold leading-none text-hl-text md:absolute md:bottom-0 md:left-[calc(100%+14px)] md:inline-flex md:whitespace-nowrap"
+            className="pointer-events-none hidden rotate-4 items-end gap-1.5 font-hand text-[1.45rem] font-semibold leading-none text-hl-text md:absolute md:right-[calc(100%+14px)] md:bottom-0 md:inline-flex md:whitespace-nowrap"
             aria-hidden="true"
           >
+            <span className="mb-[26px] font-hand">
+              Free 30-min call
+            </span>
             <svg
               viewBox="0 0 74 46"
-              className="h-[46px] w-[74px] fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.4]"
+              className="h-[46px] w-[74px] -scale-x-100 fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.4]"
             >
               <path d="M70 6 C 52 30, 30 40, 8 36" />
               <path d="M18 28 L8 36 L19 42" />
             </svg>
-            <span className="mb-[26px] font-hand">
-              Free 30-min call
-            </span>
           </span>
         </div>
       </div>
