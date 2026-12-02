@@ -1,18 +1,33 @@
 "use client";
 
-import { Calendar, CheckCircle2, Cpu, Layers, Mail } from "lucide-react";
+import {
+  Calendar,
+  CheckCircle2,
+  Cpu,
+  Layers,
+  Mail,
+} from "lucide-react";
 import { animate, motion, useInView } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const deliveryBars = [
-  { height: "34%", color: "bg-[color-mix(in_srgb,var(--primary)_22%,transparent)]" },
+  {
+    height: "34%",
+    color: "bg-[color-mix(in_srgb,var(--primary)_22%,transparent)]",
+  },
   { height: "58%", color: "bg-[var(--primary-soft)]" },
-  { height: "42%", color: "bg-[color-mix(in_srgb,var(--primary)_28%,transparent)]" },
+  {
+    height: "42%",
+    color: "bg-[color-mix(in_srgb,var(--primary)_28%,transparent)]",
+  },
   { height: "76%", color: "bg-[var(--hl)]" },
   { height: "52%", color: "bg-[var(--primary)]" },
   { height: "84%", color: "bg-[var(--primary-soft)]" },
-  { height: "64%", color: "bg-[color-mix(in_srgb,var(--hl)_45%,transparent)]" },
+  {
+    height: "64%",
+    color: "bg-[color-mix(in_srgb,var(--hl)_45%,transparent)]",
+  },
   { height: "92%", color: "bg-[var(--primary)]" },
   { height: "100%", color: "bg-[var(--hl)]" },
 ];
@@ -106,7 +121,10 @@ export function HeroDecorations() {
             initial={{ width: "0%" }}
             whileInView={{ width: "92%" }}
             viewport={{ once: false, amount: 0.3 }}
-            transition={{ duration: 1.1, ease: [0.22, 0.61, 0.36, 1] }}
+            transition={{
+              duration: 1.1,
+              ease: [0.22, 0.61, 0.36, 1],
+            }}
             className="block h-full rounded-[6px] bg-[var(--primary)]"
           />
         </div>
@@ -129,7 +147,9 @@ export function HeroDecorations() {
         >
           <path d="M185 14 C 110 14, 95 72, 10 66" />
         </svg>
-        <span className="text-[var(--muted)]">Projects delivered</span>
+        <span className="text-[var(--muted)]">
+          Projects delivered
+        </span>
         <div className="flex items-center justify-between gap-2.5">
           <b className="block text-[1.5rem] font-bold tabular-nums tracking-[-0.03em] text-[var(--heading)]">
             {projectCount}+

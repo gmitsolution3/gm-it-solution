@@ -10,8 +10,9 @@ import {
 import {
   animate,
   motion,
-  useInView,
+  useMotionValueEvent,
   useScroll,
+  useSpring,
   useTransform,
 } from "motion/react";
 import { useEffect, useRef, useState } from "react";
@@ -248,16 +249,11 @@ function MilestoneWheelItem({
     [0, 0.5, 1],
     [0.35, 1, 0.35],
   );
-  const rotateX = useTransform(
-    scrollYProgress,
-    [0, 0.5, 1],
-    [32, 0, -32],
-  );
 
   return (
     <motion.div
       ref={itemRef}
-      style={{ scale, opacity, rotateX, transformPerspective: 600 }}
+      style={{ scale, opacity }}
       className="flex snap-center items-start gap-3 border-b border-[var(--line)]/60 px-5 py-3 text-[0.82rem] will-change-transform"
     >
       <CheckCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--success)]" />
@@ -279,15 +275,37 @@ export function HeroControlCenter() {
   const activeCapability =
     capabilities.find((c) => c.id === activeId) ?? capabilities[0];
 
-  const deliveredRef = useRef<HTMLDivElement>(null);
-  const isDeliveredInView = useInView(deliveredRef, {
-    once: false,
-    amount: 0.3,
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: entryProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "start 0.35"],
   });
+  const smoothProgress = useSpring(entryProgress, {
+    stiffness: 160,
+    damping: 26,
+    mass: 0.45,
+  });
+  const entryY = useTransform(smoothProgress, [0, 1], [160, 0]);
+  const entryRotateX = useTransform(smoothProgress, [0, 1], [16, 0]);
+  const entryScale = useTransform(smoothProgress, [0, 1], [0.94, 1]);
+  const entryOpacity = useTransform(smoothProgress, [0, 0.35], [0.45, 1]);
+
+  const [isSettled, setIsSettled] = useState(false);
+  const isSettledRef = useRef(false);
   const [deliveredCount, setDeliveredCount] = useState(0);
 
   const milestonesScrollRef = useRef<HTMLDivElement>(null);
   const isPausedRef = useRef(false);
+
+  useMotionValueEvent(entryProgress, "change", (latest) => {
+    if (latest >= 0.82 && !isSettledRef.current) {
+      isSettledRef.current = true;
+      setIsSettled(true);
+    } else if (latest < 0.72 && isSettledRef.current) {
+      isSettledRef.current = false;
+      setIsSettled(false);
+    }
+  });
 
   const normalizeLoopScroll = (el: HTMLDivElement) => {
     const oneSet = el.scrollHeight / 3;
@@ -314,7 +332,7 @@ export function HeroControlCenter() {
       const dt = now - lastTime;
       lastTime = now;
 
-      if (!isPausedRef.current && el.scrollHeight > el.clientHeight) {
+      if (isSettledRef.current && !isPausedRef.current && el.scrollHeight > el.clientHeight) {
         el.scrollTop += dt * 0.032;
         normalizeLoopScroll(el);
       }
@@ -326,7 +344,7 @@ export function HeroControlCenter() {
   }, []);
 
   useEffect(() => {
-    if (!isDeliveredInView) {
+    if (!isSettled) {
       setDeliveredCount(0);
       return;
     }
@@ -336,14 +354,41 @@ export function HeroControlCenter() {
       onUpdate: (latest) => setDeliveredCount(Math.round(latest)),
     });
     return () => controls.stop();
-  }, [isDeliveredInView]);
+  }, [isSettled]);
 
   return (
-    <div
-      className="relative z-[2] mx-auto mt-20 max-md:mt-14 overflow-hidden rounded-t-[28px] border border-b-0 border-[var(--line-strong)] bg-[var(--surface)] text-left shadow-[var(--shadow)]"
-      role="region"
-      aria-label="GM IT Solution delivery workflow"
+    <motion.div
+      ref={containerRef}
+      style={{
+        y: entryY,
+        rotateX: entryRotateX,
+        scale: entryScale,
+        opacity: entryOpacity,
+        transformPerspective: 1200,
+      }}
+      className="relative z-[2] mx-auto mt-20 max-md:mt-14 will-change-transform"
     >
+      <span
+        className="pointer-events-none absolute -top-11 left-6 z-20 inline-flex -rotate-3 items-end gap-1.5 font-[family-name:var(--hand-font)] text-[1.45rem] font-semibold leading-none text-[var(--hl-text)] max-[1199.98px]:hidden"
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 64 46"
+          className="h-[44px] w-[62px] translate-y-2 fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.4]"
+        >
+          <path d="M56 10 C 34 8, 22 22, 24 40" />
+          <path d="M16 32 L24 40 L32 31" />
+        </svg>
+        <span className="mb-3 font-[family-name:var(--hand-font)]">
+          We build these — click to explore
+        </span>
+      </span>
+
+      <div
+        className="relative overflow-hidden rounded-t-[28px] border border-b-0 border-[var(--line-strong)] bg-[var(--surface)] text-left shadow-[var(--shadow)]"
+        role="region"
+        aria-label="GM IT Solution delivery workflow"
+      >
       <div className="flex items-center gap-4 border-b border-[var(--line)] px-5 py-3.5">
         <span className="flex gap-[7px]" aria-hidden="true">
           <span className="size-3 rounded-full bg-[var(--card-2)]" />
@@ -405,10 +450,7 @@ export function HeroControlCenter() {
               );
             })}
           </div>
-          <div
-            ref={deliveredRef}
-            className="mx-2 mt-6 rounded-[14px] bg-[var(--card)] p-4 text-[0.8rem]"
-          >
+          <div className="mx-2 mt-6 rounded-[14px] bg-[var(--card)] p-4 text-[0.8rem]">
             Projects delivered
             <strong className="block font-[family-name:var(--heading-font)] text-[1.6rem] tabular-nums text-[var(--heading)]">
               {deliveredCount}+
@@ -416,8 +458,7 @@ export function HeroControlCenter() {
             <div className="mt-2.5 h-1.5 overflow-hidden rounded-[6px] bg-[var(--card-2)]">
               <motion.span
                 initial={{ width: "0%" }}
-                whileInView={{ width: "72%" }}
-                viewport={{ once: false, amount: 0.3 }}
+                animate={{ width: isSettled ? "72%" : "0%" }}
                 transition={{
                   duration: 1.1,
                   ease: [0.22, 0.61, 0.36, 1],
@@ -473,6 +514,7 @@ export function HeroControlCenter() {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </motion.div>
   );
 }
