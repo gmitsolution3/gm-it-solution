@@ -17,7 +17,6 @@ import {
 const quickLinks = [
   { name: "Home", path: "/" },
   { name: "About Us", path: "/about-us" },
-  { name: "Case Studies", path: "/case-studies" },
   { name: "Portfolio", path: "/portfolio" },
   { name: "Career", path: "/career" },
 ];

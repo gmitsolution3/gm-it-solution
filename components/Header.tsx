@@ -31,7 +31,6 @@ const navLinks = [
   { name: "Services", path: "/services" },
   { name: "Portfolio", path: "/portfolio" },
   { name: "About", path: "/about-us" },
-  { name: "Case Studies", path: "/case-studies" },
   { name: "Blog", path: "/blog" },
   { name: "Contact", path: "/contact" },
 ];

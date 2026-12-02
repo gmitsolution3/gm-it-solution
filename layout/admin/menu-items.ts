@@ -4,7 +4,6 @@ import {
   GalleryVerticalEnd,
   LayoutDashboard,
   LayoutList,
-  LibraryBig,
   MessagesSquare,
   Settings,
   UserRoundSearch,
@@ -24,11 +23,6 @@ export const mainMenuItems = [
     title: "portfolios",
     url: dashboardMenu.defineUrl("/portfolios"),
     icon: GalleryVerticalEnd,
-  },
-  {
-    title: "Case Studies",
-    url: dashboardMenu.defineUrl("/case-studies"),
-    icon: LibraryBig,
   },
   {
     title: "Leadership Messages",
