@@ -34,7 +34,7 @@ const FeaturedProjectsClient = ({
             </span>
             <h2 className="m-0 mb-[18px] font-heading text-[clamp(2rem,3.6vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.025em] text-heading">
               Real results from{" "}
-              <span className="relative inline-block whitespace-nowrap font-hand text-[1.1em] italic text-hl-text">
+              <span className="relative inline-block whitespace-nowrap font-serif text-[1.14em] font-normal italic tracking-[-0.01em] text-hl-text">
                 real clients
                 <svg
                   viewBox="0 0 200 70"

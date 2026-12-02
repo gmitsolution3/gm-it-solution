@@ -13,7 +13,7 @@
   --success: #12a150;
   --heading-font:
     var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-  --serif-font: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --serif-font: var(--font-instrument-serif), Georgia, serif;
   --body-font: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
   --hand-font: var(--font-caveat), var(--hand-font);
   --container: 1280px;
@@ -2758,6 +2758,7 @@
 @theme {
   --font-sans: Poppins, system-ui, -apple-system, sans-serif;
   --font-heading: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
   --font-hand: var(--font-caveat), cursive;
   --color-brand: var(--primary);
   --color-brand-soft: var(--primary-soft);

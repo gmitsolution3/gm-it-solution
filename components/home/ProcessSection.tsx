@@ -79,7 +79,9 @@ export default function ProcessSection() {
             </span>
             <h2 className="m-0 mb-[18px] font-heading text-[clamp(2rem,3.6vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.025em] text-heading">
               A proven path from{" "}
-              <span className="text-hl-text">idea to impact</span>
+              <span className="font-serif text-[1.12em] font-normal italic tracking-[-0.01em] text-hl-text">
+                idea to impact
+              </span>
             </h2>
           </div>
           <p className="m-0 ml-auto max-w-[440px] text-[1.08rem] text-body max-[991.98px]:ml-0">

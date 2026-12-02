@@ -55,7 +55,9 @@ export default function CTA() {
 
           <h2 className="m-0 mb-[18px] font-heading text-[clamp(2.2rem,4vw,3.4rem)] font-bold leading-[1.1] tracking-[-0.025em] text-white">
             Ready to build something{" "}
-            <span className="text-white/82">that scales?</span>
+            <span className="font-serif text-[1.12em] font-normal italic tracking-[-0.01em] text-white/90">
+              that scales?
+            </span>
           </h2>
 
           <p className="m-0 mb-8 max-w-[460px] text-[1.1rem] text-white/92">
