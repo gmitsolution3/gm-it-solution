@@ -88,6 +88,61 @@ export function HeroWorkflowGraph({
         />
       </svg>
 
+      {/* Mobile wiring SVG matching mobile node positions */}
+      <svg
+        className="pointer-events-none absolute inset-0 hidden h-full w-full max-md:block"
+        viewBox="0 0 1000 560"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="pulseGradMobile" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#086FB3" />
+            <stop offset="1" stopColor="#229EDA" />
+          </linearGradient>
+        </defs>
+        <path
+          vectorEffect="non-scaling-stroke"
+          className="fill-none stroke-line-strong [stroke-width:2]"
+          d="M270 73 C 270 210, 500 180, 500 291"
+        />
+        <path
+          vectorEffect="non-scaling-stroke"
+          className="fill-none stroke-line-strong [stroke-width:2]"
+          d="M500 291 C 500 190, 730 270, 730 190"
+        />
+        <path
+          vectorEffect="non-scaling-stroke"
+          className="fill-none stroke-line-strong [stroke-width:2]"
+          d="M500 291 C 500 390, 270 330, 270 420"
+        />
+        <path
+          vectorEffect="non-scaling-stroke"
+          className="fill-none stroke-line-strong [stroke-width:2]"
+          d="M500 291 C 500 430, 730 390, 730 504"
+        />
+        <path
+          vectorEffect="non-scaling-stroke"
+          className="fill-none [stroke:url(#pulseGradMobile)] [stroke-dasharray:60_600] [stroke-linecap:round] [stroke-width:3] animate-[dash_3s_linear_infinite]"
+          d="M270 73 C 270 210, 500 180, 500 291"
+        />
+        <path
+          vectorEffect="non-scaling-stroke"
+          className="fill-none [stroke:url(#pulseGradMobile)] [stroke-dasharray:60_600] [stroke-linecap:round] [stroke-width:3] animate-[dash_3s_linear_-1s_infinite]"
+          d="M500 291 C 500 190, 730 270, 730 190"
+        />
+        <path
+          vectorEffect="non-scaling-stroke"
+          className="fill-none [stroke:url(#pulseGradMobile)] [stroke-dasharray:60_600] [stroke-linecap:round] [stroke-width:3] animate-[dash_3s_linear_-2s_infinite]"
+          d="M500 291 C 500 430, 730 390, 730 504"
+        />
+        <path
+          vectorEffect="non-scaling-stroke"
+          className="fill-none [stroke:url(#pulseGradMobile)] [stroke-dasharray:60_600] [stroke-linecap:round] [stroke-width:3] animate-[dash_3s_linear_infinite]"
+          d="M500 291 C 500 390, 270 330, 270 420"
+        />
+      </svg>
+
       <motion.div
         key={graph.id}
         initial={{ opacity: 0, scale: 0.97 }}
