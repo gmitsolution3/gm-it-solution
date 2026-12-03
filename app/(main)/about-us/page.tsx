@@ -1,18 +1,22 @@
 "use client";
 
-import { memo, useMemo } from "react";
-
 import { motion } from "motion/react";
-
-import CTA from "@/components/home/CTA";
+import { memo, useMemo } from "react";
 
 import AboutCeoSection from "@/components/aboutUs/AboutCeoSection";
 import AboutChairmanSection from "@/components/aboutUs/AboutChairmanSection";
-import AboutTeamMembersSection from "@/components/aboutUs/AboutTeamMembersSection";
-
 import AboutLoader from "@/components/aboutUs/AboutLoader";
-
+import AboutTeamMembersSection from "@/components/aboutUs/AboutTeamMembersSection";
+import { ActionButton } from "@/components/ActionButton";
+import { Container } from "@/components/Container";
+import CTA from "@/components/home/CTA";
 import { useFetch } from "@/hooks/swr/useFetch";
+
+const highlights = [
+  { value: "100+", label: "Projects Delivered" },
+  { value: "50+", label: "Global Clients" },
+  { value: "4.9/5", label: "Average Rating" },
+];
 
 const AboutPageComponent = () => {
   const {
@@ -25,66 +29,48 @@ const AboutPageComponent = () => {
     data: leadershipMessageData,
     isLoading: isLoadingLeadership,
     isError: leadershipError,
-  } = useFetch(
-    "/leadership-message",
+  } = useFetch("/leadership-message");
+
+  const isLoading = isLoadingTeamMembers || isLoadingLeadership;
+  const hasError = teamMembersError || leadershipError;
+
+  const leadershipMessages = leadershipMessageData?.data || [];
+
+  const chairmanLeadershipMessage = useMemo(
+    () =>
+      leadershipMessages.find(
+        (leader: any) => leader.role === "chairman",
+      ),
+    [leadershipMessages],
   );
 
-  const isLoading =
-    isLoadingTeamMembers ||
-    isLoadingLeadership;
-
-  const hasError =
-    teamMembersError ||
-    leadershipError;
-
-  const leadershipMessages =
-    leadershipMessageData?.data || [];
-
-  const chairmanLeadershipMessage =
-    useMemo(
-      () =>
-        leadershipMessages.find(
-          (leader: any) =>
-            leader.role ===
-            "chairman",
-        ),
-      [leadershipMessages],
-    );
-
-  const ceoLeadershipMessage =
-    useMemo(
-      () =>
-        leadershipMessages.find(
-          (leader: any) =>
-            leader.role === "ceo",
-        ),
-      [leadershipMessages],
-    );
+  const ceoLeadershipMessage = useMemo(
+    () =>
+      leadershipMessages.find(
+        (leader: any) => leader.role === "ceo",
+      ),
+    [leadershipMessages],
+  );
 
   if (hasError) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold text-red-600 mb-4">
-            Error Loading Content
-          </h2>
-
-          <p className="text-muted-foreground">
-            {teamMembersError?.message ||
-              leadershipError?.message ||
-              "Failed to load data. Please try again later."}
-          </p>
-
-          <button
-            onClick={() =>
-              window.location.reload()
-            }
-            className="mt-6 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
-          >
-            Retry
-          </button>
-        </div>
-      </div>
+      <section className="flex min-h-[70vh] items-center justify-center bg-surface px-4 py-28">
+        <Container>
+          <div className="mx-auto max-w-md rounded-[28px] border border-line bg-surface-card p-8 text-center shadow-[0_12px_36px_-18px_rgba(11,25,44,0.14)]">
+            <h2 className="m-0 mb-3 font-heading text-2xl font-bold text-danger">
+              Error Loading Content
+            </h2>
+            <p className="mb-6 text-sm text-body">
+              {teamMembersError?.message ||
+                leadershipError?.message ||
+                "Failed to load data. Please try again later."}
+            </p>
+            <ActionButton onClick={() => window.location.reload()}>
+              Retry
+            </ActionButton>
+          </div>
+        </Container>
+      </section>
     );
   }
 
@@ -95,76 +81,62 @@ const AboutPageComponent = () => {
   return (
     <>
       {/* Hero Section */}
-      <section className="pt-24 sm:pt-28 md:pt-32 lg:pt-36 pb-16 sm:pb-20 md:pb-24 lg:pb-28 bg-gradient-to-b from-background to-muted/30 text-center relative overflow-hidden">
-        {/* Background Decorative Elements */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-20 left-10 w-48 sm:w-56 md:w-64 lg:w-72 h-48 sm:h-56 md:h-64 lg:h-72 bg-primary/5 rounded-full blur-3xl" />
+      <section className="relative overflow-hidden bg-surface pt-36 pb-20 max-md:pt-28 max-md:pb-14">
+        <span
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] bg-[length:64px_64px] [mask-image:radial-gradient(ellipse_70%_65%_at_50%_30%,#000_25%,transparent_80%)]"
+          aria-hidden="true"
+        />
 
-          <div className="absolute bottom-20 right-10 w-48 sm:w-56 md:w-64 lg:w-72 h-48 sm:h-56 md:h-64 lg:h-72 bg-accent/5 rounded-full blur-3xl" />
-        </div>
-
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl relative z-10">
+        <Container className="relative z-10">
           <motion.div
-            initial={{
-              opacity: 0,
-              y: 30,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 0.6,
-            }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto max-w-3xl text-center"
           >
-            <p className="uppercase tracking-widest text-xs sm:text-sm text-primary font-medium mb-3 sm:mb-4">
+            <span className="mb-5 inline-flex items-center text-[0.78rem] font-bold uppercase tracking-[0.14em] text-brand">
               Who We Are
-            </p>
+            </span>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-4 sm:mb-5 md:mb-6 px-4 sm:px-0">
-              Driving Digital
-              Transformation at <br />
-
-              <span className="text-primary block sm:inline">
-                Global Scale
+            <h1 className="m-0 mb-4 font-heading text-[clamp(2.2rem,4.6vw,3.8rem)] font-bold leading-[1.12] tracking-[-0.025em] text-heading">
+              Driving digital transformation at{" "}
+              <span className="font-serif text-[1.06em] font-semibold italic tracking-[-0.02em] text-hl-text">
+                global scale
               </span>
             </h1>
 
-            <div className="w-16 sm:w-20 md:w-24 h-1 bg-primary mx-auto mb-6 sm:mb-7 md:mb-8 rounded-full" />
-
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto px-4 sm:px-6 md:px-0">
-              GM IT Solution is a
-              leadership-driven
-              technology firm delivering
-              scalable, secure, and
-              future-ready digital
-              ecosystems for modern
+            <p className="mx-auto mb-8 max-w-2xl text-[1.08rem] leading-[1.65] text-body max-md:text-[1rem]">
+              GM IT Solution is a leadership-driven technology firm delivering
+              scalable, secure, and future-ready digital ecosystems for modern
               enterprises worldwide.
             </p>
+
+            {/* Studio Proof Pills */}
+            <div className="flex flex-wrap justify-center gap-3">
+              {highlights.map((item) => (
+                <div
+                  key={item.label}
+                  className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-card px-4 py-1.5 text-xs font-semibold text-body shadow-xs"
+                >
+                  <strong className="font-heading text-sm font-extrabold text-brand">
+                    {item.value}
+                  </strong>
+                  <span>{item.label}</span>
+                </div>
+              ))}
+            </div>
           </motion.div>
-        </div>
+        </Container>
       </section>
 
       {/* Chairman */}
-      <AboutChairmanSection
-        leadershipData={
-          chairmanLeadershipMessage
-        }
-      />
+      <AboutChairmanSection leadershipData={chairmanLeadershipMessage} />
 
       {/* CEO */}
-      <AboutCeoSection
-        leadershipData={
-          ceoLeadershipMessage
-        }
-      />
+      <AboutCeoSection leadershipData={ceoLeadershipMessage} />
 
-      {/* Team */}
-      <AboutTeamMembersSection
-        teamMembers={
-          teamMembersData?.data
-        }
-      />
+      {/* Team Members */}
+      <AboutTeamMembersSection teamMembers={teamMembersData?.data || []} />
 
       {/* CTA */}
       <CTA />
@@ -172,9 +144,4 @@ const AboutPageComponent = () => {
   );
 };
 
-AboutPageComponent.displayName =
-  "AboutPage";
-
-export default memo(
-  AboutPageComponent,
-);
+export default memo(AboutPageComponent);

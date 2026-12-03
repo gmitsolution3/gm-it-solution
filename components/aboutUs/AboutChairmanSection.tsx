@@ -1,104 +1,96 @@
 "use client";
 
-import { memo } from "react";
-import Image from "next/image";
 import { motion } from "motion/react";
+import Image from "next/image";
+import { memo } from "react";
+
+import { Container } from "@/components/Container";
 import { ILeadershipMessage } from "@/types";
 import { getEmbedUrl } from "@/utils";
 
 interface Props {
-  leadershipData: ILeadershipMessage;
+  leadershipData?: ILeadershipMessage;
 }
 
 const AboutChairmanSectionComponent = ({ leadershipData }: Props) => {
+  if (!leadershipData) return null;
+
   return (
-    <section className="py-16 sm:py-20 md:py-24 lg:py-28 bg-background relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-40 right-0 w-48 sm:w-64 md:w-80 lg:w-96 h-48 sm:h-64 md:h-80 lg:h-96 bg-primary/5 rounded-full blur-3xl" />
-      </div>
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16 lg:gap-20 items-center">
-          <motion.div
-            initial={{
-              opacity: 0,
-              x: -40,
-            }}
-            whileInView={{
-              opacity: 1,
-              x: 0,
-            }}
-            viewport={{
-              once: true,
-            }}
-            transition={{
-              duration: 0.6,
-            }}
-            className="relative order-1 lg:order-1"
-          >
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent rounded-full blur-2xl -z-10" />
-
-            <div className="flex justify-center">
-              <div className="relative w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-80 lg:h-80 xl:w-96 xl:h-96">
-                <Image
-                  src={leadershipData.image}
-                  alt="Chairman"
-                  fill
-                  sizes="(max-width: 1280px) 320px, 384px"
-                  className="object-cover rounded-full shadow-2xl border-4 border-primary/70 mx-auto hover:scale-105 transition-transform duration-700"
-                />
+    <section className="relative bg-white py-[clamp(56px,7vw,96px)]">
+      <Container>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="grid items-center gap-8 rounded-[30px] border border-line bg-surface-card p-6 shadow-[0_16px_44px_-22px_rgba(11,25,44,0.14)] sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-11"
+        >
+          {/* Portrait Column */}
+          <div className="lg:col-span-5">
+            <div className="relative mx-auto aspect-[4/4.3] max-w-md overflow-hidden rounded-[22px] border border-line bg-card-2 shadow-[0_16px_38px_-16px_rgba(11,25,44,0.2)]">
+              <Image
+                src={leadershipData.image}
+                alt="Chairman"
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover object-top transition-transform duration-700 ease-brand hover:scale-[1.04]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b192c]/80 via-[#0b192c]/15 to-transparent"
+              />
+              <div className="absolute right-5 bottom-5 left-5 flex items-end justify-between gap-3">
+                <div>
+                  <span className="block text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#7dd3fc]">
+                    GM IT Solution
+                  </span>
+                  <span className="font-heading text-lg font-bold leading-tight text-white">
+                    Chairman
+                  </span>
+                </div>
+                <span className="rounded-full border border-white/25 bg-white/12 px-3 py-1 text-[0.7rem] font-semibold text-white/90 backdrop-blur-md">
+                  Leadership
+                </span>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{
-              opacity: 0,
-              x: 40,
-            }}
-            whileInView={{
-              opacity: 1,
-              x: 0,
-            }}
-            viewport={{
-              once: true,
-            }}
-            transition={{
-              duration: 0.6,
-            }}
-            className="order-2 lg:order-2 text-center lg:text-left"
-          >
-            <p className="uppercase tracking-widest text-xs sm:text-sm text-primary font-medium mb-2 sm:mb-3">
+          {/* Content & Video Column */}
+          <div className="lg:col-span-7">
+            <span className="mb-3 inline-flex items-center text-[0.75rem] font-bold uppercase tracking-[0.14em] text-brand">
               Leadership Message
-            </p>
+            </span>
 
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent px-4 sm:px-0">
-              Message from the Chairman
+            <h2 className="m-0 mb-5 font-heading text-[clamp(1.75rem,2.8vw,2.45rem)] font-bold leading-[1.16] tracking-[-0.025em] text-heading">
+              Message from the{" "}
+              <span className="font-serif text-[1.06em] font-semibold italic tracking-[-0.02em] text-hl-text">
+                Chairman
+              </span>
             </h2>
 
-            <div className="w-16 h-1 bg-primary mb-5 sm:mb-6 rounded-full mx-auto lg:mx-0" />
-
             {leadershipData.quote && (
-              <blockquote className="border-l-4 border-primary pl-4 sm:pl-6 italic text-muted-foreground mb-5 sm:mb-6 text-base sm:text-lg mx-4 sm:mx-6 lg:mx-0 text-left">
-                “{leadershipData.quote}”
+              <blockquote className="mb-5 border-l-2 border-brand pl-5 font-serif text-[1.22rem] font-medium italic leading-[1.45] text-heading">
+                &ldquo;{leadershipData.quote}&rdquo;
               </blockquote>
             )}
 
-            <p className="text-muted-foreground leading-relaxed mb-5 sm:mb-6 text-base sm:text-lg px-4 sm:px-6 lg:px-0">
+            <p className="mb-7 text-[1rem] leading-[1.7] text-body">
               {leadershipData.message}
             </p>
 
-            <div className="rounded-xl overflow-hidden shadow-lg border border-border/50 hover:shadow-2xl transition-shadow duration-500 mx-4 sm:mx-6 lg:mx-0">
-              <iframe
-                className="w-full h-48 sm:h-56 md:h-64"
-                src={getEmbedUrl(leadershipData.videoUrl)}
-                title="Chairman Message"
-                allowFullScreen
-              />
-            </div>
-          </motion.div>
-        </div>
-      </div>
+            {leadershipData.videoUrl && (
+              <div className="overflow-hidden rounded-[18px] border border-line bg-surface shadow-sm">
+                <iframe
+                  className="aspect-video w-full"
+                  src={getEmbedUrl(leadershipData.videoUrl)}
+                  title="Chairman Message"
+                  allowFullScreen
+                />
+              </div>
+            )}
+          </div>
+        </motion.div>
+      </Container>
     </section>
   );
 };

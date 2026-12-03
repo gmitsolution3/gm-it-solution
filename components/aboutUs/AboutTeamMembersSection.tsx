@@ -1,8 +1,10 @@
 "use client";
 
-import { memo } from "react";
-import Image from "next/image";
 import { motion } from "motion/react";
+import Image from "next/image";
+import { memo } from "react";
+
+import { Container } from "@/components/Container";
 import { ITeamMember } from "@/types";
 import { Linkedin } from "../ui/icons";
 
@@ -10,145 +12,90 @@ interface Props {
   teamMembers: ITeamMember[];
 }
 
-const AboutTeamMembersSectionComponent =
-  ({
-    teamMembers,
-  }: Props) => {
-    return (
-      <section className="py-16 sm:py-20 md:py-24 lg:py-28 bg-gradient-to-b from-background to-muted/20 relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-20 left-10 w-48 sm:w-56 md:w-64 lg:w-72 h-48 sm:h-56 md:h-64 lg:h-72 bg-primary/5 rounded-none blur-3xl" />
+const AboutTeamMembersSectionComponent = ({ teamMembers }: Props) => {
+  return (
+    <section className="relative bg-white py-[clamp(64px,8vw,112px)]">
+      <Container>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mb-[clamp(40px,4.5vw,56px)] max-w-3xl text-center"
+        >
+          <span className="mb-4 inline-flex items-center text-[0.78rem] font-bold uppercase tracking-[0.14em] text-brand">
+            Our Leadership
+          </span>
 
-          <div className="absolute bottom-20 right-10 w-48 sm:w-56 md:w-64 lg:w-72 h-48 sm:h-56 md:h-64 lg:h-72 bg-accent/5 rounded-none blur-3xl" />
+          <h2 className="m-0 mb-4 font-heading text-[clamp(2rem,3.6vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.025em] text-heading">
+            The people behind{" "}
+            <span className="font-serif text-[1.06em] font-semibold italic tracking-[-0.02em] text-hl-text">
+              the vision
+            </span>
+          </h2>
+
+          <p className="mx-auto max-w-2xl text-[1.05rem] leading-[1.65] text-body">
+            Meet the engineers, designers, and strategists driving quality and
+            delivery at GM IT Solution.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {teamMembers?.map((member, index) => (
+            <motion.article
+              key={member._id || index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.45,
+                delay: Math.min(index * 0.08, 0.32),
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="group flex flex-col overflow-hidden rounded-[24px] border border-line bg-surface-card p-3 transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/35 hover:shadow-[0_24px_48px_-14px_rgba(12,108,171,0.18)]"
+            >
+              <div className="relative aspect-square overflow-hidden rounded-[18px] bg-card-2">
+                <Image
+                  src={member.image}
+                  alt={member.name}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                  className={`object-cover transition-transform duration-700 ease-brand group-hover:scale-[1.06] ${
+                    ["MD. Siam Hossain", "Kawsar Ahmed"].includes(member.name)
+                      ? "object-center"
+                      : "object-top"
+                  }`}
+                />
+              </div>
+
+              <div className="flex flex-1 items-center justify-between gap-3 px-2.5 pt-4 pb-2">
+                <div className="min-w-0">
+                  <h3 className="m-0 truncate font-heading text-[1.05rem] font-bold leading-snug text-heading transition-colors duration-200 group-hover:text-brand">
+                    {member.name}
+                  </h3>
+                  <p className="m-0 mt-0.5 truncate text-xs font-medium text-subtle">
+                    {member.role}
+                  </p>
+                </div>
+
+                {member.linkedin && (
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface text-heading transition-all duration-200 hover:border-brand hover:bg-brand hover:text-white"
+                    aria-label={`${member.name}'s LinkedIn profile`}
+                  >
+                    <Linkedin />
+                  </a>
+                )}
+              </div>
+            </motion.article>
+          ))}
         </div>
+      </Container>
+    </section>
+  );
+};
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 30,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{
-              once: true,
-            }}
-            transition={{
-              duration: 0.6,
-            }}
-            className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 md:mb-16"
-          >
-            <p className="uppercase tracking-widest text-xs sm:text-sm text-primary font-medium mb-3 sm:mb-4">
-              Our Leadership
-            </p>
-
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 sm:mb-5 md:mb-6 bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent px-4">
-              The People Behind the
-              Vision
-            </h2>
-
-            <p className="text-muted-foreground text-base sm:text-lg leading-relaxed px-4 sm:px-6 md:px-8">
-              Meet the exceptional
-              leaders driving innovation
-              and excellence at GM IT
-              Solution. A team committed
-              to transforming businesses
-              through technology.
-            </p>
-
-            <div className="w-16 sm:w-20 md:w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-6 sm:mt-7 md:mt-8 rounded-full" />
-          </motion.div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8 max-w-7xl mx-auto">
-            {teamMembers?.map(
-              (
-                member,
-                index,
-              ) => (
-                <motion.div
-                  key={
-                    member._id ||
-                    index
-                  }
-                  initial={{
-                    opacity: 0,
-                    y: 30,
-                  }}
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  viewport={{
-                    once: true,
-                  }}
-                  transition={{
-                    duration: 0.5,
-                    delay:
-                      index * 0.1,
-                  }}
-                  className="group relative"
-                >
-                  <div className="relative bg-background/50 backdrop-blur-sm p-2 border border-border/50 hover:border-primary/30 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/10">
-                    <div className="relative mb-4 sm:mb-5 md:mb-6">
-                      <div className="relative overflow-hidden aspect-square">
-                        <Image
-                          src={
-                            member.image
-                          }
-                          alt={
-                            member.name
-                          }
-                          fill
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                          className={`w-full h-full object-cover ${
-                            [
-                              "MD. Siam Hossain",
-                              "Kawsar Ahmed",
-                            ].includes(
-                              member.name,
-                            )
-                              ? "object-center"
-                              : "object-top"
-                          } transition-transform duration-700 group-hover:scale-110`}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="text-center">
-                      <h3 className="text-base sm:text-lg md:text-xl font-bold mb-1 group-hover:text-primary transition-colors duration-300">
-                        {member.name}
-                      </h3>
-
-                      <p className="text-xs sm:text-sm text-muted-foreground mb-3 sm:mb-4 font-medium">
-                        {member.role}
-                      </p>
-
-                      <div className="flex items-center justify-center gap-3">
-                        <a
-                          href={
-                            member.linkedin
-                          }
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full bg-muted/50 hover:bg-primary text-muted-foreground hover:text-white transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-primary/25"
-                          aria-label={`${member.name}'s LinkedIn profile`}
-                        >
-                          <Linkedin />
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              ),
-            )}
-          </div>
-        </div>
-      </section>
-    );
-  };
-
-export default memo(
-  AboutTeamMembersSectionComponent,
-);
+export default memo(AboutTeamMembersSectionComponent);
