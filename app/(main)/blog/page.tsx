@@ -1,66 +1,89 @@
 "use client";
 
-import BlogLoader from "@/components/blog/BlogLoader";
-import { Button } from "@/components/ui/button";
-import { useFetch } from "@/hooks/swr/useFetch";
-import { IBlog } from "@/types";
-import { formatDate } from "@/utils";
-import { motion } from "motion/react";
-import { ArrowRight, Calendar, Clock, User } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Calendar,
+  Clock,
+  Search,
+  User,
+} from "lucide-react";
+import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { memo, useMemo, useState } from "react";
 
+import { ActionButton } from "@/components/ActionButton";
+import BlogLoader from "@/components/blog/BlogLoader";
+import { Container } from "@/components/Container";
+import CTA from "@/components/home/CTA";
+import { useFetch } from "@/hooks/swr/useFetch";
+import { IBlog } from "@/types";
+import { formatDate } from "@/utils";
+
 const BlogPageComponent = () => {
   const [activeCategory, setActiveCategory] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [visiblePosts, setVisiblePosts] = useState(8);
+  const [activePostId, setActivePostId] = useState<string | null>(null);
+  const [hoveredPost, setHoveredPost] = useState<IBlog | null>(null);
 
-  const [visiblePosts, setVisiblePosts] = useState(6);
+  const cursorX = useMotionValue(0);
+  const cursorY = useMotionValue(0);
+  const previewX = useSpring(cursorX, { stiffness: 340, damping: 28, mass: 0.55 });
+  const previewY = useSpring(cursorY, { stiffness: 340, damping: 28, mass: 0.55 });
 
   const { data: blogData, isLoading, isError } = useFetch("/blogs");
 
   const allPosts: IBlog[] = blogData?.data || [];
-
-  const featuredPosts = useMemo(
-    () => allPosts.filter((post) => post.featured === true),
-    [allPosts],
-  );
-
-  const otherPosts = useMemo(
-    () => allPosts.filter((post) => !post.featured),
-    [allPosts],
-  );
 
   const categories = useMemo(
     () => ["All", ...new Set(allPosts.map((post) => post.category))],
     [allPosts],
   );
 
-  const filteredPosts = useMemo(
-    () =>
-      otherPosts.filter(
-        (post) =>
-          activeCategory === "All" ||
-          post.category === activeCategory,
-      ),
-    [otherPosts, activeCategory],
-  );
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const matchesFilter = (post: IBlog) => {
+    const matchesCat =
+      activeCategory === "All" || post.category === activeCategory;
+    if (!matchesCat) return false;
+    if (!normalizedQuery) return true;
+    return (
+      post.title.toLowerCase().includes(normalizedQuery) ||
+      post.excerpt.toLowerCase().includes(normalizedQuery) ||
+      post.author.toLowerCase().includes(normalizedQuery) ||
+      post.category.toLowerCase().includes(normalizedQuery)
+    );
+  };
+
+  const matchingPosts = useMemo(() => {
+    const filtered = allPosts.filter(matchesFilter);
+    return [
+      ...filtered.filter((p) => p.featured),
+      ...filtered.filter((p) => !p.featured),
+    ];
+  }, [allPosts, activeCategory, normalizedQuery]);
 
   const visiblePostsData = useMemo(
-    () => filteredPosts.slice(0, visiblePosts),
-    [filteredPosts, visiblePosts],
+    () => matchingPosts.slice(0, visiblePosts),
+    [matchingPosts, visiblePosts],
   );
 
-  const hasMorePosts = visiblePosts < filteredPosts.length;
+  const hasMorePosts = visiblePosts < matchingPosts.length;
+
+  const previewPost = useMemo(
+    () =>
+      visiblePostsData.find((p) => p._id === activePostId) ||
+      visiblePostsData[0] ||
+      null,
+    [visiblePostsData, activePostId],
+  );
 
   const getCategoryCount = (category: string) => {
     if (category === "All") return allPosts.length;
-
-    return allPosts.filter((post) => post.category === category)
-      .length;
-  };
-
-  const loadMore = () => {
-    setVisiblePosts((prev) => prev + 6);
+    return allPosts.filter((post) => post.category === category).length;
   };
 
   if (isLoading) {
@@ -69,317 +92,407 @@ const BlogPageComponent = () => {
 
   if (isError) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold text-red-600 mb-4">
-            Error Loading Blog Posts
-          </h2>
-
-          <p className="text-muted-foreground mb-6">
-            {"Failed to load blog posts. Please try again later."}
-          </p>
-
-          <button
-            onClick={() => window.location.reload()}
-            className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors"
-          >
-            Retry
-          </button>
-        </div>
-      </div>
+      <section className="flex min-h-[70vh] items-center justify-center bg-surface px-4 py-28">
+        <Container>
+          <div className="mx-auto max-w-md rounded-[28px] border border-line bg-surface-card p-8 text-center shadow-[0_12px_36px_-18px_rgba(11,25,44,0.14)]">
+            <h2 className="m-0 mb-3 font-heading text-2xl font-bold text-danger">
+              Error Loading Blog Posts
+            </h2>
+            <p className="mb-6 text-sm text-body">
+              Failed to load blog posts. Please try again later.
+            </p>
+            <ActionButton onClick={() => window.location.reload()}>
+              Retry
+            </ActionButton>
+          </div>
+        </Container>
+      </section>
     );
   }
 
   return (
     <>
       {/* Hero */}
-      <section className="pt-32 pb-20 relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-1/4 -left-1/4 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px]" />
+      <section className="relative overflow-hidden bg-surface pt-36 pb-16 max-md:pt-28 max-md:pb-12">
+        <span
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] bg-[length:64px_64px] [mask-image:radial-gradient(ellipse_70%_65%_at_50%_30%,#000_25%,transparent_80%)]"
+          aria-hidden="true"
+        />
 
-          <div className="absolute bottom-1/4 -right-1/4 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[100px]" />
-        </div>
-
-        <div className="container mx-auto px-4 lg:px-8 relative z-10">
+        <Container className="relative z-10">
           <motion.div
-            initial={{
-              opacity: 0,
-              y: 20,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            transition={{
-              duration: 0.6,
-            }}
-            className="text-center max-w-3xl mx-auto"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto max-w-3xl text-center"
           >
-            <span className="text-primary font-semibold text-sm uppercase tracking-wider">
-              Blog & Insights
+            <span className="mb-5 inline-flex items-center text-[0.78rem] font-bold uppercase tracking-[0.14em] text-brand">
+              Blog &amp; Insights
             </span>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mt-4 mb-6">
-              Latest <span className="gradient-text">Articles</span>
+            <h1 className="m-0 mb-4 font-heading text-[clamp(2.2rem,4.6vw,3.8rem)] font-bold leading-[1.12] tracking-[-0.025em] text-heading">
+              Latest{" "}
+              <span className="font-serif text-[1.06em] font-semibold italic tracking-[-0.02em] text-hl-text">
+                articles &amp; notes
+              </span>
             </h1>
 
-            <p className="text-xl text-muted-foreground">
-              Stay updated with the latest trends, tips, and insights
-              from our team of experts.
+            <p className="mx-auto mb-8 max-w-2xl text-[1.08rem] leading-[1.65] text-body max-md:text-[1rem]">
+              Engineering deep-dives, product design patterns, and practical
+              insights from our team.
             </p>
-          </motion.div>
-        </div>
-      </section>
 
-      {/* Posts */}
-      <section className="py-20">
-        <div className="container mx-auto px-4 lg:px-8">
-          {/* Categories */}
-          {categories.length > 1 && (
-            <motion.div
-              initial={{
-                opacity: 0,
-                y: 20,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
-              transition={{
-                duration: 0.6,
-                delay: 0.2,
-              }}
-              className="flex flex-wrap justify-center gap-3 mb-12"
-            >
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  onClick={() => {
-                    setActiveCategory(category);
-
+            {/* Search + Category Filter Bar */}
+            <div className="mx-auto flex max-w-2xl flex-col items-center gap-4">
+              <div className="relative w-full max-w-md">
+                <Search
+                  className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-subtle"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
                     setVisiblePosts(6);
                   }}
-                  className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                    activeCategory === category
-                      ? "bg-primary text-white shadow-lg shadow-primary/30"
-                      : "bg-card text-muted-foreground hover:bg-primary/10 border border-border"
-                  }`}
-                >
-                  {category} ({getCategoryCount(category)})
-                </button>
-              ))}
-            </motion.div>
-          )}
+                  placeholder="Search articles, topics, or authors..."
+                  aria-label="Search blog articles"
+                  className="w-full rounded-full border border-line bg-surface-card py-2.5 pr-4 pl-10 text-sm text-heading placeholder:text-subtle shadow-xs transition-colors focus:border-brand focus:outline-none"
+                />
+              </div>
 
-          {allPosts.length > 0 ? (
-            <>
-              {/* Featured */}
-              {featuredPosts.map((post) => (
-                <motion.div
-                  key={post._id}
-                  initial={{
-                    opacity: 0,
-                    y: 20,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  transition={{
-                    duration: 0.6,
-                    delay: 0.3,
-                  }}
-                  className="mb-16"
-                >
-                  <Link
-                    href={`/blog/${post._id}`}
-                    className="block group"
-                  >
-                    <div className="grid lg:grid-cols-2 gap-8 rounded-none overflow-hidden bg-card border border-border hover:border-primary/30 transition-all duration-300">
-                      <div className="aspect-[16/10] lg:aspect-auto overflow-hidden relative">
-                        <Image
-                          src={post.image}
-                          alt={post.title}
-                          fill
-                          priority
-                          sizes="(max-width: 1024px) 100vw, 50vw"
-                          className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                      </div>
-
-                      <div className="p-8 flex flex-col justify-center">
-                        <span className="text-primary text-sm font-medium">
-                          {post.category}
+              {categories.length > 1 && (
+                <div className="inline-flex max-w-full flex-wrap justify-center gap-1.5 rounded-full border border-line bg-surface-card p-1.5 shadow-xs">
+                  {categories.map((category) => {
+                    const isActive = activeCategory === category;
+                    return (
+                      <button
+                        key={category}
+                        type="button"
+                        onClick={() => {
+                          setActiveCategory(category);
+                          setVisiblePosts(6);
+                        }}
+                        className={`relative cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors duration-200 ${
+                          isActive
+                            ? "text-white"
+                            : "text-heading hover:text-brand"
+                        }`}
+                      >
+                        {isActive && (
+                          <motion.span
+                            layoutId="activeBlogCategory"
+                            transition={{
+                              type: "spring",
+                              stiffness: 380,
+                              damping: 30,
+                            }}
+                            className="absolute inset-0 rounded-full bg-brand shadow-xs"
+                          />
+                        )}
+                        <span className="relative z-10">
+                          {category} ({getCategoryCount(category)})
                         </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </motion.div>
+        </Container>
+      </section>
 
-                        <h2 className="text-2xl md:text-3xl font-bold text-foreground mt-2 mb-4 group-hover:text-primary transition-colors">
-                          {post.title}
-                        </h2>
-
-                        <p className="text-muted-foreground mb-6">
-                          {post.excerpt}
-                        </p>
-
-                        <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-                          <span className="flex items-center gap-2">
-                            <User className="w-4 h-4" />
-                            {post.author}
+      {/* Split Sticky Reader + Editorial Index with Floating Preview */}
+      <section className="relative bg-white py-[clamp(48px,6vw,88px)]">
+        <Container>
+          {allPosts.length > 0 ? (
+            visiblePostsData.length > 0 && previewPost ? (
+              <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+                {/* Left Sticky Reader Spotlight (from #2) */}
+                <div className="hidden lg:sticky lg:top-28 lg:col-span-5 lg:block">
+                  <div className="overflow-hidden rounded-[28px] border border-line bg-surface-card p-4 shadow-[0_18px_48px_-22px_rgba(11,25,44,0.14)]">
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-card-2">
+                      <AnimatePresence mode="sync" initial={false}>
+                        <motion.div
+                          key={previewPost._id}
+                          initial={{
+                            clipPath: "inset(100% 0% 0% 0%)",
+                            scale: 1.06,
+                          }}
+                          animate={{
+                            clipPath: "inset(0% 0% 0% 0%)",
+                            scale: 1,
+                          }}
+                          exit={{ opacity: 0.9 }}
+                          transition={{
+                            duration: 0.42,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="absolute inset-0 will-change-transform"
+                        >
+                          <Image
+                            src={previewPost.image}
+                            alt={previewPost.title}
+                            fill
+                            sizes="42vw"
+                            className="object-cover"
+                          />
+                        </motion.div>
+                      </AnimatePresence>
+                      <div className="absolute top-3.5 left-3.5 z-10 flex items-center gap-2">
+                        <span className="rounded-full border border-brand/20 bg-white/95 px-3 py-1 text-xs font-semibold text-brand shadow-sm backdrop-blur-sm">
+                          {previewPost.category}
+                        </span>
+                        {previewPost.featured && (
+                          <span className="rounded-full bg-brand px-3 py-1 text-xs font-bold text-white shadow-sm">
+                            Featured
                           </span>
-
-                          <span className="flex items-center gap-2">
-                            <Calendar className="w-4 h-4" />
-                            {formatDate(post.date)}
-                          </span>
-
-                          <span className="flex items-center gap-2">
-                            <Clock className="w-4 h-4" />
-                            {post.readTime}
-                          </span>
-                        </div>
-
-                        {post.featured && (
-                          <div className="mt-4">
-                            <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-semibold rounded-full">
-                              Featured Article
-                            </span>
-                          </div>
                         )}
                       </div>
                     </div>
-                  </Link>
-                </motion.div>
-              ))}
 
-              {/* Grid */}
-              {visiblePostsData.length > 0 ? (
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {visiblePostsData.map((post, index) => (
                     <motion.div
-                      key={post._id}
-                      initial={{
-                        opacity: 0,
-                        y: 20,
-                      }}
-                      animate={{
-                        opacity: 1,
-                        y: 0,
-                      }}
-                      transition={{
-                        duration: 0.6,
-                        delay: 0.4 + index * 0.1,
-                      }}
+                      key={previewPost._id}
+                      initial={{ opacity: 0, y: 12, filter: "blur(4px)" }}
+                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                      className="px-2 pt-5 pb-2"
                     >
-                      <Link
-                        href={`/blog/${post._id}`}
-                        className="block group h-full"
+                      <h2 className="m-0 mb-3 min-h-[3.75rem] line-clamp-2 font-heading text-2xl font-bold leading-[1.25] tracking-[-0.02em] text-heading">
+                        {previewPost.title}
+                      </h2>
+
+                      <p className="mb-5 min-h-[4.25rem] line-clamp-3 text-sm leading-[1.7] text-body">
+                        {previewPost.excerpt}
+                      </p>
+
+                      <div className="mb-6 flex flex-wrap items-center gap-4 border-t border-line pt-4 text-xs font-medium text-subtle">
+                        <span className="inline-flex items-center gap-1.5 text-heading">
+                          <User className="h-3.5 w-3.5 text-brand" />
+                          {previewPost.author}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <Calendar className="h-3.5 w-3.5" />
+                          {formatDate(previewPost.date)}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <Clock className="h-3.5 w-3.5" />
+                          {previewPost.readTime}
+                        </span>
+                      </div>
+
+                      <ActionButton
+                        href={`/blog/${previewPost._id}`}
+                        icon={<ArrowRight className="h-4 w-4" />}
                       >
-                        <div className="h-full rounded-none overflow-hidden bg-card border border-border hover:border-primary/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-                          <div className="aspect-video overflow-hidden relative">
-                            <Image
-                              src={post.image}
-                              alt={post.title}
-                              fill
-                              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                              className="object-cover group-hover:scale-105 transition-transform duration-500"
-                            />
-                          </div>
-
-                          <div className="p-6">
-                            <span className="text-primary text-sm font-medium">
-                              {post.category}
-                            </span>
-
-                            <h3 className="text-lg font-semibold text-foreground mt-2 mb-3 group-hover:text-primary transition-colors line-clamp-2">
-                              {post.title}
-                            </h3>
-
-                            <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
-                              {post.excerpt}
-                            </p>
-
-                            <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                              <span className="flex items-center gap-1">
-                                <User className="w-3 h-3" />
-                                {post.author}
-                              </span>
-
-                              <span>•</span>
-
-                              <span className="flex items-center gap-1">
-                                <Clock className="w-3 h-3" />
-                                {post.readTime}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </Link>
+                        Read Article
+                      </ActionButton>
                     </motion.div>
-                  ))}
+                  </div>
                 </div>
-              ) : (
-                <div className="text-center py-20">
-                  <p className="text-xl text-muted-foreground">
-                    No posts found in this category.
-                  </p>
-                </div>
-              )}
 
-              {/* Load More */}
-              {hasMorePosts && (
-                <motion.div
-                  initial={{
-                    opacity: 0,
-                    y: 20,
+                {/* Right Editorial Publication Index + Floating Preview (from #1) */}
+                <div
+                  onMouseMove={(e) => {
+                    cursorX.set(e.clientX + 24);
+                    cursorY.set(e.clientY - 88);
                   }}
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  viewport={{
-                    once: true,
-                  }}
-                  transition={{
-                    duration: 0.6,
-                    delay: 0.3,
-                  }}
-                  className="text-center mt-15 relative"
+                  onMouseLeave={() => setHoveredPost(null)}
+                  className="relative lg:col-span-7"
                 >
-                  <Button
-                    variant="secondary"
-                    size="lg"
-                    onClick={loadMore}
-                    className="rounded-none relative overflow-hidden group"
-                  >
-                    <span className="relative z-10 flex items-center gap-2">
-                      Load More Articles
-                      <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-                    </span>
+                  <div className="divide-y divide-line border-y border-line">
+                    <AnimatePresence mode="popLayout">
+                      {visiblePostsData.map((post, index) => {
+                        const num = (index + 1).toString().padStart(2, "0");
+                        const isSelected = previewPost._id === post._id;
 
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-                      animate={{
-                        x: ["-100%", "100%"],
-                      }}
-                      transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        ease: "linear",
-                        repeatDelay: 1,
-                      }}
-                    />
-                  </Button>
-                </motion.div>
-              )}
-            </>
+                        return (
+                          <motion.article
+                            key={post._id}
+                            layout
+                            initial={{ opacity: 0, y: 12 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0 }}
+                            transition={{
+                              duration: 0.25,
+                              delay: Math.min(index * 0.04, 0.2),
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                          >
+                            <Link
+                              href={`/blog/${post._id}`}
+                              onMouseEnter={(e) => {
+                                cursorX.set(e.clientX + 24);
+                                cursorY.set(e.clientY - 88);
+                                setActivePostId(post._id);
+                                setHoveredPost(post);
+                              }}
+                              onFocus={() => setActivePostId(post._id)}
+                              className={`group relative flex items-center gap-4 py-5 transition-colors duration-200 sm:gap-5 sm:px-4 sm:py-6 ${
+                                isSelected
+                                  ? "lg:bg-surface/75"
+                                  : "hover:bg-surface/50"
+                              }`}
+                            >
+                              {isSelected && (
+                                <motion.span
+                                  layoutId="activeBlogReaderBar"
+                                  transition={{
+                                    type: "spring",
+                                    stiffness: 360,
+                                    damping: 30,
+                                  }}
+                                  className="absolute inset-y-3 left-0 hidden w-1 rounded-r-full bg-brand lg:block"
+                                />
+                              )}
+
+                              {/* Mobile/Tablet Thumbnail */}
+                              <div className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-card-2 sm:size-20 lg:hidden">
+                                <Image
+                                  src={post.image}
+                                  alt={post.title}
+                                  fill
+                                  sizes="80px"
+                                  className="object-cover"
+                                />
+                              </div>
+
+                              <div className="min-w-0 flex-1">
+                                <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs font-semibold">
+                                  <span className="font-heading font-extrabold text-brand">
+                                    {num}
+                                  </span>
+                                  <span className="text-subtle">·</span>
+                                  <span className="text-heading">
+                                    {post.category}
+                                  </span>
+                                  {post.featured && (
+                                    <span className="rounded-full bg-brand/10 px-2 py-0.5 text-[0.68rem] font-bold text-brand">
+                                      Featured
+                                    </span>
+                                  )}
+                                  <span className="text-subtle">·</span>
+                                  <span className="font-normal text-subtle">
+                                    {post.readTime}
+                                  </span>
+                                </div>
+
+                                <h3
+                                  className={`m-0 mb-1 font-heading text-lg font-bold leading-snug tracking-[-0.02em] transition-all duration-300 ease-brand group-hover:translate-x-1.5 sm:text-xl ${
+                                    isSelected
+                                      ? "lg:text-brand text-heading"
+                                      : "text-heading group-hover:text-brand"
+                                  }`}
+                                >
+                                  {post.title}
+                                </h3>
+
+                                <p className="m-0 line-clamp-1 text-sm text-body transition-transform duration-300 ease-brand group-hover:translate-x-1.5">
+                                  {post.excerpt}
+                                </p>
+                              </div>
+
+                              <span
+                                className={`grid size-9 shrink-0 place-items-center rounded-full border transition-all duration-300 group-hover:scale-110 group-hover:rotate-12 ${
+                                  isSelected
+                                    ? "lg:border-brand lg:bg-brand lg:text-white border-line bg-surface-card text-heading"
+                                    : "border-line bg-surface-card text-heading group-hover:border-brand group-hover:bg-brand group-hover:text-white"
+                                }`}
+                              >
+                                <ArrowUpRight className="h-4 w-4" />
+                              </span>
+                            </Link>
+                          </motion.article>
+                        );
+                      })}
+                    </AnimatePresence>
+                  </div>
+
+                  {/* Floating Cursor Mini Preview Card (Desktop, stays mounted to avoid flash) */}
+                  <motion.div
+                    aria-hidden="true"
+                    style={{ x: previewX, y: previewY }}
+                    initial={false}
+                    animate={{
+                      opacity: hoveredPost ? 1 : 0,
+                      scale: hoveredPost ? 1 : 0.9,
+                    }}
+                    transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                    className="pointer-events-none fixed top-0 left-0 z-40 hidden w-[210px] overflow-hidden rounded-2xl border border-line-strong bg-surface-card p-1.5 shadow-[0_24px_54px_-12px_rgba(11,25,44,0.32)] lg:block"
+                  >
+                    {hoveredPost && (
+                      <>
+                        <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-card-2">
+                          <Image
+                            src={hoveredPost.image}
+                            alt=""
+                            fill
+                            sizes="210px"
+                            className="object-cover"
+                          />
+                        </div>
+                        <div className="flex items-center justify-between px-2 py-1.5 text-[0.68rem] font-semibold text-heading">
+                          <span className="truncate text-brand">
+                            {hoveredPost.category}
+                          </span>
+                          <span className="shrink-0 text-subtle">
+                            {hoveredPost.readTime}
+                          </span>
+                        </div>
+                      </>
+                    )}
+                  </motion.div>
+
+                  {hasMorePosts && (
+                    <div className="mt-8 flex justify-center lg:justify-start">
+                      <ActionButton
+                        variant="outline"
+                        onClick={() => setVisiblePosts((prev) => prev + 8)}
+                        icon={<ArrowRight className="h-4 w-4" />}
+                      >
+                        Load More Articles
+                      </ActionButton>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className="mx-auto max-w-md rounded-[24px] border border-line bg-surface-card p-10 text-center">
+                <BookOpen className="mx-auto mb-3 h-8 w-8 text-brand" />
+                <p className="m-0 mb-4 text-base font-medium text-heading">
+                  No matching articles found.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveCategory("All");
+                    setSearchQuery("");
+                  }}
+                  className="cursor-pointer text-sm font-semibold text-brand hover:underline"
+                >
+                  Clear filters
+                </button>
+              </div>
+            )
           ) : (
-            <div className="text-center py-20">
-              <p className="text-xl text-muted-foreground">
-                No blog posts available at the moment.
+            <div className="mx-auto max-w-md rounded-[28px] border border-line bg-surface-card px-6 py-16 text-center">
+              <div className="mx-auto mb-4 grid size-14 place-items-center rounded-2xl border border-brand/20 bg-brand/[0.08] text-brand">
+                <BookOpen className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <h3 className="m-0 mb-2 font-heading text-xl font-bold text-heading">
+                No Articles Yet
+              </h3>
+              <p className="m-0 text-sm text-body">
+                No blog posts available at the moment. Check back soon!
               </p>
             </div>
           )}
-        </div>
+        </Container>
       </section>
+
+      <CTA />
     </>
   );
 };
