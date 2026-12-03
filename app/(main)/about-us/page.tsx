@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
-import { memo, useMemo } from "react";
+import { animate, motion } from "motion/react";
+import { memo, useEffect, useMemo, useState } from "react";
 
 import AboutCeoSection from "@/components/aboutUs/AboutCeoSection";
 import AboutChairmanSection from "@/components/aboutUs/AboutChairmanSection";
@@ -12,10 +12,41 @@ import { Container } from "@/components/Container";
 import CTA from "@/components/home/CTA";
 import { useFetch } from "@/hooks/swr/useFetch";
 
+function AnimatedMetric({
+  target,
+  decimals = 0,
+  suffix = "",
+}: {
+  target: number;
+  decimals?: number;
+  suffix?: string;
+}) {
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    const controls = animate(0, target, {
+      duration: 1.25,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (latest) => setDisplay(latest),
+    });
+    return () => controls.stop();
+  }, [target]);
+
+  const formatted =
+    decimals > 0 ? display.toFixed(decimals) : Math.round(display).toString();
+
+  return (
+    <>
+      {formatted}
+      {suffix}
+    </>
+  );
+}
+
 const highlights = [
-  { value: "100+", label: "Projects Delivered" },
-  { value: "50+", label: "Global Clients" },
-  { value: "4.9/5", label: "Average Rating" },
+  { target: 100, decimals: 0, suffix: "+", label: "Projects Delivered" },
+  { target: 50, decimals: 0, suffix: "+", label: "Global Clients" },
+  { target: 4.9, decimals: 1, suffix: "/5", label: "Average Rating" },
 ];
 
 const AboutPageComponent = () => {
@@ -113,16 +144,28 @@ const AboutPageComponent = () => {
 
             {/* Studio Proof Pills */}
             <div className="flex flex-wrap justify-center gap-3">
-              {highlights.map((item) => (
-                <div
+              {highlights.map((item, idx) => (
+                <motion.div
                   key={item.label}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: 0.15 + idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={{ y: -2, scale: 1.03 }}
                   className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-card px-4 py-1.5 text-xs font-semibold text-body shadow-xs"
                 >
-                  <strong className="font-heading text-sm font-extrabold text-brand">
-                    {item.value}
+                  <strong className="font-heading text-sm font-extrabold tabular-nums text-brand">
+                    <AnimatedMetric
+                      target={item.target}
+                      decimals={item.decimals}
+                      suffix={item.suffix}
+                    />
                   </strong>
                   <span>{item.label}</span>
-                </div>
+                </motion.div>
               ))}
             </div>
           </motion.div>

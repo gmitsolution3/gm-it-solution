@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "motion/react";
-import Image from "next/image";
 import { memo } from "react";
 
+import { LeadershipPortrait } from "@/components/aboutUs/LeadershipPortrait";
 import { Container } from "@/components/Container";
 import { ILeadershipMessage } from "@/types";
 import { getEmbedUrl } from "@/utils";
@@ -27,32 +27,12 @@ const AboutChairmanSectionComponent = ({ leadershipData }: Props) => {
         >
           {/* Portrait Column */}
           <div className="lg:col-span-5">
-            <div className="relative mx-auto aspect-[4/4.3] max-w-md overflow-hidden rounded-[22px] border border-line bg-card-2 shadow-[0_16px_38px_-16px_rgba(11,25,44,0.2)]">
-              <Image
-                src={leadershipData.image}
-                alt="Chairman"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover object-top transition-transform duration-700 ease-brand hover:scale-[1.04]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b192c]/80 via-[#0b192c]/15 to-transparent"
-              />
-              <div className="absolute right-5 bottom-5 left-5 flex items-end justify-between gap-3">
-                <div>
-                  <span className="block text-[0.68rem] font-bold uppercase tracking-[0.16em] text-[#7dd3fc]">
-                    GM IT Solution
-                  </span>
-                  <span className="font-heading text-lg font-bold leading-tight text-white">
-                    Chairman
-                  </span>
-                </div>
-                <span className="rounded-full border border-white/25 bg-white/12 px-3 py-1 text-[0.7rem] font-semibold text-white/90 backdrop-blur-md">
-                  Leadership
-                </span>
-              </div>
-            </div>
+            <LeadershipPortrait
+              src={leadershipData.image}
+              alt="Chairman"
+              roleTitle="Chairman"
+              badge="Leadership"
+            />
           </div>
 
           {/* Content & Video Column */}
@@ -69,9 +49,15 @@ const AboutChairmanSectionComponent = ({ leadershipData }: Props) => {
             </h2>
 
             {leadershipData.quote && (
-              <blockquote className="mb-5 border-l-2 border-brand pl-5 font-serif text-[1.22rem] font-medium italic leading-[1.45] text-heading">
+              <motion.blockquote
+                initial={{ opacity: 0, x: -12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className="mb-5 border-l-2 border-brand pl-5 font-serif text-[1.22rem] font-medium italic leading-[1.45] text-heading"
+              >
                 &ldquo;{leadershipData.quote}&rdquo;
-              </blockquote>
+              </motion.blockquote>
             )}
 
             <p className="mb-7 text-[1rem] leading-[1.7] text-body">
