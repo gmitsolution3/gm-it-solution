@@ -7,6 +7,7 @@ import AboutCeoSection from "@/components/aboutUs/AboutCeoSection";
 import AboutChairmanSection from "@/components/aboutUs/AboutChairmanSection";
 import AboutLoader from "@/components/aboutUs/AboutLoader";
 import AboutTeamMembersSection from "@/components/aboutUs/AboutTeamMembersSection";
+import { AboutValuesSection } from "@/components/aboutUs/AboutValuesSection";
 import { ActionButton } from "@/components/ActionButton";
 import { Container } from "@/components/Container";
 import CTA from "@/components/home/CTA";
@@ -180,6 +181,9 @@ const AboutPageComponent = () => {
 
       {/* Team Members */}
       <AboutTeamMembersSection teamMembers={teamMembersData?.data || []} />
+
+      {/* Interactive Studio Values Manifesto */}
+      <AboutValuesSection />
 
       {/* CTA */}
       <CTA />
