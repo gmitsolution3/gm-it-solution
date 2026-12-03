@@ -163,7 +163,7 @@ const BlogPageComponent = () => {
               </div>
 
               {categories.length > 1 && (
-                <div className="inline-flex max-w-full flex-wrap justify-center gap-1.5 rounded-full border border-line bg-surface-card p-1.5 shadow-xs">
+                <div className="inline-flex max-w-full flex-wrap justify-center gap-1.5 rounded-[22px] border border-line bg-surface-card p-1.5 shadow-xs sm:rounded-full">
                   {categories.map((category) => {
                     const isActive = activeCategory === category;
                     return (
@@ -174,7 +174,7 @@ const BlogPageComponent = () => {
                           setActiveCategory(category);
                           setVisiblePosts(6);
                         }}
-                        className={`relative cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors duration-200 ${
+                        className={`relative cursor-pointer rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors duration-200 sm:px-4 sm:text-xs ${
                           isActive
                             ? "text-white"
                             : "text-heading hover:text-brand"
@@ -209,7 +209,7 @@ const BlogPageComponent = () => {
         <Container>
           {allPosts.length > 0 ? (
             visiblePostsData.length > 0 && previewPost ? (
-              <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+              <div className="grid min-w-0 items-start gap-8 lg:grid-cols-12 lg:gap-10">
                 {/* Left Sticky Reader Spotlight (from #2) */}
                 <div className="hidden lg:sticky lg:top-28 lg:col-span-5 lg:block">
                   <div className="overflow-hidden rounded-[28px] border border-line bg-surface-card p-4 shadow-[0_18px_48px_-22px_rgba(11,25,44,0.14)]">
@@ -300,7 +300,7 @@ const BlogPageComponent = () => {
                     cursorY.set(e.clientY - 88);
                   }}
                   onMouseLeave={() => setHoveredPost(null)}
-                  className="relative lg:col-span-7"
+                  className="relative min-w-0 lg:col-span-7"
                 >
                   <div className="divide-y divide-line border-y border-line">
                     <AnimatePresence mode="popLayout">
@@ -330,7 +330,7 @@ const BlogPageComponent = () => {
                                 setHoveredPost(post);
                               }}
                               onFocus={() => setActivePostId(post._id)}
-                              className={`group relative flex items-center gap-4 py-5 transition-colors duration-200 sm:gap-5 sm:px-4 sm:py-6 ${
+                              className={`group relative flex items-center gap-3 py-4 transition-colors duration-200 sm:gap-5 sm:px-4 sm:py-6 ${
                                 isSelected
                                   ? "lg:bg-surface/75"
                                   : "hover:bg-surface/50"
@@ -380,7 +380,7 @@ const BlogPageComponent = () => {
                                 </div>
 
                                 <h3
-                                  className={`m-0 mb-1 font-heading text-lg font-bold leading-snug tracking-[-0.02em] transition-all duration-300 ease-brand group-hover:translate-x-1.5 sm:text-xl ${
+                                  className={`m-0 mb-1 font-heading text-base font-bold leading-snug tracking-[-0.02em] transition-all duration-300 ease-brand sm:text-xl lg:group-hover:translate-x-1.5 ${
                                     isSelected
                                       ? "lg:text-brand text-heading"
                                       : "text-heading group-hover:text-brand"
@@ -389,13 +389,13 @@ const BlogPageComponent = () => {
                                   {post.title}
                                 </h3>
 
-                                <p className="m-0 line-clamp-1 text-sm text-body transition-transform duration-300 ease-brand group-hover:translate-x-1.5">
+                                <p className="m-0 line-clamp-1 text-xs text-body transition-transform duration-300 ease-brand sm:text-sm lg:group-hover:translate-x-1.5">
                                   {post.excerpt}
                                 </p>
                               </div>
 
                               <span
-                                className={`grid size-9 shrink-0 place-items-center rounded-full border transition-all duration-300 group-hover:scale-110 group-hover:rotate-12 ${
+                                className={`grid size-8 shrink-0 place-items-center rounded-full border transition-all duration-300 group-hover:scale-110 group-hover:rotate-12 sm:size-9 ${
                                   isSelected
                                     ? "lg:border-brand lg:bg-brand lg:text-white border-line bg-surface-card text-heading"
                                     : "border-line bg-surface-card text-heading group-hover:border-brand group-hover:bg-brand group-hover:text-white"

@@ -83,7 +83,7 @@ export default function CarrierDetailSection({
       {/* Key Information Grid */}
       <motion.div
         variants={itemVariants}
-        className="grid grid-cols-2 gap-4"
+        className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4"
       >
         <div className="bg-card border border-border rounded-xl p-4">
           <div className="flex items-center gap-2 text-muted-foreground mb-2">

@@ -218,8 +218,8 @@ export default function ContactPage() {
             className="mx-auto max-w-3xl text-center"
           >
             {/* Live Studio Status Pill */}
-            <div className="inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-line bg-surface-card px-4 py-1.5 shadow-[0_6px_20px_-12px_rgba(38,49,70,0.18)]">
-              <span className="relative flex h-2 w-2">
+            <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-2xl border border-line bg-surface-card px-3.5 py-2 shadow-[0_6px_20px_-12px_rgba(38,49,70,0.18)] sm:rounded-full sm:px-4 sm:py-1.5">
+              <span className="relative flex h-2 w-2 shrink-0">
                 {dhakaStatus.isOpen && (
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 )}
@@ -229,10 +229,10 @@ export default function ContactPage() {
                   }`}
                 />
               </span>
-              <span className="text-[12px] font-semibold text-heading">
+              <span className="text-[11px] font-semibold text-heading sm:text-[12px]">
                 {dhakaStatus.statusText}
               </span>
-              <span className="h-3 w-px bg-line-strong" />
+              <span className="hidden h-3 w-px bg-line-strong sm:inline-block" />
               <span className="font-mono text-[11px] text-subtle">
                 {dhakaStatus.timeLabel}
               </span>
@@ -256,15 +256,15 @@ export default function ContactPage() {
       </section>
 
       {/* ── Main Content: Channels + Roadmap + Interactive Brief ─────────────── */}
-      <section className="py-16 sm:py-20 lg:py-24">
+      <section className="py-12 sm:py-20 lg:py-24">
         <Container>
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Column: Direct Channels, Copy Actions, Process */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.08, ease: EASE }}
-              className="flex flex-col gap-5 lg:col-span-5"
+              className="flex min-w-0 flex-col gap-4 sm:gap-5 lg:col-span-5"
             >
               <div>
                 <span className="text-[11px] font-semibold tracking-[0.08em] text-brand uppercase">
@@ -279,20 +279,20 @@ export default function ContactPage() {
               </div>
 
               {/* Email Card with Copy */}
-              <div className="group rounded-[22px] border border-line bg-surface-card p-5 transition-all duration-200 hover:border-line-strong hover:shadow-[0_14px_34px_-16px_rgba(38,49,70,0.14)]">
-                <div className="flex items-start justify-between gap-3">
+              <div className="group rounded-[18px] border border-line bg-surface-card p-4 transition-all duration-200 hover:border-line-strong hover:shadow-[0_14px_34px_-16px_rgba(38,49,70,0.14)] sm:rounded-[22px] sm:p-5">
+                <div className="flex items-start justify-between gap-2.5 sm:gap-3">
                   <a
                     href="mailto:gmitsolution.net@gmail.com"
-                    className="flex min-w-0 flex-1 items-start gap-4"
+                    className="flex min-w-0 flex-1 items-start gap-3 sm:gap-4"
                   >
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-line bg-card-2 text-brand transition-colors duration-200 group-hover:border-brand/30 group-hover:bg-brand group-hover:text-white">
-                      <Mail className="h-5 w-5" strokeWidth={1.8} />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-line bg-card-2 text-brand transition-colors duration-200 group-hover:border-brand/30 group-hover:bg-brand group-hover:text-white sm:h-11 sm:w-11 sm:rounded-[14px]">
+                      <Mail className="h-4.5 w-4.5 sm:h-5 sm:w-5" strokeWidth={1.8} />
                     </div>
                     <div className="min-w-0">
                       <span className="text-[11px] font-semibold tracking-[0.06em] text-subtle uppercase">
                         Email
                       </span>
-                      <p className="mt-0.5 break-all font-heading text-[15px] font-semibold text-heading transition-colors group-hover:text-brand">
+                      <p className="mt-0.5 break-all font-heading text-[14px] font-semibold text-heading transition-colors group-hover:text-brand sm:text-[15px]">
                         gmitsolution.net@gmail.com
                       </p>
                       <p className="mt-0.5 text-xs text-subtle">
@@ -306,7 +306,7 @@ export default function ContactPage() {
                       handleCopy("email", "gmitsolution.net@gmail.com")
                     }
                     aria-label="Copy email address"
-                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1.5 text-[11px] font-semibold text-body transition-colors hover:border-line-strong hover:text-heading"
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-line bg-surface px-2 py-1 text-[10px] font-semibold text-body transition-colors hover:border-line-strong hover:text-heading sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-[11px]"
                   >
                     {copiedKey === "email" ? (
                       <>
@@ -445,25 +445,25 @@ export default function ContactPage() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.14, ease: EASE }}
-              className="lg:col-span-7"
+              className="min-w-0 lg:col-span-7"
             >
-              <div className="overflow-hidden rounded-[28px] border border-line bg-surface-card shadow-[0_22px_60px_-30px_rgba(38,49,70,0.16)]">
+              <div className="overflow-hidden rounded-[22px] border border-line bg-surface-card shadow-[0_22px_60px_-30px_rgba(38,49,70,0.16)] sm:rounded-[28px]">
                 {/* Top Readiness Progress Strip */}
-                <div className="border-b border-line bg-card-2/60 px-6 py-4 sm:px-8 lg:px-10">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
+                <div className="border-b border-line bg-card-2/60 px-4 py-3.5 sm:px-8 sm:py-4 lg:px-10">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+                    <div className="flex items-center gap-2">
                       <span className="h-2 w-2 rounded-full bg-brand" />
                       <span className="font-heading text-xs font-bold tracking-[0.05em] text-heading uppercase">
                         Project Brief
                       </span>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <span className="text-xs text-subtle">
+                    <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                      <span className="max-w-[155px] truncate text-[11px] text-subtle sm:max-w-none sm:text-xs">
                         {isSubmitted
                           ? "Brief dispatched"
                           : `${formData.service} · ${formData.budget}`}
                       </span>
-                      <div className="h-1.5 w-24 overflow-hidden rounded-full bg-line sm:w-28">
+                      <div className="h-1.5 w-20 shrink-0 overflow-hidden rounded-full bg-line sm:w-28">
                         <motion.div
                           className="h-full rounded-full bg-brand"
                           initial={false}
@@ -481,7 +481,7 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="p-6 sm:p-8 lg:p-10">
+                <div className="p-4 sm:p-8 lg:p-10">
                   <AnimatePresence mode="wait">
                     {isSubmitted ? (
                       <motion.div
@@ -558,12 +558,13 @@ export default function ContactPage() {
                           )}
                         </div>
 
-                        <div className="mt-8 flex flex-wrap items-center gap-3">
+                        <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                           <ActionButton
                             type="button"
                             onClick={handleReset}
                             variant="outline"
                             icon={<RotateCcw className="h-4 w-4" />}
+                            className="w-full justify-center sm:w-auto"
                           >
                             Edit or send another
                           </ActionButton>
@@ -572,6 +573,7 @@ export default function ContactPage() {
                             target="_blank"
                             rel="noopener noreferrer"
                             icon={<MessageCircle className="h-4 w-4" />}
+                            className="w-full justify-center sm:w-auto"
                           >
                             Fast-track on WhatsApp
                           </ActionButton>
@@ -612,7 +614,7 @@ export default function ContactPage() {
                                   onClick={() =>
                                     setFormData({ ...formData, service })
                                   }
-                                  className={`relative cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-colors duration-200 ${
+                                  className={`relative cursor-pointer rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors duration-200 sm:px-4 sm:py-2 sm:text-xs ${
                                     active
                                       ? "border-brand text-white"
                                       : "border-line bg-surface text-body hover:border-line-strong hover:text-heading"
@@ -642,7 +644,7 @@ export default function ContactPage() {
                             <span className="mb-2.5 block text-xs font-semibold tracking-[0.04em] text-heading uppercase">
                               Estimated budget
                             </span>
-                            <div className="grid grid-cols-2 gap-2">
+                            <div className="grid grid-cols-2 gap-2 max-[359px]:grid-cols-1">
                               {BUDGET_OPTIONS.map((budget) => {
                                 const active = formData.budget === budget;
                                 return (
@@ -652,7 +654,7 @@ export default function ContactPage() {
                                     onClick={() =>
                                       setFormData({ ...formData, budget })
                                     }
-                                    className={`relative cursor-pointer rounded-[12px] border px-3 py-2.5 text-center text-xs font-semibold transition-colors duration-200 ${
+                                    className={`relative cursor-pointer rounded-[12px] border px-2.5 py-2 text-center text-[11px] font-semibold transition-colors duration-200 sm:px-3 sm:py-2.5 sm:text-xs ${
                                       active
                                         ? "border-brand text-brand"
                                         : "border-line bg-surface text-body hover:border-line-strong hover:text-heading"
@@ -683,7 +685,7 @@ export default function ContactPage() {
                               <CalendarClock className="h-3.5 w-3.5 text-brand" />
                               Target timeline
                             </span>
-                            <div className="grid grid-cols-2 gap-2">
+                            <div className="grid grid-cols-2 gap-2 max-[359px]:grid-cols-1">
                               {TIMELINE_OPTIONS.map((timeline) => {
                                 const active = formData.timeline === timeline;
                                 return (
@@ -693,7 +695,7 @@ export default function ContactPage() {
                                     onClick={() =>
                                       setFormData({ ...formData, timeline })
                                     }
-                                    className={`relative cursor-pointer rounded-[12px] border px-3 py-2.5 text-center text-xs font-semibold transition-colors duration-200 ${
+                                    className={`relative cursor-pointer rounded-[12px] border px-2.5 py-2 text-center text-[11px] font-semibold transition-colors duration-200 sm:px-3 sm:py-2.5 sm:text-xs ${
                                       active
                                         ? "border-brand text-brand"
                                         : "border-line bg-surface text-body hover:border-line-strong hover:text-heading"

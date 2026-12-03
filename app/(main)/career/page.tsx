@@ -74,8 +74,8 @@ export default function Career() {
   const activeJobs = jobs.filter((job: any) => job.isActive === true);
 
   return (
-    <div className="pt-32 pb-20 bg-background text-foreground min-h-screen">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div className="min-h-screen bg-background pt-24 pb-16 text-foreground sm:pt-28 sm:pb-20 lg:pt-32">
+      <div className="container mx-auto px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
         {/* Header Section */}
         <motion.div
           className="max-w-3xl mx-auto text-center mb-12"
@@ -177,7 +177,7 @@ export default function Career() {
                     </div>
 
                     {/* Job Details Grid */}
-                    <div className="grid grid-cols-2 gap-3 mb-4">
+                    <div className="mb-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
                       <div className="flex items-center gap-2 text-sm text-muted-foreground">
                         <MapPin className="w-4 h-4 flex-shrink-0" />
 
@@ -235,7 +235,7 @@ export default function Career() {
                     </div>
 
                     {/* Deadline & Openings */}
-                    <div className="flex items-center justify-between pt-4 border-t border-border">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4">
                       <div className="flex items-center gap-2 text-xs text-muted-foreground">
                         <Calendar className="w-3.5 h-3.5" />
 

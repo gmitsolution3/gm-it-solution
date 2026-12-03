@@ -11,8 +11,8 @@ import JobApplySection from "@/components/career/JobApplySection";
 
 function CareerDetailLoading() {
   return (
-    <div className="pt-32 pb-20 bg-background text-foreground min-h-screen">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div className="min-h-screen bg-background pt-24 pb-16 text-foreground sm:pt-28 sm:pb-20 lg:pt-32">
+      <div className="container mx-auto px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
         <div className="flex justify-center items-center min-h-[60vh]">
           <div className="relative">
             <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
@@ -29,8 +29,8 @@ function CareerDetailLoading() {
 
 function CareerDetailError() {
   return (
-    <div className="pt-32 pb-20 bg-background text-foreground min-h-screen">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div className="min-h-screen bg-background pt-24 pb-16 text-foreground sm:pt-28 sm:pb-20 lg:pt-32">
+      <div className="container mx-auto px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
         <div className="max-w-2xl mx-auto text-center">
           <Link
             href="/career"
@@ -89,8 +89,8 @@ export default function CareerDetail() {
     new Date(job.applicationDeadline) < new Date();
 
   return (
-    <div className="pt-32 pb-20 bg-background text-foreground min-h-screen">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div className="min-h-screen bg-background pt-24 pb-16 text-foreground sm:pt-28 sm:pb-20 lg:pt-32">
+      <div className="container mx-auto px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
         {/* Back Button */}
         <motion.div
           initial={{

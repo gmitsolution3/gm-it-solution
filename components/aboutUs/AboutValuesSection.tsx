@@ -103,9 +103,9 @@ export function AboutValuesSection() {
           </p>
         </div>
 
-        <div className="grid items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
+        <div className="grid min-w-0 items-stretch gap-5 sm:gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Left Interactive Selector List (fixed-height rows, zero jump) */}
-          <div className="flex flex-col justify-between gap-3 lg:col-span-5">
+          <div className="flex min-w-0 flex-col justify-between gap-3 lg:col-span-5">
             {principles.map((item, idx) => {
               const isActive = idx === activeIndex;
               return (
@@ -114,7 +114,7 @@ export function AboutValuesSection() {
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   onMouseEnter={() => setActiveIndex(idx)}
-                  className={`group relative flex flex-1 cursor-pointer items-center justify-between gap-4 overflow-hidden rounded-[20px] border p-5 text-left transition-all duration-200 ${
+                  className={`group relative flex flex-1 cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-[18px] border p-4 text-left transition-all duration-200 sm:gap-4 sm:rounded-[20px] sm:p-5 ${
                     isActive
                       ? "border-brand/35 bg-surface-card shadow-[0_14px_34px_-18px_rgba(8,111,179,0.22)]"
                       : "border-line bg-surface-card/65 hover:border-brand/20 hover:bg-surface-card"
@@ -165,8 +165,8 @@ export function AboutValuesSection() {
           </div>
 
           {/* Right Active Principle Detail Spotlight */}
-          <div className="lg:col-span-7">
-            <div className="flex h-full flex-col justify-between rounded-[28px] border border-line bg-surface-card p-6 shadow-[0_18px_48px_-22px_rgba(11,25,44,0.14)] sm:p-8 lg:p-10">
+          <div className="min-w-0 lg:col-span-7">
+            <div className="flex h-full flex-col justify-between rounded-[22px] border border-line bg-surface-card p-5 shadow-[0_18px_48px_-22px_rgba(11,25,44,0.14)] sm:rounded-[28px] sm:p-8 lg:p-10">
               <motion.div
                 key={active.num}
                 initial={{ opacity: 0 }}
@@ -174,11 +174,11 @@ export function AboutValuesSection() {
                 transition={{ duration: 0.18, ease: "easeOut" }}
               >
                 <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
-                  <div className="flex items-center gap-3">
-                    <span className="grid size-11 place-items-center rounded-2xl border border-brand/20 bg-brand/[0.08] text-brand">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-2xl border border-brand/20 bg-brand/[0.08] text-brand sm:size-11">
                       <active.icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <div>
+                    <div className="min-w-0">
                       <span className="block text-[0.7rem] font-bold uppercase tracking-[0.14em] text-brand">
                         Principle {active.num} / 04
                       </span>
@@ -188,7 +188,7 @@ export function AboutValuesSection() {
                     </div>
                   </div>
 
-                  <div className="text-right">
+                  <div className="text-left sm:text-right">
                     <span className="block font-heading text-2xl font-extrabold leading-none text-brand sm:text-3xl">
                       {active.metric}
                     </span>
@@ -222,6 +222,7 @@ export function AboutValuesSection() {
                 <ActionButton
                   href="/contact"
                   icon={<ArrowRight className="h-4 w-4" />}
+                  className="w-full justify-center sm:w-auto"
                 >
                   Work With Us
                 </ActionButton>

@@ -163,7 +163,7 @@ export default function BlogDetailPage() {
               </h1>
 
               {post.excerpt && (
-                <p className="m-0 max-w-3xl break-words border-l-2 border-brand pl-5 font-serif text-[1.22rem] italic leading-[1.55] text-body [overflow-wrap:anywhere]">
+                <p className="m-0 max-w-3xl break-words border-l-2 border-brand pl-4 font-serif text-[1.08rem] italic leading-[1.55] text-body [overflow-wrap:anywhere] sm:pl-5 sm:text-[1.22rem]">
                   {post.excerpt}
                 </p>
               )}
@@ -172,12 +172,12 @@ export default function BlogDetailPage() {
         </section>
 
         {/* Two-Column Editorial Reading Layout */}
-        <section className="bg-white py-[clamp(44px,6vw,80px)]">
+        <section className="bg-white py-[clamp(36px,5vw,80px)]">
           <Container>
-            <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
-              {/* Left Sticky Author & Article Meta Sidebar */}
-              <aside className="lg:sticky lg:top-28 lg:col-span-4">
-                <div className="rounded-[24px] border border-line bg-surface-card p-6 shadow-[0_14px_38px_-20px_rgba(11,25,44,0.12)]">
+            <div className="grid min-w-0 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+              {/* Left Sticky Author & Article Meta Sidebar (appears below article on mobile/tablet) */}
+              <aside className="order-2 min-w-0 lg:sticky lg:top-28 lg:order-1 lg:col-span-4">
+                <div className="rounded-[22px] border border-line bg-surface-card p-5 shadow-[0_14px_38px_-20px_rgba(11,25,44,0.12)] sm:rounded-[24px] sm:p-6">
                   <div className="mb-5 flex items-center gap-3.5 border-b border-line pb-5">
                     <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand/10 font-heading text-base font-bold text-brand">
                       {post.author?.charAt(0)?.toUpperCase() || (
@@ -251,10 +251,10 @@ export default function BlogDetailPage() {
               </aside>
 
               {/* Right Cover & Article Body */}
-              <div className="min-w-0 lg:col-span-8">
+              <div className="order-1 min-w-0 lg:order-2 lg:col-span-8">
                 {post.image && (
-                  <div className="mb-10 overflow-hidden rounded-[26px] border border-line bg-surface-card p-2.5 shadow-[0_18px_48px_-22px_rgba(11,25,44,0.16)]">
-                    <div className="relative aspect-[16/9] overflow-hidden rounded-[18px] bg-card-2">
+                  <div className="mb-8 overflow-hidden rounded-[20px] border border-line bg-surface-card p-2 shadow-[0_18px_48px_-22px_rgba(11,25,44,0.16)] sm:mb-10 sm:rounded-[26px] sm:p-2.5">
+                    <div className="relative aspect-[16/9] overflow-hidden rounded-[14px] bg-card-2 sm:rounded-[18px]">
                       <Image
                         src={post.image}
                         alt={post.title}
@@ -269,11 +269,11 @@ export default function BlogDetailPage() {
 
                 {isHtmlContent ? (
                   <div
-                    className="break-words text-[1.05rem] leading-[1.85] text-body [overflow-wrap:anywhere] [&_a]:font-semibold [&_a]:text-brand [&_a]:underline [&_blockquote]:my-6 [&_blockquote]:border-l-2 [&_blockquote]:border-brand [&_blockquote]:pl-5 [&_blockquote]:font-serif [&_blockquote]:text-xl [&_blockquote]:italic [&_blockquote]:text-heading [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:font-heading [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-heading [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:font-heading [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-heading [&_li]:mb-2 [&_ol]:mb-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-5 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-surface [&_pre]:p-4 [&_strong]:font-semibold [&_strong]:text-heading [&_ul]:mb-6 [&_ul]:list-disc [&_ul]:pl-6"
+                    className="break-words text-[0.98rem] leading-[1.82] text-body [overflow-wrap:anywhere] sm:text-[1.05rem] sm:leading-[1.85] [&_a]:font-semibold [&_a]:text-brand [&_a]:underline [&_blockquote]:my-6 [&_blockquote]:border-l-2 [&_blockquote]:border-brand [&_blockquote]:pl-4 [&_blockquote]:font-serif [&_blockquote]:text-lg [&_blockquote]:italic [&_blockquote]:text-heading sm:[&_blockquote]:pl-5 sm:[&_blockquote]:text-xl [&_h2]:mt-8 [&_h2]:mb-3.5 [&_h2]:font-heading [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-heading sm:[&_h2]:mt-10 sm:[&_h2]:mb-4 sm:[&_h2]:text-2xl [&_h3]:mt-7 [&_h3]:mb-3 [&_h3]:font-heading [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-heading sm:[&_h3]:mt-8 sm:[&_h3]:text-xl [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-xl [&_li]:mb-2 [&_ol]:mb-6 [&_ol]:list-decimal [&_ol]:pl-5 sm:[&_ol]:pl-6 [&_p]:mb-5 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-surface [&_pre]:p-4 [&_strong]:font-semibold [&_strong]:text-heading [&_table]:block [&_table]:w-full [&_table]:overflow-x-auto [&_ul]:mb-6 [&_ul]:list-disc [&_ul]:pl-5 sm:[&_ul]:pl-6"
                     dangerouslySetInnerHTML={{ __html: post.content }}
                   />
                 ) : (
-                  <div className="space-y-5 break-words text-[1.05rem] leading-[1.85] text-body [overflow-wrap:anywhere]">
+                  <div className="space-y-5 break-words text-[0.98rem] leading-[1.82] text-body [overflow-wrap:anywhere] sm:text-[1.05rem] sm:leading-[1.85]">
                     {(post.content || "")
                       .split(/\n{2,}/)
                       .filter(Boolean)
@@ -286,18 +286,19 @@ export default function BlogDetailPage() {
                 )}
 
                 {/* Inline Project Callout */}
-                <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-[22px] border border-line bg-surface p-6">
+                <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-[20px] border border-line bg-surface p-5 sm:mt-12 sm:flex-row sm:flex-wrap sm:items-center sm:rounded-[22px] sm:p-6">
                   <div>
                     <span className="block text-[0.7rem] font-bold uppercase tracking-[0.14em] text-brand">
                       Need engineering support?
                     </span>
-                    <p className="m-0 mt-1 font-heading text-lg font-bold text-heading">
+                    <p className="m-0 mt-1 font-heading text-base font-bold text-heading sm:text-lg">
                       Let&apos;s turn these ideas into your next product launch.
                     </p>
                   </div>
                   <ActionButton
                     href="/contact"
                     icon={<ArrowRight className="h-4 w-4" />}
+                    className="w-full justify-center sm:w-auto"
                   >
                     Start a Project
                   </ActionButton>
@@ -307,9 +308,9 @@ export default function BlogDetailPage() {
 
             {/* Related Articles */}
             {relatedPosts.length > 0 && (
-              <div className="mt-16 border-t border-line pt-12">
-                <div className="mb-6 flex items-center justify-between">
-                  <h2 className="m-0 font-heading text-2xl font-bold text-heading">
+              <div className="mt-14 border-t border-line pt-10 sm:mt-16 sm:pt-12">
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="m-0 font-heading text-xl font-bold text-heading sm:text-2xl">
                     Continue Reading
                   </h2>
                   <Link
@@ -320,14 +321,14 @@ export default function BlogDetailPage() {
                   </Link>
                 </div>
 
-                <div className="grid gap-6 md:grid-cols-2">
+                <div className="grid min-w-0 gap-5 sm:gap-6 md:grid-cols-2">
                   {relatedPosts.map((item) => (
                     <Link
                       key={item._id}
                       href={`/blog/${item._id}`}
-                      className="group grid overflow-hidden rounded-[22px] border border-line bg-surface-card p-3 transition-colors hover:border-brand/40 sm:grid-cols-12 sm:gap-4"
+                      className="group grid min-w-0 overflow-hidden rounded-[20px] border border-line bg-surface-card p-3 transition-colors hover:border-brand/40 sm:grid-cols-12 sm:gap-4 sm:rounded-[22px]"
                     >
-                      <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-card-2 sm:col-span-5 sm:aspect-auto sm:min-h-[150px]">
+                      <div className="relative aspect-[16/10] min-w-0 overflow-hidden rounded-[14px] bg-card-2 sm:col-span-5 sm:aspect-auto sm:min-h-[150px]">
                         <Image
                           src={item.image}
                           alt={item.title}
@@ -336,7 +337,7 @@ export default function BlogDetailPage() {
                           className="object-cover transition-transform duration-500 ease-brand group-hover:scale-[1.05]"
                         />
                       </div>
-                      <div className="flex flex-col justify-between p-3 sm:col-span-7">
+                      <div className="flex min-w-0 flex-col justify-between p-2.5 sm:col-span-7 sm:p-3">
                         <div>
                           <span className="mb-1.5 inline-block text-xs font-semibold text-brand">
                             {item.category} · {item.readTime}

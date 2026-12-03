@@ -38,7 +38,7 @@ export default function PortfolioCard({
         delay: isDimmed ? 0 : Math.min(index * 0.04, 0.2),
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="h-full"
+      className="h-full min-w-0"
     >
       <button
         type="button"
@@ -56,7 +56,7 @@ export default function PortfolioCard({
             `${e.clientY - rect.top}px`,
           );
         }}
-        className="group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[24px] border border-line bg-surface-card text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-[0_24px_48px_-14px_rgba(12,108,171,0.2)]"
+        className="group relative flex h-full w-full min-w-0 cursor-pointer flex-col overflow-hidden rounded-[20px] border border-line bg-surface-card text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/40 hover:shadow-[0_24px_48px_-14px_rgba(12,108,171,0.2)] sm:rounded-[24px]"
       >
         {/* Bluish cursor-tracked spotlight */}
         <div
@@ -83,23 +83,23 @@ export default function PortfolioCard({
           />
 
           {project.category && (
-            <span className="absolute top-4 left-4 inline-flex items-center rounded-full border border-brand/20 bg-white/95 px-3.5 py-1 text-[0.75rem] font-semibold text-brand shadow-[0_6px_18px_rgba(12,24,42,0.14)] backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-0.5">
+            <span className="absolute top-3 left-3 inline-flex max-w-[calc(100%-24px)] items-center truncate rounded-full border border-brand/20 bg-white/95 px-3 py-1 text-[0.72rem] font-semibold text-brand shadow-[0_6px_18px_rgba(12,24,42,0.14)] backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-0.5 sm:top-4 sm:left-4 sm:px-3.5 sm:text-[0.75rem]">
               {project.category}
             </span>
           )}
 
-          <span className="absolute right-4 bottom-4 rounded-full bg-surface-card/95 px-3 py-1.5 text-[0.75rem] font-extrabold text-heading shadow-[0_6px_20px_rgba(12,24,42,0.12)] backdrop-blur-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:bg-brand group-hover:text-white">
+          <span className="absolute right-3 bottom-3 rounded-full bg-surface-card/95 px-2.5 py-1 text-[0.72rem] font-extrabold text-heading shadow-[0_6px_20px_rgba(12,24,42,0.12)] backdrop-blur-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:bg-brand group-hover:text-white sm:right-4 sm:bottom-4 sm:px-3 sm:py-1.5 sm:text-[0.75rem]">
             {num}
           </span>
 
-          <span className="pointer-events-none absolute bottom-4 left-4 inline-flex translate-y-2 items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[0.75rem] font-bold text-heading opacity-0 shadow-md backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+          <span className="pointer-events-none absolute bottom-4 left-4 hidden translate-y-2 items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[0.75rem] font-bold text-heading opacity-0 shadow-md backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 lg:inline-flex">
             <Eye className="h-3.5 w-3.5 text-brand" />
             Quick View
           </span>
         </div>
 
         {/* Body */}
-        <div className="relative z-10 flex w-full flex-1 flex-col p-6 sm:p-7">
+        <div className="relative z-10 flex w-full flex-1 flex-col p-5 sm:p-6 lg:p-7">
           <h3 className="m-0 mb-2.5 font-heading text-[1.15rem] font-bold leading-[1.35] tracking-[-0.02em] text-heading transition-colors duration-200 group-hover:text-brand">
             {project.title}
           </h3>

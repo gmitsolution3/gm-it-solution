@@ -77,11 +77,11 @@ const FooterComponent = () => {
   };
 
   return (
-    <footer className="border-t border-line bg-surface pt-[clamp(48px,5vw,72px)] pb-6 text-body">
+    <footer className="overflow-x-clip border-t border-line bg-surface pt-[clamp(48px,5vw,72px)] pb-6 text-body">
       <Container>
-        <div className="grid grid-cols-[1.6fr_1fr_1fr_1fr_1.6fr] gap-10 max-[1199.98px]:grid-cols-3 max-md:grid-cols-2">
+        <div className="grid grid-cols-[1.6fr_1fr_1fr_1fr_1.6fr] gap-10 max-[1199.98px]:grid-cols-3 max-md:grid-cols-2 max-sm:grid-cols-1 max-sm:gap-8">
           {/* Column 1: Brand & Social */}
-          <div className="max-[1199.98px]:col-span-3 max-md:col-span-2">
+          <div className="max-[1199.98px]:col-span-3 max-md:col-span-2 max-sm:col-span-1">
             <Link
               href="/"
               className="inline-flex items-center gap-2.5 font-heading text-[1.45rem] font-bold tracking-[-0.04em] text-heading"
@@ -170,7 +170,7 @@ const FooterComponent = () => {
           </div>
 
           {/* Column 5: Newsletter & Contact */}
-          <div className="max-[1199.98px]:col-span-3 max-md:col-span-2">
+          <div className="max-[1199.98px]:col-span-3 max-md:col-span-2 max-sm:col-span-1">
             <h2 className="mb-[22px] font-heading text-[1.05rem] font-semibold tracking-[-0.01em] text-heading">
               Stay Updated
             </h2>
@@ -237,7 +237,7 @@ const FooterComponent = () => {
         </div>
 
         <div
-          className="mt-7 select-none whitespace-nowrap bg-[linear-gradient(180deg,color-mix(in_srgb,var(--primary)_22%,transparent),transparent)] bg-clip-text text-center font-heading text-[clamp(2.4rem,9vw,6.75rem)] font-extrabold leading-[0.92] tracking-[-0.07em] text-transparent"
+          className="mt-7 select-none overflow-hidden whitespace-nowrap bg-[linear-gradient(180deg,color-mix(in_srgb,var(--primary)_22%,transparent),transparent)] bg-clip-text text-center font-heading text-[clamp(1.75rem,8.8vw,6.75rem)] font-extrabold leading-[0.92] tracking-[-0.07em] text-transparent"
           aria-hidden="true"
         >
           GM IT Solution
@@ -247,7 +247,7 @@ const FooterComponent = () => {
           <span>
             © {new Date().getFullYear()} GM IT Solution. All rights reserved.
           </span>
-          <nav aria-label="Legal" className="flex gap-6">
+          <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link href="/privacy-policy" className={footerLinkClass}>
               Privacy Policy
             </Link>

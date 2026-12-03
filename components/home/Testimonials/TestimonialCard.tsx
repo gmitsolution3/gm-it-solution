@@ -6,10 +6,10 @@ export default function TestimonialCard({
   testimonial: any;
 }) {
   return (
-    <div className="flex-shrink-0 w-[400px]">
-      <div className="p-8 rounded-none bg-card/80 backdrop-blur-xl border border-border">
-        <p className="text-lg text-card-foreground/80 leading-relaxed mb-8">
-          "{testimonial.content}"
+    <div className="w-[82vw] flex-shrink-0 sm:w-[360px] md:w-[400px]">
+      <div className="rounded-[22px] border border-line bg-surface-card p-5 sm:p-7 md:p-8">
+        <p className="mb-6 text-base leading-relaxed text-card-foreground/80 sm:mb-8 sm:text-lg">
+          &ldquo;{testimonial.content}&rdquo;
         </p>
 
         <div className="flex items-center gap-4">
