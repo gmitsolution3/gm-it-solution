@@ -46,9 +46,9 @@ export default function CTA() {
         GM IT
       </span>
 
-      <Container className="grid grid-cols-[1.2fr_1fr] items-center gap-[clamp(40px,6vw,96px)] max-[991.98px]:grid-cols-1">
+      <Container className="grid min-w-0 grid-cols-[1.2fr_1fr] items-center gap-[clamp(40px,6vw,96px)] max-[991.98px]:grid-cols-1">
         {/* Left Column: Headline & Actions */}
-        <div>
+        <div className="min-w-0">
           <span className="mb-[22px] inline-flex items-center gap-2 rounded-full border border-white/28 bg-[#086fb3]/30 px-3.5 py-1.5 text-[0.78rem] font-bold uppercase tracking-[0.14em] text-white">
             Ready when you are
           </span>

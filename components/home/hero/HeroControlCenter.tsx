@@ -356,16 +356,30 @@ export function HeroControlCenter() {
     return () => controls.stop();
   }, [isSettled]);
 
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
   return (
     <motion.div
       ref={containerRef}
-      style={{
-        y: entryY,
-        rotateX: entryRotateX,
-        scale: entryScale,
-        opacity: entryOpacity,
-        transformPerspective: 1200,
-      }}
+      style={
+        isDesktop
+          ? {
+              y: entryY,
+              rotateX: entryRotateX,
+              scale: entryScale,
+              opacity: entryOpacity,
+              transformPerspective: 1200,
+            }
+          : undefined
+      }
       className="relative z-[2] mx-auto mt-20 max-md:mt-14 will-change-transform"
     >
       <span

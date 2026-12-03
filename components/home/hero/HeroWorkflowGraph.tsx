@@ -153,11 +153,11 @@ export function HeroWorkflowGraph({
         <div
           className={`${nodeBaseClass} top-[22%] left-[20%] max-md:top-[13%] max-md:left-[27%]`}
         >
-          <div className="flex items-center gap-2.5 text-[0.88rem] font-semibold text-heading">
-            <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-card-2 text-[0.95rem] text-heading">
+          <div className="flex items-center gap-2.5 text-[0.88rem] font-semibold text-heading max-md:gap-2 max-md:text-[0.75rem]">
+            <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-card-2 text-[0.95rem] text-heading max-md:size-6.5">
               <FilePlus2 className="w-3.5 h-3.5" />
             </span>
-            {graph.nodes.topLeft.title}
+            <span className="min-w-0 leading-tight">{graph.nodes.topLeft.title}</span>
           </div>
           <div className="mt-2.5 flex justify-between border-t border-line pt-2.5 text-subtle max-md:hidden">
             <span>{graph.nodes.topLeft.label}</span>
@@ -166,13 +166,13 @@ export function HeroWorkflowGraph({
         </div>
 
         <div
-          className={`${nodeBaseClass} top-1/2 left-1/2 w-[240px] max-[1399.98px]:w-[210px] max-md:top-[52%] max-md:w-[170px] border-2 border-brand`}
+          className={`${nodeBaseClass} top-1/2 left-1/2 w-[240px] max-[1399.98px]:w-[210px] max-md:top-[52%] max-md:w-[164px] border-2 border-brand`}
         >
-          <div className="flex items-center gap-2.5 text-[0.88rem] font-semibold text-heading">
-            <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-[image:var(--grad)] text-[0.95rem] text-white">
+          <div className="flex items-center gap-2.5 text-[0.88rem] font-semibold text-heading max-md:gap-2 max-md:text-[0.75rem]">
+            <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-[image:var(--grad)] text-[0.95rem] text-white max-md:size-6.5">
               <Cpu className="w-3.5 h-3.5" />
             </span>
-            {graph.hubTitle}
+            <span className="min-w-0 leading-tight">{graph.hubTitle}</span>
           </div>
           <div className="mt-2.5 flex gap-1">
             <span className="h-1 w-[40%] rounded-[4px] bg-[image:var(--grad)] animate-[think_1.6s_ease-in-out_infinite]" />
@@ -188,11 +188,11 @@ export function HeroWorkflowGraph({
         <div
           className={`${nodeBaseClass} top-[20%] left-[80%] max-md:top-[34%] max-md:left-[73%]`}
         >
-          <div className="flex items-center gap-2.5 text-[0.88rem] font-semibold text-heading">
-            <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-card-2 text-[0.95rem] text-heading">
+          <div className="flex items-center gap-2.5 text-[0.88rem] font-semibold text-heading max-md:gap-2 max-md:text-[0.75rem]">
+            <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-card-2 text-[0.95rem] text-heading max-md:size-6.5">
               <Layers className="w-3.5 h-3.5" />
             </span>
-            {graph.nodes.topRight.title}
+            <span className="min-w-0 leading-tight">{graph.nodes.topRight.title}</span>
           </div>
           <div className="mt-2.5 flex justify-between border-t border-line pt-2.5 text-subtle max-md:hidden">
             <span>{graph.nodes.topRight.label}</span>
@@ -203,11 +203,11 @@ export function HeroWorkflowGraph({
         <div
           className={`${nodeBaseClass} top-[82%] left-[22%] max-md:top-[75%] max-md:left-[27%]`}
         >
-          <div className="flex items-center gap-2.5 text-[0.88rem] font-semibold text-heading">
-            <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-card-2 text-[0.95rem] text-heading">
+          <div className="flex items-center gap-2.5 text-[0.88rem] font-semibold text-heading max-md:gap-2 max-md:text-[0.75rem]">
+            <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-card-2 text-[0.95rem] text-heading max-md:size-6.5">
               <Send className="w-3.5 h-3.5" />
             </span>
-            {graph.nodes.bottomLeft.title}
+            <span className="min-w-0 leading-tight">{graph.nodes.bottomLeft.title}</span>
           </div>
           <div className="mt-2.5 flex justify-between border-t border-line pt-2.5 text-subtle max-md:hidden">
             <span>{graph.nodes.bottomLeft.label}</span>
@@ -218,11 +218,11 @@ export function HeroWorkflowGraph({
         <div
           className={`${nodeBaseClass} top-[80%] left-[78%] max-md:top-[90%] max-md:left-[73%]`}
         >
-          <div className="flex items-center gap-2.5 text-[0.88rem] font-semibold text-heading">
-            <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-card-2 text-[0.95rem] text-heading">
+          <div className="flex items-center gap-2.5 text-[0.88rem] font-semibold text-heading max-md:gap-2 max-md:text-[0.75rem]">
+            <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-card-2 text-[0.95rem] text-heading max-md:size-6.5">
               <Calendar className="w-3.5 h-3.5" />
             </span>
-            {graph.nodes.bottomRight.title}
+            <span className="min-w-0 leading-tight">{graph.nodes.bottomRight.title}</span>
           </div>
           <div className="mt-2.5 flex justify-between border-t border-line pt-2.5 text-subtle max-md:hidden">
             <span>{graph.nodes.bottomRight.label}</span>
@@ -230,7 +230,7 @@ export function HeroWorkflowGraph({
           </div>
         </div>
 
-        <div className="absolute top-[46%] left-[6%] z-[3] flex items-center gap-2.5 rounded-[14px] bg-hl px-4 py-3 text-[0.85rem] font-semibold text-hl-ink shadow-brand animate-[floaty_6s_ease-in-out_infinite] max-md:top-3 max-md:right-3 max-md:left-auto max-md:px-3 max-md:py-2 max-md:text-[0.75rem]">
+        <div className="absolute top-[46%] left-[6%] z-[3] flex items-center gap-2.5 rounded-[14px] bg-hl px-4 py-3 text-[0.85rem] font-semibold text-hl-ink shadow-brand animate-[floaty_6s_ease-in-out_infinite] max-md:top-2.5 max-md:right-2.5 max-md:left-auto max-md:gap-2 max-md:px-2.5 max-md:py-1.5 max-md:text-[0.7rem]">
           <Rocket className="w-4 h-4" />
           <span>
             {graph.toastLeft.title}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   CheckCircle2,
   Compass,
@@ -58,6 +58,15 @@ export default function ProcessSection() {
   const listRef = useRef<HTMLOListElement>(null);
   const isInView = useInView(listRef, { once: true, amount: 0.15 });
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [isWideDeck, setIsWideDeck] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1200px)");
+    const update = () => setIsWideDeck(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   return (
     <section
@@ -97,7 +106,7 @@ export default function ProcessSection() {
           {phases.map((phase, index) => {
             const isHovered = hoveredIndex === index;
             const xOffset =
-              hoveredIndex === null
+              !isWideDeck || hoveredIndex === null
                 ? 0
                 : index < hoveredIndex
                   ? -6
@@ -142,7 +151,7 @@ export default function ProcessSection() {
                   );
                 }}
                 style={{ zIndex: isHovered ? 20 : index + 1 }}
-                className={`group relative overflow-hidden rounded-[20px] px-[22px] pt-6 pb-6 transition-shadow duration-300 min-[1200px]:not-first:-ml-6 max-[1199.98px]:py-6 ${
+                className={`group relative min-w-0 overflow-hidden rounded-[20px] px-[22px] pt-6 pb-6 transition-shadow duration-300 min-[1200px]:not-first:-ml-6 max-[1199.98px]:py-6 ${
                   phase.last
                     ? `bg-brand text-white ${
                         isHovered

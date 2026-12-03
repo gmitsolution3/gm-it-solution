@@ -101,9 +101,9 @@ const FeaturedProjectsClient = ({
                     delay: index * 0.1,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className={
+                  className={`min-w-0 ${
                     isLastFullOnTablet ? "max-[991.98px]:col-span-full" : ""
-                  }
+                  }`}
                 >
                   <Link
                     href={project.url || "/portfolio"}

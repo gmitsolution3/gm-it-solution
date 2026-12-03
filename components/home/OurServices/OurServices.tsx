@@ -34,12 +34,12 @@ export default function OurServices() {
           </ActionButton>
         </div>
 
-        <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid min-w-0 grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
           {servicesData.map((service, index) => (
             <Link
               key={service.id}
               href={`/services#${service.id}`}
-              className="group flex flex-col justify-between no-underline"
+              className="group flex min-w-0 flex-col justify-between no-underline"
             >
               <div>
                 <div className="mb-5 flex items-center justify-between">

@@ -154,7 +154,7 @@ export default function WhyChooseUs() {
                 />
               ))}
             </div>
-            <b className="text-right text-[1.4rem] font-extrabold tracking-[-0.03em] text-heading">
+            <b className="text-right text-[1.4rem] font-extrabold tracking-[-0.03em] text-heading max-sm:text-[1.1rem]">
               Delayed
             </b>
           </div>
@@ -182,12 +182,12 @@ export default function WhyChooseUs() {
                 }}
                 className="absolute inset-y-1.5 right-1.5 left-1.5 flex origin-left items-center justify-center overflow-hidden rounded-[8px] bg-[linear-gradient(135deg,rgba(8,111,179,0.72),rgba(34,158,218,0.72))] text-[0.8rem] font-bold text-white"
               >
-                <span className="whitespace-nowrap px-2">
+                <span className="whitespace-nowrap px-2 max-sm:text-[0.72rem]">
                   Weekly Sprints · On-Time Delivery
                 </span>
               </motion.span>
             </div>
-            <b className="text-right text-[1.4rem] font-extrabold tracking-[-0.03em] text-hl-text">
+            <b className="text-right text-[1.4rem] font-extrabold tracking-[-0.03em] text-hl-text max-sm:text-[1.1rem]">
               On time
             </b>
           </div>
