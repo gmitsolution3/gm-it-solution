@@ -149,13 +149,48 @@ export default function ContactPage() {
     setIsSubmitted(false);
   };
 
-  // Calculate form readiness percentage for subtle header bar
-  const filledRequired = [
-    formData.name.trim().length > 1,
-    formData.email.includes("@"),
-    formData.message.trim().length > 5,
-  ].filter(Boolean).length;
-  const readinessPct = Math.round(((filledRequired + 1) / 4) * 100);
+  // Dynamic meter based on selected option values + completed contact details
+  const serviceWeight =
+    10 +
+    Math.max(
+      0,
+      SERVICE_OPTIONS.indexOf(
+        formData.service as (typeof SERVICE_OPTIONS)[number]
+      )
+    ) *
+      3;
+
+  const budgetWeights: Record<(typeof BUDGET_OPTIONS)[number], number> = {
+    "Under $5,000": 12,
+    "$5,000 – $15,000": 18,
+    "$15,000 – $35,000": 24,
+    "$35,000+": 30,
+  };
+  const budgetWeight =
+    budgetWeights[formData.budget as (typeof BUDGET_OPTIONS)[number]] ?? 18;
+
+  const timelineWeights: Record<(typeof TIMELINE_OPTIONS)[number], number> = {
+    Flexible: 8,
+    "3+ months": 12,
+    "1–2 months": 16,
+    "ASAP (2–4 wks)": 20,
+  };
+  const timelineWeight =
+    timelineWeights[formData.timeline as (typeof TIMELINE_OPTIONS)[number]] ??
+    16;
+
+  const detailsWeight =
+    (formData.name.trim().length > 1 ? 7 : 0) +
+    (formData.email.includes("@") ? 7 : 0) +
+    (formData.message.trim().length > 5 ? 8 : 0) +
+    (formData.phone.trim().length > 3 || formData.company.trim().length > 1
+      ? 3
+      : 0);
+
+  const readinessPct = Math.min(
+    100,
+    serviceWeight + budgetWeight + timelineWeight + detailsWeight
+  );
 
   return (
     <div className="bg-surface text-heading">
@@ -428,13 +463,18 @@ export default function ContactPage() {
                           ? "Brief dispatched"
                           : `${formData.service} · ${formData.budget}`}
                       </span>
-                      <div className="h-1.5 w-20 overflow-hidden rounded-full bg-line">
+                      <div className="h-1.5 w-24 overflow-hidden rounded-full bg-line sm:w-28">
                         <motion.div
                           className="h-full rounded-full bg-brand"
+                          initial={false}
                           animate={{
                             width: isSubmitted ? "100%" : `${readinessPct}%`,
                           }}
-                          transition={{ duration: 0.35, ease: EASE }}
+                          transition={{
+                            type: "spring",
+                            stiffness: 260,
+                            damping: 24,
+                          }}
                         />
                       </div>
                     </div>
