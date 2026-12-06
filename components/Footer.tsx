@@ -230,7 +230,7 @@ const FooterComponent = () => {
               </div>
               <div className="flex items-start gap-2">
                 <MapPin className="w-3.5 h-3.5 text-[#086FB3] shrink-0 mt-0.5" />
-                <span>Mirpur-11, Dhaka-1216, Bangladesh</span>
+                <span>H-18, R-4/A, Block C/1, Sector-15, Uttara-1230, Bangladesh</span>
               </div>
             </div>
           </div>

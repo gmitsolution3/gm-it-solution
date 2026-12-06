@@ -368,7 +368,7 @@ export default function ContactPage() {
 
               {/* Studio Address */}
               <a
-                href="https://maps.google.com/?q=23.815781,90.36541"
+                href="https://maps.google.com/?q=H-18,+R-4/A,+Block+C/1,+Sector-15,+Uttara-1230,+Dhaka,+Bangladesh"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group block rounded-[22px] border border-line bg-surface-card p-5 transition-all duration-200 hover:border-line-strong hover:shadow-[0_14px_34px_-16px_rgba(38,49,70,0.14)]"
@@ -385,7 +385,7 @@ export default function ContactPage() {
                       <ArrowUpRight className="h-4 w-4 text-subtle transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand" />
                     </div>
                     <p className="mt-0.5 font-heading text-[15px] font-semibold text-heading">
-                      Mirpur-11, Dhaka-1216, Bangladesh
+                      H-18, R-4/A, Block C/1, Sector-15, Uttara-1230, Bangladesh
                     </p>
                     <p className="mt-0.5 text-xs text-subtle">
                       In-person &amp; remote discovery sessions
@@ -880,10 +880,10 @@ export default function ContactPage() {
             <div className="flex items-center gap-4">
               <span className="hidden items-center gap-1.5 font-mono text-xs text-subtle sm:inline-flex">
                 <Compass className="h-3.5 w-3.5 text-brand" />
-                23.8158° N, 90.3654° E
+                Sector-15, Uttara-1230, Dhaka
               </span>
               <a
-                href="https://maps.google.com/?q=23.815781,90.36541"
+                href="https://maps.google.com/?q=H-18,+R-4/A,+Block+C/1,+Sector-15,+Uttara-1230,+Dhaka,+Bangladesh"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-heading"
@@ -898,7 +898,7 @@ export default function ContactPage() {
             <div className="relative h-[320px] w-full overflow-hidden rounded-[18px] bg-card-2 sm:h-[420px]">
               <iframe
                 title="GM IT Solution Studio Location"
-                src="https://maps.google.com/maps?q=23.815781,90.36541&z=15&output=embed"
+                src="https://maps.google.com/maps?q=Sector-15,+Uttara-1230,+Dhaka,+Bangladesh&z=15&output=embed"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
@@ -911,7 +911,7 @@ export default function ContactPage() {
                   GM IT Solution HQ
                 </span>
                 <p className="mt-1 font-heading text-sm font-bold text-heading">
-                  Mirpur-11, Dhaka-1216
+                  H-18, R-4/A, Block C/1, Sector-15, Uttara-1230
                 </p>
                 <p className="mt-0.5 text-xs text-subtle">
                   Sat – Thu · 10:00 AM – 7:00 PM BST

@@ -327,9 +327,9 @@ export default function PrivacyAndPolicyPage() {
               </p>
 
               <p>
-                Address: 2nd Floor,
-                House-1, Road-1, Section-7,
-                Mirpur-11, Dhaka-1216
+                Address: H-18, R-4/A,
+                Block C/1, Sector-15,
+                Uttara-1230
               </p>
             </div>
           </motion.section>
