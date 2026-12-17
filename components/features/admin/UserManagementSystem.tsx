@@ -432,7 +432,7 @@ export function UserManagementSystem() {
       </Card>
 
       {/* Users Table */}
-      <Card className="rounded-2xl border border-line bg-surface-card overflow-hidden">
+      <Card className="rounded-2xl border border-line bg-surface-card overflow-hidden p-0 gap-0">
         {loading ? (
           <div className="p-6 space-y-3">
             {[0, 1, 2, 3, 4].map((i) => (

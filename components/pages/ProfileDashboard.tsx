@@ -480,6 +480,7 @@ export default function ProfileDashboard({
                   <div className="relative">
                     <Input
                       type={showCurrentPassword ? "text" : "password"}
+                      placeholder="******"
                       {...passwordForm.register("currentPassword")}
                       className="rounded-xl border-line bg-surface pr-10"
                     />
@@ -510,6 +511,7 @@ export default function ProfileDashboard({
                     <div className="relative">
                       <Input
                         type={showNewPassword ? "text" : "password"}
+                        placeholder="******"
                         {...passwordForm.register("newPassword")}
                         className="rounded-xl border-line bg-surface pr-10"
                       />
@@ -539,6 +541,7 @@ export default function ProfileDashboard({
                     <div className="relative">
                       <Input
                         type={showConfirmPassword ? "text" : "password"}
+                        placeholder="******"
                         {...passwordForm.register("confirmPassword")}
                         className="rounded-xl border-line bg-surface pr-10"
                       />
@@ -583,7 +586,7 @@ export default function ProfileDashboard({
                   <Button
                     type="submit"
                     disabled={passwordForm.formState.isSubmitting}
-                    className="rounded-xl bg-heading hover:bg-heading/90 text-white text-xs px-5 cursor-pointer"
+                    className="rounded-xl bg-brand hover:bg-brand-soft text-white text-xs px-5 cursor-pointer"
                   >
                     {passwordForm.formState.isSubmitting && (
                       <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
