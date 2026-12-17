@@ -16,7 +16,7 @@ export default function BlogLoader() {
       </section>
 
       {/* Featured & Grid Skeleton */}
-      <section className="bg-white py-[clamp(48px,6vw,88px)]">
+      <section className="bg-background py-[clamp(48px,6vw,88px)]">
         <Container>
           <div className="mb-12 grid overflow-hidden rounded-[28px] border border-line bg-surface-card lg:grid-cols-2">
             <div className="aspect-[16/10] animate-pulse bg-card-2 lg:aspect-auto lg:min-h-[340px]" />

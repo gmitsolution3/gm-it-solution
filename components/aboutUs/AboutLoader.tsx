@@ -20,7 +20,7 @@ export default function AboutLoader() {
       </section>
 
       {/* Leadership Card Skeleton */}
-      <section className="bg-white py-[clamp(56px,7vw,96px)]">
+      <section className="bg-background py-[clamp(56px,7vw,96px)]">
         <Container>
           <div className="grid items-center gap-8 rounded-[30px] border border-line bg-surface-card p-6 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-11">
             <div className="aspect-[4/4.3] animate-pulse rounded-[22px] bg-card-2 lg:col-span-5" />

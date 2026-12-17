@@ -16,7 +16,7 @@ const AboutChairmanSectionComponent = ({ leadershipData }: Props) => {
   if (!leadershipData) return null;
 
   return (
-    <section className="relative bg-white py-[clamp(44px,6vw,96px)]">
+    <section className="relative bg-background py-[clamp(44px,6vw,96px)]">
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 24 }}

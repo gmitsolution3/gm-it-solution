@@ -37,19 +37,26 @@
 }
 
 .dark {
-  --hl-text: #38bdf8;
-  --ink: #eef3f8;
-  --bg: #0b121c;
-  --surface: #0f1724;
-  --surface-card: #141e2e;
-  --card-2: #1a263a;
-  --line: rgba(226, 232, 240, 0.12);
-  --line-strong: rgba(226, 232, 240, 0.2);
-  --heading: #f1f5f9;
-  --text: #cbd5e1;
-  --subtle: #94a3b8;
-  --shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.6);
-  --glass: rgba(15, 23, 36, 0.84);
+  --brand: #2b8fd4;
+  --primary-soft: #3da0e3;
+  --hl: #38a3dc;
+  --hl-ink: #ffffff;
+  --hl-text: #56b8eb;
+  --grad: linear-gradient(135deg, #1b7ec2 0%, #38a3dc 100%);
+  --danger: #f87171;
+  --success: #4ade80;
+  --ink: #e6edf3;
+  --bg: #0c1017;
+  --surface: #11161f;
+  --surface-card: #161d29;
+  --card-2: #1d2636;
+  --line: rgba(226, 232, 240, 0.09);
+  --line-strong: rgba(226, 232, 240, 0.16);
+  --heading: #e6edf3;
+  --text: #b3becb;
+  --subtle: #7d8998;
+  --shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.65);
+  --glass: rgba(17, 22, 31, 0.84);
 }
 
 @keyframes heroIn {
@@ -325,25 +332,25 @@
     --sidebar-ring: 199 98% 39%;
   }
   .dark {
-    --background: 215 50% 8%;
-    --foreground: 210 40% 98%;
-    --card: 215 50% 10%;
-    --card-foreground: 210 40% 98%;
-    --popover: 215 50% 10%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 200 73% 49%;
+    --background: 218 31% 7%;
+    --foreground: 210 29% 92%;
+    --card: 218 30% 12%;
+    --card-foreground: 210 29% 92%;
+    --popover: 218 30% 13%;
+    --popover-foreground: 210 29% 92%;
+    --primary: 204 66% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 215 35% 15%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 215 35% 15%;
-    --muted-foreground: 210 24% 68%;
-    --accent: 204 91% 37%;
+    --secondary: 218 30% 16%;
+    --secondary-foreground: 210 29% 92%;
+    --muted: 218 28% 16%;
+    --muted-foreground: 214 14% 58%;
+    --accent: 204 66% 50%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 215 30% 18%;
-    --input: 215 30% 18%;
-    --ring: 200 73% 49%;
+    --destructive: 0 74% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 218 25% 18%;
+    --input: 218 25% 18%;
+    --ring: 204 66% 50%;
   }
 } /* =========================================    BASE ========================================= */
 @layer base {

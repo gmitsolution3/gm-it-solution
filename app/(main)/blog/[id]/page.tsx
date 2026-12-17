@@ -171,7 +171,7 @@ export default function BlogDetailPage() {
         </section>
 
         {/* Two-Column Editorial Reading Layout */}
-        <section className="bg-white py-[clamp(36px,5vw,80px)]">
+        <section className="bg-background py-[clamp(36px,5vw,80px)]">
           <Container>
             <div className="grid min-w-0 items-start gap-8 lg:grid-cols-12 lg:gap-12">
               {/* Left Sticky Author & Article Meta Sidebar (appears below article on mobile/tablet) */}
