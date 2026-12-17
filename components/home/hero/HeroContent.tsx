@@ -61,7 +61,10 @@ export function HeroContent() {
       </div>
 
       <div className="mt-[30px] flex flex-wrap items-center justify-center gap-3 text-[0.92rem]">
-        <span className="tracking-[2px] text-[#ffc53d]" aria-hidden="true">
+        <span
+          className="text-[1.15rem] leading-none tracking-[2.5px] text-[#ffc53d] sm:text-[1.25rem]"
+          aria-hidden="true"
+        >
           ★★★★★
         </span>
         <span>
