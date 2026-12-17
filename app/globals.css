@@ -129,6 +129,10 @@
 ::view-transition-new(root) {
   z-index: 9999;
 }
+
+::view-transition-group(theme-toggle) {
+  z-index: 10000;
+}
 @custom-variant dark (&:is(.dark *)); /* =========================================    THEME ========================================= */
 @theme {
   --font-sans: Poppins, system-ui, -apple-system, sans-serif;

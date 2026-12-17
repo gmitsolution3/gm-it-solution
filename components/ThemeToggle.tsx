@@ -77,10 +77,11 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
     <button
       type="button"
       onClick={handleToggle}
+      style={{ viewTransitionName: "theme-toggle" }}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className={cn(
-        "relative inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-line bg-surface-card text-body transition-colors hover:border-brand/40 hover:text-heading active:scale-95 cursor-pointer shrink-0",
+        "relative inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-line bg-surface-card text-body transition-colors hover:border-brand/40 hover:text-heading cursor-pointer shrink-0",
         className,
       )}
     >
@@ -88,10 +89,28 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
         {isDark ? (
           <motion.span
             key="sun"
-            initial={{ y: 20, x: -6, opacity: 0, rotate: -30 }}
-            animate={{ y: 0, x: 0, opacity: 1, rotate: 0 }}
-            exit={{ y: 20, x: 6, opacity: 0, rotate: 30 }}
-            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ y: 24, opacity: 0, scale: 0.7 }}
+            animate={{
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              transition: {
+                type: "spring",
+                stiffness: 320,
+                damping: 16,
+                mass: 0.9,
+              },
+            }}
+            exit={{
+              y: [0, -5, 24],
+              scale: [1, 1.15, 0.7],
+              opacity: [1, 1, 0],
+              transition: {
+                duration: 0.34,
+                times: [0, 0.3, 1],
+                ease: [0.4, 0, 0.6, 1],
+              },
+            }}
             className="flex items-center justify-center"
           >
             <Sun className="h-4 w-4 text-amber-400" />
@@ -99,10 +118,28 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
         ) : (
           <motion.span
             key="moon"
-            initial={{ y: 20, x: -6, opacity: 0, rotate: -25 }}
-            animate={{ y: 0, x: 0, opacity: 1, rotate: 0 }}
-            exit={{ y: 20, x: 6, opacity: 0, rotate: 25 }}
-            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ y: 24, opacity: 0, scale: 0.7 }}
+            animate={{
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              transition: {
+                type: "spring",
+                stiffness: 320,
+                damping: 16,
+                mass: 0.9,
+              },
+            }}
+            exit={{
+              y: [0, -5, 24],
+              scale: [1, 1.15, 0.7],
+              opacity: [1, 1, 0],
+              transition: {
+                duration: 0.34,
+                times: [0, 0.3, 1],
+                ease: [0.4, 0, 0.6, 1],
+              },
+            }}
             className="flex items-center justify-center"
           >
             <Moon className="h-4 w-4" />
