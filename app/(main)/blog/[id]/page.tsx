@@ -19,7 +19,6 @@ import { useMemo, useState } from "react";
 
 import { ActionButton } from "@/components/ActionButton";
 import { Container } from "@/components/Container";
-import CTA from "@/components/home/CTA";
 import { useFetch } from "@/hooks/swr/useFetch";
 import { IBlog } from "@/types";
 import { formatDate } from "@/utils";
@@ -363,8 +362,6 @@ export default function BlogDetailPage() {
           </Container>
         </section>
       </article>
-
-      <CTA />
     </>
   );
 }

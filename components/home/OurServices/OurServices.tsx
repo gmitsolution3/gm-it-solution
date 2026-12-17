@@ -44,7 +44,10 @@ export default function OurServices() {
               <div>
                 <div className="mb-5 flex items-center justify-between">
                   <div className="grid size-12 place-items-center rounded-xl border border-line bg-surface-card text-brand shadow-xs transition-all duration-300 ease-brand group-hover:scale-105 group-hover:border-brand/35 group-hover:bg-brand group-hover:text-white group-hover:shadow-brand">
-                    <service.icon className="h-5 w-5" aria-hidden="true" />
+                    <service.icon
+                      className="h-5 w-5"
+                      aria-hidden="true"
+                    />
                   </div>
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card-2 px-3 py-[5px] text-[0.78rem] font-medium text-heading transition-colors duration-300 group-hover:border-brand/35 group-hover:text-brand">
                     {(index + 1).toString().padStart(2, "0")}

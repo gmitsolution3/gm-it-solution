@@ -17,7 +17,6 @@ import { memo, useMemo, useState } from "react";
 import { ActionButton } from "@/components/ActionButton";
 import BlogLoader from "@/components/blog/BlogLoader";
 import { Container } from "@/components/Container";
-import CTA from "@/components/home/CTA";
 import { useFetch } from "@/hooks/swr/useFetch";
 import { IBlog } from "@/types";
 import { formatDate } from "@/utils";
@@ -491,8 +490,6 @@ const BlogPageComponent = () => {
           )}
         </Container>
       </section>
-
-      <CTA />
     </>
   );
 };

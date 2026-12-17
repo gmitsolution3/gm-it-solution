@@ -10,7 +10,6 @@ import AboutTeamMembersSection from "@/components/aboutUs/AboutTeamMembersSectio
 import { AboutValuesSection } from "@/components/aboutUs/AboutValuesSection";
 import { ActionButton } from "@/components/ActionButton";
 import { Container } from "@/components/Container";
-import CTA from "@/components/home/CTA";
 import { useFetch } from "@/hooks/swr/useFetch";
 
 function AnimatedMetric({
@@ -184,9 +183,6 @@ const AboutPageComponent = () => {
 
       {/* Interactive Studio Values Manifesto */}
       <AboutValuesSection />
-
-      {/* CTA */}
-      <CTA />
     </>
   );
 };

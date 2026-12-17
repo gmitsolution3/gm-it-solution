@@ -16,7 +16,6 @@ import { useEffect, useRef, useState } from "react";
 
 import { ActionButton } from "@/components/ActionButton";
 import { Container } from "@/components/Container";
-import CTA from "@/components/home/CTA";
 import { type StaticService, servicesData } from "@/data/services";
 
 function ServiceStackCard({
@@ -434,9 +433,6 @@ export default function ServicesPage() {
           </motion.nav>
         )}
       </AnimatePresence>
-
-      {/* CTA */}
-      <CTA />
     </>
   );
 }

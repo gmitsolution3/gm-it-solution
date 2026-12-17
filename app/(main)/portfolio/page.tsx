@@ -7,7 +7,6 @@ import { memo, useEffect, useMemo, useState } from "react";
 
 import { ActionButton } from "@/components/ActionButton";
 import { Container } from "@/components/Container";
-import CTA from "@/components/home/CTA";
 import PortfolioCard from "@/components/portfolio/PortfolioCard";
 import PortfolioEmpty from "@/components/portfolio/PortfolioEmpty";
 import PortfolioLoading from "@/components/portfolio/PortfolioLoading";
@@ -290,8 +289,6 @@ const PortfolioPage = () => {
           </motion.div>
         )}
       </AnimatePresence>
-
-      <CTA />
     </>
   );
 };
