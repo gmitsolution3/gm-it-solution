@@ -9,6 +9,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 
 import { AuthShell } from "@/components/auth/AuthShell";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient, useSession } from "@/lib/auth-client";
@@ -18,6 +19,7 @@ import { notify } from "@/utils";
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email address."),
   password: z.string().min(1, "Please enter your password."),
+  rememberMe: z.boolean().optional(),
 });
 
 type LoginFormValues = z.infer<typeof loginSchema>;
@@ -61,14 +63,19 @@ export function LoginForm({
   const {
     register,
     handleSubmit,
+    setValue,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       email: "",
       password: "",
+      rememberMe: false,
     },
   });
+
+  const rememberMe = watch("rememberMe");
 
   async function onSubmit(values: LoginFormValues) {
     setServerError(null);
@@ -77,6 +84,7 @@ export function LoginForm({
       const { data, error } = await authClient.signIn.email({
         email: values.email,
         password: values.password,
+        rememberMe: Boolean(values.rememberMe),
       });
 
       if (error) {
@@ -232,6 +240,23 @@ export function LoginForm({
                 {errors.password.message}
               </p>
             )}
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <Checkbox
+              id="login-remember"
+              checked={Boolean(rememberMe)}
+              onCheckedChange={(checked) =>
+                setValue("rememberMe", checked === true)
+              }
+              className="cursor-pointer"
+            />
+            <Label
+              htmlFor="login-remember"
+              className="cursor-pointer text-xs font-medium text-body select-none"
+            >
+              Remember me
+            </Label>
           </div>
 
           {serverError && (
