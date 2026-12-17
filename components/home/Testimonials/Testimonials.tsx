@@ -11,7 +11,8 @@ import { useCallback, useEffect, useState } from "react";
 
 import { Container } from "@/components/Container";
 
-const AUTO_ADVANCE_MS = 6000;
+const AUTO_ADVANCE_MS = 3000;
+const MAX_VISIBLE_DOCK = 5;
 
 const testimonials = [
   {
@@ -239,7 +240,7 @@ export default function Testimonials() {
                     </div>
 
                     <span
-                      className="tracking-[1.5px] text-[#ffc53d]"
+                      className="text-lg tracking-[2.5px] text-[#ffc53d] sm:text-xl"
                       role="img"
                       aria-label="5 out of 5 stars"
                     >
@@ -262,7 +263,7 @@ export default function Testimonials() {
                         {item.initials}
                       </span>
                       <div className="min-w-0">
-                        <span className="block truncate font-heading text-sm font-bold text-heading sm:text-base">
+                        <span className="block truncate font-heading text-sm font-bold text-heading/80 sm:text-base">
                           {item.name}
                         </span>
                         <span className="block truncate text-xs font-medium text-subtle sm:text-sm">
@@ -287,9 +288,15 @@ export default function Testimonials() {
               <ArrowLeft className="h-4 w-4" />
             </button>
 
-            {/* Expanding Client Avatar Capsule */}
+            {/* Smart Windowed Client Avatar Capsule (scales cleanly for 10+ items) */}
             <div className="flex items-center gap-1.5 rounded-full border border-line bg-surface-card p-1.5 shadow-xs">
-              {testimonials.map((t, idx) => {
+              {(total <= MAX_VISIBLE_DOCK
+                ? testimonials.map((t, idx) => ({ t, idx }))
+                : [-2, -1, 0, 1, 2].map((rel) => {
+                    const idx = (activeIndex + rel + total) % total;
+                    return { t: testimonials[idx], idx };
+                  })
+              ).map(({ t, idx }) => {
                 const isSelected = idx === activeIndex;
                 return (
                   <button
@@ -298,12 +305,16 @@ export default function Testimonials() {
                     onClick={() => setActiveIndex(idx)}
                     aria-label={`Show testimonial from ${t.name}`}
                     className={`relative flex cursor-pointer items-center gap-2 rounded-full p-1 pr-1 transition-all duration-300 ${
-                      isSelected ? "bg-surface pr-3.5 shadow-xs" : "hover:bg-surface/60"
+                      isSelected
+                        ? "bg-surface pr-3.5 shadow-xs"
+                        : "hover:bg-surface/60"
                     }`}
                   >
                     <span
                       className={`grid size-8 shrink-0 place-items-center rounded-full font-heading text-[11px] font-bold text-white transition-transform duration-300 ${
-                        isSelected ? "scale-105 ring-2 ring-brand ring-offset-1" : "opacity-80 hover:opacity-100"
+                        isSelected
+                          ? "scale-105 ring-2 ring-brand ring-offset-1"
+                          : "opacity-80 hover:opacity-100"
                       } ${t.avatarBg}`}
                     >
                       {t.initials}
@@ -314,7 +325,7 @@ export default function Testimonials() {
                         initial={{ opacity: 0, width: 0 }}
                         animate={{ opacity: 1, width: "auto" }}
                         transition={{ duration: 0.25 }}
-                        className="hidden overflow-hidden whitespace-nowrap font-heading text-xs font-bold text-heading sm:inline-block"
+                        className="hidden overflow-hidden whitespace-nowrap font-heading text-xs font-bold text-heading/80 sm:inline-block"
                       >
                         {t.name}
                       </motion.span>
@@ -322,6 +333,12 @@ export default function Testimonials() {
                   </button>
                 );
               })}
+
+              {total > MAX_VISIBLE_DOCK && (
+                <span className="px-2 font-mono text-[11px] font-semibold text-subtle">
+                  +{total - MAX_VISIBLE_DOCK}
+                </span>
+              )}
             </div>
 
             <button

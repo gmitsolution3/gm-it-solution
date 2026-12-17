@@ -24,15 +24,15 @@
   --radius-sm: 8px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --grad: linear-gradient(135deg, #086fb3 0%, #229eda 100%);
-  --ink: #0b192c;
+  --ink: #2a384c;
   --bg: #ffffff;
   --surface: #f4f7fa;
   --card: #ffffff;
   --card-2: #eef3f8;
   --line: rgba(11, 25, 44, 0.09);
   --line-strong: rgba(11, 25, 44, 0.16);
-  --heading: #0b192c;
-  --text: #4b5563;
+  --heading: #2a384c;
+  --text: #526071;
   --muted: #7c8798;
   --shadow: 0 24px 60px -28px rgba(8, 111, 179, 0.24);
   --glass: rgba(255, 255, 255, 0.88);
@@ -241,11 +241,11 @@
 @layer base {
   :root {
     --background: 210 40% 98%;
-    --foreground: 215 50% 15%;
+    --foreground: 215 30% 24%;
     --card: 0 0% 100%;
-    --card-foreground: 215 50% 15%;
+    --card-foreground: 215 30% 24%;
     --popover: 0 0% 100%;
-    --popover-foreground: 215 50% 15%;
+    --popover-foreground: 215 30% 24%;
     --primary: 200 73% 49%;
     --primary-foreground: 0 0% 100%;
     --secondary: 210 30% 95%;
