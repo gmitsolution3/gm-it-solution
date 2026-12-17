@@ -133,7 +133,7 @@ const PortfolioPage = () => {
       </section>
 
       {/* Portfolio Grid */}
-      <section className="relative bg-white py-[clamp(48px,6vw,88px)]">
+      <section className="relative bg-background py-[clamp(48px,6vw,88px)]">
         <Container>
           {isLoading ? (
             <PortfolioLoading />
@@ -236,7 +236,7 @@ const PortfolioPage = () => {
                 </span>
 
                 {selectedProject.category && (
-                  <span className="absolute top-3 left-3 inline-flex max-w-[calc(100%-64px)] items-center truncate rounded-full border border-brand/20 bg-white/95 px-3 py-1 text-[11px] font-semibold text-brand shadow-md backdrop-blur-sm sm:top-4 sm:left-4 sm:px-3.5 sm:text-xs">
+                  <span className="absolute top-3 left-3 inline-flex max-w-[calc(100%-64px)] items-center truncate rounded-full border border-brand/20 bg-surface-card/95 px-3 py-1 text-[11px] font-semibold text-hl-text shadow-md backdrop-blur-sm sm:top-4 sm:left-4 sm:px-3.5 sm:text-xs">
                     {selectedProject.category}
                   </span>
                 )}
@@ -245,7 +245,7 @@ const PortfolioPage = () => {
                   type="button"
                   onClick={() => setSelectedProject(null)}
                   aria-label="Close preview"
-                  className="absolute top-3 right-3 grid size-9 cursor-pointer place-items-center rounded-full bg-white/95 text-heading shadow-md backdrop-blur-sm transition-colors duration-200 hover:bg-brand hover:text-white sm:top-4 sm:right-4 sm:size-10"
+                  className="absolute top-3 right-3 grid size-9 cursor-pointer place-items-center rounded-full bg-surface-card/95 text-heading shadow-md backdrop-blur-sm transition-colors duration-200 hover:bg-brand hover:text-white sm:top-4 sm:right-4 sm:size-10"
                 >
                   <X className="h-4 w-4" />
                 </button>

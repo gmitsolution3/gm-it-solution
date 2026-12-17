@@ -19,7 +19,7 @@ export function SidebarHeader({ isCollapsed = false }: SidebarHeaderProps) {
           alt="GM IT Solution"
           width={40}
           height={40}
-          className="h-9 w-9 rounded-xl object-contain"
+          className="h-9 w-9 rounded-xl object-contain dark:brightness-0 dark:invert"
           priority
         />
       </Link>
@@ -36,7 +36,7 @@ export function SidebarHeader({ isCollapsed = false }: SidebarHeaderProps) {
         alt="GM IT Solution"
         width={120}
         height={40}
-        className="h-9 w-auto object-contain shrink-0"
+        className="h-9 w-auto object-contain shrink-0 dark:brightness-0 dark:invert"
         priority
       />
       <div className="min-w-0">

@@ -48,7 +48,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body
-        className="min-h-full flex flex-col bg-white text-[#4B5563]"
+        className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-200"
         style={{ fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif' }}
       >
         <TooltipProvider>

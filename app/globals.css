@@ -1,13 +1,11 @@
 @import "tailwindcss";
 @import "tw-animate-css"; /* Automara-inspired design system adapted to GM IT Solution (#086FB3 + #229EDA) */
 :root {
-  --primary: #086fb3;
+  --brand: #086fb3;
   --primary-soft: #0c82ce;
   --hl: #229eda;
   --hl-ink: #ffffff;
   --hl-text: #086fb3;
-  --secondary: #229eda;
-  --accent: #086fb3;
   --accent-ink: #ffffff;
   --danger: #e5484d;
   --success: #12a150;
@@ -27,15 +25,31 @@
   --ink: #2a384c;
   --bg: #ffffff;
   --surface: #f4f7fa;
-  --card: #ffffff;
+  --surface-card: #ffffff;
   --card-2: #eef3f8;
   --line: rgba(11, 25, 44, 0.09);
   --line-strong: rgba(11, 25, 44, 0.16);
   --heading: #2a384c;
   --text: #526071;
-  --muted: #7c8798;
+  --subtle: #7c8798;
   --shadow: 0 24px 60px -28px rgba(8, 111, 179, 0.24);
   --glass: rgba(255, 255, 255, 0.88);
+}
+
+.dark {
+  --hl-text: #38bdf8;
+  --ink: #eef3f8;
+  --bg: #0b121c;
+  --surface: #0f1724;
+  --surface-card: #141e2e;
+  --card-2: #1a263a;
+  --line: rgba(226, 232, 240, 0.12);
+  --line-strong: rgba(226, 232, 240, 0.2);
+  --heading: #f1f5f9;
+  --text: #cbd5e1;
+  --subtle: #94a3b8;
+  --shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.6);
+  --glass: rgba(15, 23, 36, 0.84);
 }
 
 @keyframes heroIn {
@@ -103,16 +117,16 @@
   --font-heading: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
   --font-serif: var(--font-fraunces), Georgia, serif;
   --font-hand: var(--font-caveat), cursive;
-  --color-brand: var(--primary);
+  --color-brand: var(--brand);
   --color-brand-soft: var(--primary-soft);
   --color-hl: var(--hl);
   --color-hl-ink: var(--hl-ink);
   --color-hl-text: var(--hl-text);
   --color-heading: var(--heading);
   --color-body: var(--text);
-  --color-subtle: var(--muted);
+  --color-subtle: var(--subtle);
   --color-surface: var(--surface);
-  --color-surface-card: var(--card);
+  --color-surface-card: var(--surface-card);
   --color-card-2: var(--card-2);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);

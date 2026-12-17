@@ -204,7 +204,7 @@ const BlogPageComponent = () => {
       </section>
 
       {/* Split Sticky Reader + Editorial Index with Floating Preview */}
-      <section className="relative bg-white py-[clamp(48px,6vw,88px)]">
+      <section className="relative bg-background py-[clamp(48px,6vw,88px)]">
         <Container>
           {allPosts.length > 0 ? (
             visiblePostsData.length > 0 && previewPost ? (
@@ -241,7 +241,7 @@ const BlogPageComponent = () => {
                         </motion.div>
                       </AnimatePresence>
                       <div className="absolute top-3.5 left-3.5 z-10 flex items-center gap-2">
-                        <span className="rounded-full border border-brand/20 bg-white/95 px-3 py-1 text-xs font-semibold text-brand shadow-sm backdrop-blur-sm">
+                        <span className="rounded-full border border-brand/20 bg-surface-card/95 px-3 py-1 text-xs font-semibold text-hl-text shadow-sm backdrop-blur-sm">
                           {previewPost.category}
                         </span>
                         {previewPost.featured && (

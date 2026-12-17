@@ -151,14 +151,14 @@ const FeaturedProjectsClient = ({
                         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-heading/45 via-heading/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                       />
                       {project.category && (
-                        <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-brand/20 bg-white/95 px-3.5 py-1 text-[0.76rem] font-semibold text-brand shadow-[0_6px_18px_rgba(12,24,42,0.14)] backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-0.5">
+                        <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-brand/20 bg-surface-card/95 px-3.5 py-1 text-[0.76rem] font-semibold text-hl-text shadow-[0_6px_18px_rgba(12,24,42,0.14)] backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-0.5">
                           {project.category}
                         </span>
                       )}
                       <span className="absolute right-4 bottom-4 rounded-full bg-surface-card/95 px-3 py-1.5 text-[0.78rem] font-extrabold text-heading shadow-[0_6px_20px_rgba(12,24,42,0.12)] backdrop-blur-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:bg-brand group-hover:text-white">
                         {(index + 1).toString().padStart(2, "0")}
                       </span>
-                      <span className="pointer-events-none absolute bottom-4 left-4 inline-flex translate-y-2 items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[0.75rem] font-bold text-heading opacity-0 shadow-md backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      <span className="pointer-events-none absolute bottom-4 left-4 inline-flex translate-y-2 items-center gap-1.5 rounded-full bg-surface-card/95 px-3 py-1.5 text-[0.75rem] font-bold text-heading opacity-0 shadow-md backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                         Preview
                         <ArrowUpRight className="h-3.5 w-3.5 text-brand" />
                       </span>

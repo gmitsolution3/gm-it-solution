@@ -250,7 +250,7 @@ function ServiceStackCard({
                   {/* Floating Glass Telemetry Overlay */}
                   <motion.div
                     style={isDesktop ? { y: telemetryY } : undefined}
-                    className="absolute right-2.5 bottom-2.5 left-2.5 flex flex-wrap items-center justify-between gap-1.5 rounded-xl border border-white/25 bg-white/92 px-2.5 py-2 text-[11px] font-semibold text-heading shadow-lg backdrop-blur-md will-change-transform sm:right-3 sm:bottom-3 sm:left-3 sm:gap-2 sm:px-3.5 sm:py-2.5 sm:text-xs"
+                    className="absolute right-2.5 bottom-2.5 left-2.5 flex flex-wrap items-center justify-between gap-1.5 rounded-xl border border-line bg-surface-card/95 px-2.5 py-2 text-[11px] font-semibold text-heading shadow-lg backdrop-blur-md will-change-transform sm:right-3 sm:bottom-3 sm:left-3 sm:gap-2 sm:px-3.5 sm:py-2.5 sm:text-xs"
                   >
                     <span className="inline-flex items-center gap-1.5 sm:gap-2">
                       <Layers
@@ -369,7 +369,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Service Showcase Cards (Sticky Stacked Deck) */}
-      <section className="relative bg-white py-[clamp(44px,6vw,96px)]">
+      <section className="relative bg-background py-[clamp(44px,6vw,96px)]">
         <Container>
           <div ref={stackRef} className="space-y-8 sm:space-y-10 lg:space-y-24 lg:pb-16">
             {servicesData.map((service, index) => (

@@ -34,7 +34,7 @@ export function HeroWorkflowGraph({
   graph: CapabilityGraphData;
 }) {
   return (
-    <div className="relative overflow-hidden bg-white bg-[radial-gradient(var(--line-strong)_1px,transparent_1px)] bg-[length:22px_22px] max-[991.98px]:min-h-[460px] max-md:min-h-[520px]">
+    <div className="relative overflow-hidden bg-surface bg-[radial-gradient(var(--line-strong)_1px,transparent_1px)] bg-[length:22px_22px] max-[991.98px]:min-h-[460px] max-md:min-h-[520px]">
       <svg
         className="absolute inset-0 h-full w-full max-md:hidden"
         viewBox="0 0 1000 560"

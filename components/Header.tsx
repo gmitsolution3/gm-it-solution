@@ -9,6 +9,7 @@ import { memo, useEffect, useState } from "react";
 
 import { ActionButton } from "@/components/ActionButton";
 import { Container } from "@/components/Container";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   Avatar,
   AvatarFallback,
@@ -64,7 +65,7 @@ const HeaderComponent = () => {
       <Container
         className={`flex items-center justify-between gap-6 border transition-all duration-500 ease-brand ${
           isScrolled
-            ? "h-[68px] max-md:h-[62px] max-w-[1160px] rounded-full border-white/60 bg-white/45 px-4 max-md:px-3.5 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_12px_36px_-12px_rgba(11,25,44,0.14),inset_0_1px_0_rgba(255,255,255,0.85)]"
+            ? "h-[68px] max-md:h-[62px] max-w-[1160px] rounded-full border-white/60 bg-white/45 dark:border-white/10 dark:bg-slate-900/75 px-4 max-md:px-3.5 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_12px_36px_-12px_rgba(11,25,44,0.14),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_12px_36px_-12px_rgba(0,0,0,0.45)]"
             : "h-[84px] max-md:h-[72px] rounded-none border-transparent bg-transparent"
         }`}
       >
@@ -79,7 +80,7 @@ const HeaderComponent = () => {
             width={92}
             height={44}
             priority
-            className="w-20 h-auto"
+            className="w-20 h-auto dark:brightness-0 dark:invert"
           />
         </Link>
 
@@ -161,6 +162,7 @@ const HeaderComponent = () => {
         </nav>
 
         <div className="flex items-center gap-[10px]">
+          <ThemeToggle className="size-10" />
           <ActionButton
             href="/contact"
             className="max-[1199.98px]:hidden"

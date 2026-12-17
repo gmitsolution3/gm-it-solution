@@ -83,7 +83,7 @@ export default function PortfolioCard({
           />
 
           {project.category && (
-            <span className="absolute top-3 left-3 inline-flex max-w-[calc(100%-24px)] items-center truncate rounded-full border border-brand/20 bg-white/95 px-3 py-1 text-[0.72rem] font-semibold text-brand shadow-[0_6px_18px_rgba(12,24,42,0.14)] backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-0.5 sm:top-4 sm:left-4 sm:px-3.5 sm:text-[0.75rem]">
+            <span className="absolute top-3 left-3 inline-flex max-w-[calc(100%-24px)] items-center truncate rounded-full border border-brand/20 bg-surface-card/95 px-3 py-1 text-[0.72rem] font-semibold text-hl-text shadow-[0_6px_18px_rgba(12,24,42,0.14)] backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-0.5 sm:top-4 sm:left-4 sm:px-3.5 sm:text-[0.75rem]">
               {project.category}
             </span>
           )}
@@ -92,7 +92,7 @@ export default function PortfolioCard({
             {num}
           </span>
 
-          <span className="pointer-events-none absolute bottom-4 left-4 hidden translate-y-2 items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[0.75rem] font-bold text-heading opacity-0 shadow-md backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 lg:inline-flex">
+          <span className="pointer-events-none absolute bottom-4 left-4 hidden translate-y-2 items-center gap-1.5 rounded-full bg-surface-card/95 px-3 py-1.5 text-[0.75rem] font-bold text-heading opacity-0 shadow-md backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 lg:inline-flex">
             <Eye className="h-3.5 w-3.5 text-brand" />
             Quick View
           </span>
