@@ -5,7 +5,14 @@ import { redirect } from "next/navigation";
 
 import { auth } from "@/lib/auth";
 
-export type AppRole = "user" | "admin";
+export type AppRole = "user" | "moderator" | "admin";
+
+export interface GuardOptions {
+  allowedRoles?: string[];
+  requiredRole?: string;
+  redirectTo?: string;
+  returnTo?: string;
+}
 
 export async function getCurrentSession() {
   return auth.api.getSession({
@@ -17,10 +24,31 @@ export async function getRequestSession(request: Request) {
   return auth.api.getSession({ headers: request.headers });
 }
 
-export async function requireAuth(returnTo?: string) {
-  const session = await getCurrentSession();
+export async function requireAuth(optionsOrReturnTo?: GuardOptions | string) {
+  const options: GuardOptions =
+    typeof optionsOrReturnTo === "string"
+      ? { returnTo: optionsOrReturnTo }
+      : optionsOrReturnTo || {};
 
-  if (!session) {
+  const {
+    allowedRoles = ["admin", "moderator", "user"],
+    requiredRole,
+    redirectTo = "/login",
+    returnTo,
+  } = options;
+
+  let session: Awaited<ReturnType<typeof getCurrentSession>> = null;
+  try {
+    session = await getCurrentSession();
+  } catch (err: any) {
+    if (err?.digest?.startsWith("NEXT_REDIRECT")) {
+      throw err;
+    }
+    console.error("requireAuth: Failed to get session:", err);
+    redirect(redirectTo);
+  }
+
+  if (!session?.user) {
     const params = new URLSearchParams({
       notice: "login-required",
     });
@@ -33,24 +61,56 @@ export async function requireAuth(returnTo?: string) {
       params.set("callbackUrl", returnTo);
     }
 
-    redirect(`/login?${params.toString()}`);
+    redirect(`${redirectTo}?${params.toString()}`);
+  }
+
+  if ((session.user as any).banned) {
+    redirect(`${redirectTo}?error=banned`);
+  }
+
+  const userRole = ((session.user as any).role || "user").toLowerCase();
+
+  if (requiredRole && userRole !== requiredRole.toLowerCase()) {
+    redirect(`${redirectTo}?error=unauthorized`);
+  }
+
+  if (allowedRoles && allowedRoles.length > 0) {
+    const normalizedAllowed = allowedRoles.map((r) => r.toLowerCase());
+    if (!normalizedAllowed.includes(userRole)) {
+      redirect(`${redirectTo}?error=unauthorized`);
+    }
   }
 
   return session;
+}
+
+export async function requireAdminAuth(redirectTo = "/login") {
+  return requireAuth({ requiredRole: "admin", redirectTo });
 }
 
 export async function requireRole(
   role: AppRole | AppRole[],
   returnTo?: string,
 ) {
-  const session = await requireAuth(returnTo);
-
-  const userRole = (session.user.role ?? "user") as AppRole;
   const allowedRoles = Array.isArray(role) ? role : [role];
-
-  if (!allowedRoles.includes(userRole)) {
-    redirect("/?notice=access-denied");
-  }
+  const session = await requireAuth({
+    allowedRoles,
+    returnTo,
+  });
 
   return session;
+}
+
+export async function requireGuest(redirectTo = "/dashboard") {
+  try {
+    const session = await getCurrentSession();
+    if (session?.user) {
+      const role = ((session.user as any).role || "user").toLowerCase();
+      redirect(role === "admin" || role === "moderator" ? redirectTo : "/");
+    }
+  } catch (err: any) {
+    if (err?.digest?.startsWith("NEXT_REDIRECT")) {
+      throw err;
+    }
+  }
 }

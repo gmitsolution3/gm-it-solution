@@ -207,7 +207,7 @@ const HeaderComponent = () => {
                 {user.role === "admin" && (
                   <DropdownMenuItem asChild>
                     <Link
-                      href="/admin-dashboard"
+                      href="/dashboard"
                       className="flex cursor-pointer items-center gap-2"
                     >
                       <LayoutDashboard className="h-4 w-4" />

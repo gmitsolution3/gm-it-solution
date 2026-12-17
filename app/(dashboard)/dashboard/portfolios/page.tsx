@@ -1,8 +1,10 @@
 "use client";
 
 import TableLoader from "@/components/admin-dashboard/loaders/TableLoader";
-import CreateLeadershipMessageModal from "@/components/admin-dashboard/modals/CreateLeadershipMessageModal";
-import ViewLeadershipMessageModal from "@/components/admin-dashboard/modals/ViewLeadershipMessageModal";
+import CreatePortfolioModal from "@/components/admin-dashboard/modals/CreatePortfolioModal";
+import EditPortfolioModal from "@/components/admin-dashboard/modals/EditPortfolioModal";
+import ViewPortfolioModal from "@/components/admin-dashboard/modals/ViewPortfolioModal";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -23,7 +25,7 @@ import {
 } from "@/components/ui/table";
 import { useDelete } from "@/hooks/swr/useDelete";
 import { useFetch } from "@/hooks/swr/useFetch";
-import { ILeadershipMessage } from "@/types";
+import { IPortfolioItem } from "@/types";
 import { formatDate } from "@/utils";
 import {
   ColumnDef,
@@ -31,54 +33,45 @@ import {
   getCoreRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import {
-  Calendar,
-  Eye,
-  MoreHorizontal,
-  Quote,
-  Video,
-} from "lucide-react";
+import { Calendar, Eye, Globe, MoreHorizontal } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 import Swal from "sweetalert2";
-import EditLeadershipMessageModal from "@/components/admin-dashboard/modals/EditLeadershipMessageModal";
-import Image from "next/image";
 
-export default function AdminLeadershipMessagesPage() {
+export default function AdminPortfolioPage() {
   const { data, isLoading, refetch } = useFetch<{
-    data: ILeadershipMessage[];
-  }>("/leadership-message");
+    data: IPortfolioItem[];
+  }>("/portfolios");
 
-  const { mutate: deleteMessage, isLoading: isDeleting } = useDelete(
-    "/leadership-message",
-    {
-      revalidateKey: "/leadership-message",
-    },
-  );
+  const { mutate: deletePortfolio, isLoading: isDeleting } =
+    useDelete("/portfolios", {
+      revalidateKey: "/portfolios",
+    });
 
-  const messages: ILeadershipMessage[] = data?.data || [];
+  const portfolioList: IPortfolioItem[] = data?.data || [];
 
-  const [selectedMessage, setSelectedMessage] =
-    useState<ILeadershipMessage | null>(null);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [selectedPortfolio, setSelectedPortfolio] =
+    useState<IPortfolioItem | null>(null);
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [messageToEdit, setMessageToEdit] =
-    useState<ILeadershipMessage | null>(null);
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [portfolioToEdit, setPortfolioToEdit] =
+    useState<IPortfolioItem | null>(null);
 
-  const handleViewMessage = (item: ILeadershipMessage) => {
-    setSelectedMessage(item);
+  const handleViewPortfolio = (item: IPortfolioItem) => {
+    setSelectedPortfolio(item);
     setIsDetailModalOpen(true);
   };
 
-  const handleEditMessage = (item: ILeadershipMessage) => {
-    setMessageToEdit(item);
+  const handleEditPortfolio = (item: IPortfolioItem) => {
+    setPortfolioToEdit(item);
     setIsEditModalOpen(true);
   };
 
-  const handleDelete = (id: string, role: string) => {
+  const handleDelete = (id: string, title: string) => {
     Swal.fire({
       title: "Are you sure?",
-      text: `You won't be able to revert deleting this ${role} message!`,
+      text: `You won't be able to revert deleting "${title}"!`,
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#232156",
@@ -97,11 +90,11 @@ export default function AdminLeadershipMessagesPage() {
             },
           });
 
-          await deleteMessage(id);
+          await deletePortfolio(id);
 
           Swal.fire({
             title: "Deleted!",
-            text: "Leadership message has been deleted successfully.",
+            text: "Portfolio item has been deleted successfully.",
             icon: "success",
             timer: 2000,
             showConfirmButton: false,
@@ -111,7 +104,7 @@ export default function AdminLeadershipMessagesPage() {
             title: "Error",
             text:
               error.response?.data?.message ||
-              "Failed to delete leadership message",
+              "Failed to delete portfolio item",
             icon: "error",
           });
         }
@@ -120,60 +113,68 @@ export default function AdminLeadershipMessagesPage() {
   };
 
   // Define table columns
-  const columns: ColumnDef<ILeadershipMessage>[] = [
+  const columns: ColumnDef<IPortfolioItem>[] = [
     {
-      accessorKey: "role",
-      header: "Leadership",
-      size: 250,
+      accessorKey: "title",
+      header: "Portfolio Item",
+      size: 350,
       cell: ({ row }) => (
         <div className="flex items-start gap-3">
-          <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden relative">
+          <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center overflow-hidden relative">
             {row.original.image ? (
               <Image
                 src={row.original.image}
-                alt={row.original.role}
+                alt={row.original.title}
                 width={48}
                 height={48}
-                className="w-full h-full object-cover rounded-full"
+                className="w-full h-full object-cover"
               />
             ) : (
-              <span className="text-lg font-semibold text-primary uppercase">
-                {row.original.role.charAt(0)}
+              <span className="text-lg font-semibold text-primary">
+                {row.original.title.charAt(0)}
               </span>
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <div className="font-semibold capitalize truncate">
-              {row.getValue("role")}
-            </div>
-            {row.original.quote && (
-              <div className="text-sm text-muted-foreground line-clamp-2 flex items-start gap-1 mt-1">
-                <Quote className="h-3 w-3 flex-shrink-0 mt-0.5" />
-                <span>{row.original.quote}</span>
+            <div className="flex items-center gap-2 flex-wrap">
+              <div className="font-semibold truncate">
+                {row.getValue("title")}
               </div>
-            )}
+              <Badge
+                variant="secondary"
+                className="capitalize shrink-0"
+              >
+                {row.original.category}
+              </Badge>
+            </div>
+            <div className="text-sm text-muted-foreground line-clamp-2">
+              {row.original.description}
+            </div>
           </div>
         </div>
       ),
     },
     {
-      accessorKey: "message",
-      header: "Message Preview",
-      size: 300,
+      accessorKey: "url",
+      header: () => <div className="text-left">URL</div>,
+      size: 200,
       cell: ({ row }) => (
-        <div className="line-clamp-2 text-sm">
-          {row.original.message}
-        </div>
-      ),
-    },
-    {
-      accessorKey: "videoUrl",
-      header: "Video",
-      size: 100,
-      cell: ({ row }) => (
-        <div className="flex items-center gap-1">
-          <Video className="h-3 w-3 text-muted-foreground" />
-          <span className="text-sm">Available</span>
+        <div>
+          <a
+            href={row.getValue("url")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center text-blue-600 hover:underline group"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Globe className="h-3 w-3 mr-1 flex-shrink-0" />
+            <span className="truncate text-sm">
+              {new URL(row.getValue("url")).hostname}
+            </span>
+          </a>
+          <div className="text-xs text-muted-foreground truncate mt-0.5">
+            {row.getValue("url")}
+          </div>
         </div>
       ),
     },
@@ -203,7 +204,7 @@ export default function AdminLeadershipMessagesPage() {
             variant="ghost"
             size="icon"
             className="h-8 w-8 hover:text-white"
-            onClick={() => handleViewMessage(row.original)}
+            onClick={() => handleViewPortfolio(row.original)}
             disabled={isDeleting}
           >
             <Eye className="h-4 w-4" />
@@ -223,7 +224,7 @@ export default function AdminLeadershipMessagesPage() {
               <DropdownMenuLabel>Actions</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem
-                onSelect={() => handleEditMessage(row.original)}
+                onSelect={() => handleEditPortfolio(row.original)}
                 className="hover:text-white!"
                 disabled={isDeleting}
               >
@@ -231,7 +232,7 @@ export default function AdminLeadershipMessagesPage() {
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() =>
-                  handleDelete(row.original._id, row.original.role)
+                  handleDelete(row.original._id, row.original.title)
                 }
                 className="text-destructive hover:text-white!"
                 disabled={isDeleting}
@@ -246,7 +247,7 @@ export default function AdminLeadershipMessagesPage() {
   ];
 
   const table = useReactTable({
-    data: messages,
+    data: portfolioList,
     columns,
     getCoreRowModel: getCoreRowModel(),
   });
@@ -257,41 +258,45 @@ export default function AdminLeadershipMessagesPage() {
 
   return (
     <>
-      <section className="container mx-auto px-5 lg:px-0 py-8">
+      <div className="space-y-6">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
-          <div>
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
-              Leadership Messages
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-brand">
+              <span className="h-2 w-2 rounded-full bg-brand" />
+              <span>Content & Studio</span>
+            </div>
+            <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-heading">
+              Portfolios
             </h1>
-            <p className="text-sm text-muted-foreground mt-1.5">
-              Manage leadership messages, quotes, and videos
+            <p className="text-sm text-body">
+              Manage your portfolio items and showcase your work
             </p>
           </div>
           <Button
-            className="w-full sm:w-auto shadow-sm text-white border-0"
+            className="w-full sm:w-auto rounded-full bg-brand hover:bg-brand-soft text-white px-5 cursor-pointer"
             onClick={() => setIsCreateModalOpen(true)}
             disabled={isDeleting}
           >
-            Add New Message
+            Add New Item
           </Button>
         </div>
 
         {/* Table */}
-        <Card className="overflow-hidden border shadow-sm p-0">
+        <Card className="overflow-hidden rounded-2xl border border-line bg-surface-card p-0">
           <div className="overflow-x-auto">
             <Table className="table-fixed w-full">
-              <TableHeader className="bg-muted/50">
+              <TableHeader className="bg-surface/70">
                 {table.getHeaderGroups().map((headerGroup) => (
                   <TableRow
                     key={headerGroup.id}
-                    className="hover:bg-transparent"
+                    className="hover:bg-transparent border-line"
                   >
                     {headerGroup.headers.map((header) => (
                       <TableHead
                         key={header.id}
                         style={{ width: header.getSize() }}
-                        className="h-11 px-6 text-xs font-medium text-muted-foreground uppercase tracking-wider"
+                        className="h-11 px-6 text-xs font-semibold text-subtle"
                       >
                         {header.isPlaceholder
                           ? null
@@ -334,15 +339,15 @@ export default function AdminLeadershipMessagesPage() {
                     >
                       <div className="flex flex-col items-center justify-center gap-3">
                         <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center">
-                          <span className="text-2xl">💬</span>
+                          <span className="text-2xl">🎨</span>
                         </div>
                         <div>
                           <h3 className="font-semibold text-lg">
-                            No leadership messages found
+                            No portfolio items found
                           </h3>
                           <p className="text-sm text-muted-foreground mt-1">
-                            Get started by adding your first
-                            leadership message
+                            Get started by adding your first portfolio
+                            item
                           </p>
                         </div>
                         <Button
@@ -351,7 +356,7 @@ export default function AdminLeadershipMessagesPage() {
                           onClick={() => setIsCreateModalOpen(true)}
                           disabled={isDeleting}
                         >
-                          Add Message
+                          Add Portfolio Item
                         </Button>
                       </div>
                     </TableCell>
@@ -361,29 +366,29 @@ export default function AdminLeadershipMessagesPage() {
             </Table>
           </div>
         </Card>
-      </section>
-
-      {isDetailModalOpen && selectedMessage && (
-        <ViewLeadershipMessageModal
-          isModalOpen={isDetailModalOpen}
-          setIsModalOpen={setIsDetailModalOpen}
-          selectedMessage={selectedMessage}
-        />
-      )}
+      </div>
 
       {isCreateModalOpen && (
-        <CreateLeadershipMessageModal
+        <CreatePortfolioModal
           isModalOpen={isCreateModalOpen}
           setIsModalOpen={setIsCreateModalOpen}
           onSuccess={refetch}
         />
       )}
 
-      {isEditModalOpen && messageToEdit && (
-        <EditLeadershipMessageModal
+      {isDetailModalOpen && selectedPortfolio && (
+        <ViewPortfolioModal
+          isModalOpen={isDetailModalOpen}
+          setIsModalOpen={setIsDetailModalOpen}
+          selectedPortfolio={selectedPortfolio}
+        />
+      )}
+
+      {isEditModalOpen && portfolioToEdit && (
+        <EditPortfolioModal
           isModalOpen={isEditModalOpen}
           setIsModalOpen={setIsEditModalOpen}
-          messageData={messageToEdit}
+          portfolioData={portfolioToEdit}
           onSuccess={refetch}
         />
       )}

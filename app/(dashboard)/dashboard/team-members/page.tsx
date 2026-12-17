@@ -235,19 +235,23 @@ export default function AdminTeamMembersPage() {
 
   return (
     <>
-      <section className="container mx-auto px-5 lg:px-0 py-8">
+      <div className="space-y-6">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
-          <div>
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-brand">
+              <span className="h-2 w-2 rounded-full bg-brand" />
+              <span>Content & Studio</span>
+            </div>
+            <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-heading">
               Team Members
             </h1>
-            <p className="text-sm text-muted-foreground mt-1.5">
+            <p className="text-sm text-body">
               Manage your team members and their profiles
             </p>
           </div>
           <Button
-            className="w-full sm:w-auto shadow-sm text-white border-0"
+            className="w-full sm:w-auto rounded-full bg-brand hover:bg-brand-soft text-white px-5 cursor-pointer"
             onClick={() => setIsCreateModalOpen(true)}
             disabled={isDeleting}
           >
@@ -256,20 +260,20 @@ export default function AdminTeamMembersPage() {
         </div>
 
         {/* Table */}
-        <Card className="overflow-hidden border shadow-sm p-0">
+        <Card className="overflow-hidden rounded-2xl border border-line bg-surface-card p-0">
           <div className="overflow-x-auto">
             <Table className="table-fixed w-full">
-              <TableHeader className="bg-muted/50">
+              <TableHeader className="bg-surface/70">
                 {table.getHeaderGroups().map((headerGroup) => (
                   <TableRow
                     key={headerGroup.id}
-                    className="hover:bg-transparent"
+                    className="hover:bg-transparent border-line"
                   >
                     {headerGroup.headers.map((header) => (
                       <TableHead
                         key={header.id}
                         style={{ width: header.getSize() }}
-                        className="h-11 px-6 text-xs font-medium text-muted-foreground uppercase tracking-wider"
+                        className="h-11 px-6 text-xs font-semibold text-subtle"
                       >
                         {header.isPlaceholder
                           ? null
@@ -339,7 +343,7 @@ export default function AdminTeamMembersPage() {
             </Table>
           </div>
         </Card>
-      </section>
+      </div>
 
       {isCreateModalOpen && (
         <CreateTeamMemberModal

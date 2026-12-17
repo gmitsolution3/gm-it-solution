@@ -136,14 +136,12 @@ export function RegisterForm({ callbackUrl }: { callbackUrl?: string }) {
 
   async function onSubmit(values: RegisterFormValues) {
     setServerError(null);
-    const targetRedirect = getSafeRedirectUrl(callbackUrl);
 
     const { error } = await authClient.signUp.email({
       name: values.name,
       email: values.email,
       password: values.password,
       phone: values.phone,
-      callbackURL: targetRedirect,
     });
 
     if (error) {
@@ -154,11 +152,28 @@ export function RegisterForm({ callbackUrl }: { callbackUrl?: string }) {
       return;
     }
 
-    notify.success("Account created! Please verify your email.");
-    const verifyUrl = callbackUrl
-      ? `/verify-email?email=${encodeURIComponent(values.email)}&callbackUrl=${encodeURIComponent(callbackUrl)}`
-      : `/verify-email?email=${encodeURIComponent(values.email)}`;
-    router.push(verifyUrl);
+    const loginRes = await authClient.signIn.email({
+      email: values.email,
+      password: values.password,
+    });
+
+    if (loginRes.error) {
+      notify.success("Account created. Please sign in to continue.");
+      router.push(
+        callbackUrl
+          ? `/login?callbackUrl=${encodeURIComponent(callbackUrl)}`
+          : "/login",
+      );
+      router.refresh();
+      return;
+    }
+
+    notify.success("Account created! Entering workspace...");
+    router.push(
+      callbackUrl
+        ? getSafeRedirectUrl(callbackUrl, "/dashboard")
+        : "/dashboard",
+    );
     router.refresh();
   }
 

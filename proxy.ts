@@ -1,23 +1,26 @@
 import { NextRequest, NextResponse } from "next/server";
-
-import { auth } from "@/lib/auth";
+import { getSessionCookie } from "better-auth/cookies";
 
 export async function proxy(request: NextRequest) {
-  const session = await auth.api.getSession({
-    headers: request.headers,
-  });
+  const { pathname } = request.nextUrl;
 
-  if (!session) {
+  const sessionCookie = getSessionCookie(request);
+
+  if (!sessionCookie) {
     const loginUrl = new URL("/login", request.url);
-    loginUrl.searchParams.set("callbackUrl", request.nextUrl.pathname);
+    if (pathname !== "/") {
+      loginUrl.searchParams.set("callbackUrl", pathname);
+    }
     return NextResponse.redirect(loginUrl);
   }
 
   const headers = new Headers(request.headers);
-  headers.set("x-current-path", request.nextUrl.pathname);
+  headers.set("x-current-path", pathname);
   return NextResponse.next({ headers });
 }
 
 export const config = {
-  matcher: ["/admin-dashboard/:path*"],
+  matcher: ["/dashboard/:path*"],
 };
+
+export default proxy;

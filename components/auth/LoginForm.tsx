@@ -3,15 +3,15 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
 import { AuthShell } from "@/components/auth/AuthShell";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { authClient } from "@/lib/auth-client";
+import { authClient, useSession } from "@/lib/auth-client";
 import { getSafeRedirectUrl } from "@/lib/redirects";
 import { notify } from "@/utils";
 
@@ -30,8 +30,33 @@ export function LoginForm({
   notice?: string;
 }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const { data: session } = useSession();
   const [serverError, setServerError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
+
+  useEffect(() => {
+    if (session?.user) {
+      router.push(
+        callbackUrl
+          ? getSafeRedirectUrl(callbackUrl, "/dashboard")
+          : "/dashboard",
+      );
+    }
+  }, [session, router, callbackUrl]);
+
+  useEffect(() => {
+    const errorParam = searchParams.get("error");
+    if (errorParam === "unauthorized") {
+      setServerError(
+        "You are not authorized to access that resource. Please contact an administrator.",
+      );
+    } else if (errorParam === "banned") {
+      setServerError("Your account has been suspended by an administrator.");
+    } else if (errorParam === "notfound") {
+      setServerError("Account not found. Please register first.");
+    }
+  }, [searchParams]);
 
   const {
     register,
@@ -77,8 +102,7 @@ export function LoginForm({
       }
 
       notify.success("Logged in successfully.");
-      const defaultDestination =
-        data?.user?.role === "admin" ? "/admin-dashboard" : "/";
+      const defaultDestination = "/dashboard";
       router.push(
         callbackUrl
           ? getSafeRedirectUrl(callbackUrl, defaultDestination)
