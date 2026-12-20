@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowUpRight, Globe } from "lucide-react";
+import { ArrowUpRight, Globe, Users } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import { memo, useState } from "react";
 
+import { ActionButton } from "@/components/ActionButton";
 import { Container } from "@/components/Container";
 import { ITeamMember } from "@/types";
 import { Linkedin } from "../ui/icons";
@@ -52,8 +53,24 @@ const AboutTeamMembersSectionComponent = ({ teamMembers }: Props) => {
           </p>
         </motion.div>
 
-        {/* Desktop: Interactive Expanding Studio Strip */}
-        <div className="hidden space-y-5 lg:block">
+        {!teamMembers || teamMembers.length === 0 ? (
+          <div className="mx-auto max-w-xl rounded-[28px] border border-line bg-surface-card px-6 py-16 text-center shadow-[0_12px_36px_-18px_rgba(11,25,44,0.12)]">
+            <div className="mx-auto mb-5 grid size-16 place-items-center rounded-2xl border border-brand/20 bg-brand/[0.08] text-brand">
+              <Users className="h-7 w-7" aria-hidden="true" />
+            </div>
+            <h3 className="m-0 mb-2 font-heading text-2xl font-bold text-heading">
+              Team Profiles Coming Soon
+            </h3>
+            <p className="mx-auto mb-7 max-w-md text-sm leading-relaxed text-body">
+              We&apos;re updating our leadership and engineering directory.
+              Reach out anytime if you&apos;d like to connect with our team.
+            </p>
+            <ActionButton href="/contact">Get in Touch</ActionButton>
+          </div>
+        ) : (
+          <>
+            {/* Desktop: Interactive Expanding Studio Strip */}
+            <div className="hidden space-y-5 lg:block">
           {rows.map((row, rowIdx) => (
             <div key={rowIdx} className="flex h-[460px] justify-center gap-4">
               {row.map((member, idxInRow) => {
@@ -273,7 +290,9 @@ const AboutTeamMembersSectionComponent = ({ teamMembers }: Props) => {
               </article>
             );
           })}
-        </div>
+            </div>
+          </>
+        )}
       </Container>
     </section>
   );

@@ -48,7 +48,7 @@ import {
   X,
 } from "lucide-react";
 import { usePost } from "@/hooks/swr/usePost";
-import Swal from "sweetalert2";
+import { notify } from "@/utils";
 
 // Form validation schema
 const formSchema = z.object({
@@ -189,28 +189,12 @@ export default function CreateJobModal({
         setIsModalOpen(false);
         form.reset();
         onSuccess?.();
-
-        await Swal.fire({
-          title: "Success!",
-          text: "Job posting created successfully",
-          icon: "success",
-          timer: 2000,
-          showConfirmButton: false,
-        });
+        notify.success("Job posting created successfully");
       } else {
-        await Swal.fire({
-          title: "Error",
-          text: response.message || "Failed to create job posting",
-          icon: "error",
-        });
+        notify.error(response.message || "Failed to create job posting");
       }
-    } catch (error) {
-      console.log(error);
-      await Swal.fire({
-        title: "Error",
-        text: "An unexpected error occurred",
-        icon: "error",
-      });
+    } catch (error: any) {
+      notify.error(error?.message || "An unexpected error occurred");
     }
   };
 

@@ -47,9 +47,8 @@ import {
   X,
 } from "lucide-react";
 import { usePatch } from "@/hooks/swr/usePatch";
-import Swal from "sweetalert2";
 import { IJobPosting } from "@/types";
-import { formatDate } from "@/utils";
+import { formatDate, notify } from "@/utils";
 
 // Form validation schema
 const formSchema = z.object({
@@ -228,28 +227,12 @@ export default function EditJobModal({
         setIsModalOpen(false);
         form.reset();
         onSuccess?.();
-
-        await Swal.fire({
-          title: "Success!",
-          text: "Job posting updated successfully",
-          icon: "success",
-          timer: 2000,
-          showConfirmButton: false,
-        });
+        notify.success("Job posting updated successfully");
       } else {
-        await Swal.fire({
-          title: "Error",
-          text: response.message || "Failed to update job posting",
-          icon: "error",
-        });
+        notify.error(response.message || "Failed to update job posting");
       }
-    } catch (error) {
-      console.log(error);
-      await Swal.fire({
-        title: "Error",
-        text: "An unexpected error occurred",
-        icon: "error",
-      });
+    } catch (error: any) {
+      notify.error(error?.message || "An unexpected error occurred");
     }
   };
 
