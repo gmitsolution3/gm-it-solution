@@ -279,7 +279,7 @@ export default function ViewJobApplicationModal({
           <div className="flex justify-end gap-3 pt-4">
             <Button
               variant="outline"
-              className="hover:text-white"
+              className="rounded-xl border-line cursor-pointer"
               onClick={() => setIsModalOpen(false)}
             >
               Close

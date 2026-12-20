@@ -16,7 +16,7 @@ interface FeaturedProjectsClientProps {
 const FeaturedProjectsClient = ({
   portfolios,
 }: FeaturedProjectsClientProps) => {
-  const visibleProjects = portfolios.slice(0, 3);
+  const visibleProjects = portfolios.filter((p) => p.featured).slice(0, 6);
 
   return (
     <section className="relative py-[clamp(72px,8vw,112px)]" id="case-studies">
@@ -74,14 +74,39 @@ const FeaturedProjectsClient = ({
         </motion.div>
 
         {!visibleProjects.length ? (
-          <div className="rounded-[24px] border border-line bg-surface-card py-12 px-6 text-center shadow-[0_2px_10px_-6px_rgba(15,23,42,0.06)]">
-            <FolderOpen className="mx-auto mb-3 h-10 w-10 text-brand" />
-            <h3 className="mb-2 font-heading text-xl font-bold text-heading">
-              No Featured Projects Yet
-            </h3>
-            <p className="text-body">
-              We&apos;re curating our latest work. Browse our portfolio soon.
-            </p>
+          <div className="relative overflow-hidden rounded-[28px] border border-line bg-surface-card px-6 py-14 text-center shadow-brand sm:px-12 sm:py-16">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] bg-[length:48px_48px] [mask-image:radial-gradient(ellipse_75%_70%_at_50%_40%,#000_25%,transparent_85%)]"
+            />
+            <div className="relative z-10 mx-auto max-w-lg">
+              <span className="mb-4 inline-flex items-center gap-2 text-[0.74rem] font-bold uppercase tracking-[0.14em] text-brand">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+                Featured Portfolio
+              </span>
+              <h3 className="m-0 mb-3 font-heading text-[clamp(1.65rem,3vw,2.25rem)] font-bold leading-[1.15] tracking-[-0.025em] text-heading">
+                Featured builds{" "}
+                <span className="font-serif font-semibold italic text-hl-text">
+                  coming soon
+                </span>
+              </h3>
+              <p className="mx-auto mb-7 max-w-md text-[0.96rem] leading-[1.65] text-body">
+                We&apos;re selecting our standout client launches for this
+                showcase. Browse our full portfolio or reach out to discuss your
+                next build.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <ActionButton
+                  href="/portfolio"
+                  icon={<ArrowRight className="h-4 w-4" />}
+                >
+                  Explore All Projects
+                </ActionButton>
+                <ActionButton href="/contact" variant="outline">
+                  Start Your Project
+                </ActionButton>
+              </div>
+            </div>
           </div>
         ) : (
           <div className="grid grid-cols-3 gap-4 max-[991.98px]:grid-cols-2 max-md:grid-cols-1">

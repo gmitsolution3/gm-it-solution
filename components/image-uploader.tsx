@@ -1,142 +1,252 @@
 "use client";
-import { useState } from "react";
-import Image from "next/image";
+
 import { UploadCloud, X } from "lucide-react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { deleteImage } from "@/utils";
+import { notify } from "@/utils";
+import { deleteImage } from "@/utils/deleteImage";
 
 interface ImageUploaderProps {
   value?: string;
   imagePublicId?: string;
-  onChange: (url: string, public_id: string) => void;
+  onChange: (url: string, public_id: string, file?: File) => void;
+  onFileSelect?: (file: File) => void;
 }
 
 export const ImageUploader = ({
   value,
   imagePublicId: imagePublicInitialId,
   onChange,
+  onFileSelect,
 }: ImageUploaderProps) => {
-  const [preview, setPreview] = useState<string | null>(
-    value || null,
-  );
+  const [preview, setPreview] = useState<string | null>(value || null);
   const [uploading, setUploading] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [progress, setProgress] = useState(0);
-
   const [imagePublicId, setImagePublicId] = useState(
     imagePublicInitialId || "",
   );
+
+  const inputRef = useRef<HTMLInputElement>(null);
+  const localPreviewRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    setPreview(value || null);
+    setImagePublicId(imagePublicInitialId || "");
+  }, [value, imagePublicInitialId]);
+
+  useEffect(() => {
+    return () => {
+      if (localPreviewRef.current) {
+        URL.revokeObjectURL(localPreviewRef.current);
+      }
+    };
+  }, []);
 
   const handleFileChange = async (
     e: React.ChangeEvent<HTMLInputElement>,
   ) => {
     const file = e.target.files?.[0];
-    if (!file) return;
-    const localPreview = URL.createObjectURL(file);
 
+    if (!file) return;
+
+    // Allow selecting the same file again.
+    e.target.value = "";
+
+    if (!file.type.startsWith("image/")) {
+      notify.error("Please select a valid image file.");
+      return;
+    }
+
+    onFileSelect?.(file);
+
+    const previousLocalPreview = localPreviewRef.current;
+    if (previousLocalPreview) {
+      URL.revokeObjectURL(previousLocalPreview);
+    }
+
+    const localPreview = URL.createObjectURL(file);
+    localPreviewRef.current = localPreview;
     setPreview(localPreview);
 
     const formData = new FormData();
     formData.append("file", file);
 
+    const previousPublicId = imagePublicId;
+    setUploading(true);
+    setProgress(0);
+
     try {
-      setUploading(true);
-      setProgress(0);
+      const data = await new Promise<{
+        url: string;
+        public_id: string;
+      }>((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "/api/upload");
 
-      const xhr = new XMLHttpRequest();
-      xhr.open("POST", "/api/upload");
-      xhr.upload.onprogress = (event) => {
-        if (event.lengthComputable) {
-          const percent = Math.round(
-            (event.loaded * 100) / event.total,
-          );
-          setProgress(percent);
-        }
-      };
+        xhr.upload.onprogress = (event) => {
+          if (event.lengthComputable) {
+            setProgress(Math.round((event.loaded * 100) / event.total));
+          }
+        };
 
-      xhr.onload = () => {
-        const data = JSON.parse(xhr.responseText);
+        xhr.onload = () => {
+          if (xhr.status < 200 || xhr.status >= 300) {
+            reject(new Error("Image upload failed."));
+            return;
+          }
 
-        const url = data.url;
-        const public_id = data.public_id;
+          try {
+            const result = JSON.parse(xhr.responseText);
 
-        onChange(url, public_id);
-        setImagePublicId(public_id);
-        setPreview(url);
-        setUploading(false);
-      };
+            if (!result.url || !result.public_id) {
+              reject(
+                new Error("Upload response is missing image information."),
+              );
+              return;
+            }
 
-      xhr.onerror = () => {
-        console.error("Upload failed");
-        setUploading(false);
-      };
+            resolve(result);
+          } catch {
+            reject(new Error("Invalid response from the upload endpoint."));
+          }
+        };
 
-      xhr.send(formData);
-    } catch (err) {
-      console.error(err);
+        xhr.onerror = () =>
+          reject(new Error("Network error during upload."));
+        xhr.onabort = () =>
+          reject(new Error("Image upload was cancelled."));
+        xhr.send(formData);
+      });
+
+      if (localPreviewRef.current) {
+        URL.revokeObjectURL(localPreviewRef.current);
+        localPreviewRef.current = null;
+      }
+
+      // If replacing an existing image, delete the old image from Cloudinary
+      if (previousPublicId && previousPublicId !== data.public_id) {
+        deleteImage(previousPublicId).catch((err) => {
+          console.error("Failed to delete old image on replace:", err);
+        });
+      }
+
+      setImagePublicId(data.public_id);
+      setPreview(data.url);
+      onChange(data.url, data.public_id, file);
+    } catch (error) {
+      if (localPreviewRef.current) {
+        URL.revokeObjectURL(localPreviewRef.current);
+        localPreviewRef.current = null;
+      }
+
+      setPreview(value || null);
+
+      const message =
+        error instanceof Error ? error.message : "Image upload failed.";
+
+      notify.error(message);
+    } finally {
       setUploading(false);
+      setProgress(0);
     }
   };
 
-  const removeImage = () => {
-    setPreview(null);
+  const removeImage = async () => {
+    if (uploading || deleting) return;
 
-    console.log(imagePublicId);
+    // No uploaded Cloudinary image to delete.
+    if (!imagePublicId) {
+      setPreview(null);
+      onChange("", "");
+      return;
+    }
 
-    deleteImage(imagePublicId);
-    setImagePublicId("");
-    onChange("", "");
+    setDeleting(true);
+
+    try {
+      await deleteImage(imagePublicId);
+
+      if (localPreviewRef.current) {
+        URL.revokeObjectURL(localPreviewRef.current);
+        localPreviewRef.current = null;
+      }
+
+      setPreview(null);
+      setImagePublicId("");
+      onChange("", "");
+      notify.success("Image removed successfully.");
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Failed to remove image.";
+
+      notify.error(message);
+    } finally {
+      setDeleting(false);
+    }
   };
 
   return (
-    <Card className="w-full p-4 border-dashed border-2 flex flex-col items-center justify-center gap-3">
-      {" "}
+    <Card className="flex w-full flex-col items-center justify-center gap-3 border-2 border-dashed p-4">
       {preview ? (
-        <div className="relative w-full h-60">
-          {" "}
+        <div className="relative h-60 w-full">
           <Image
             src={preview}
-            alt="preview"
+            alt="Image preview"
             fill
-            className="object-cover rounded-md"
-          />{" "}
+            unoptimized={preview.startsWith("blob:")}
+            className="rounded-md object-cover"
+          />
+
           <Button
+            type="button"
             size="icon"
             variant="destructive"
-            className="absolute top-2 right-2"
+            className="absolute right-2 top-2"
             onClick={removeImage}
+            disabled={uploading || deleting}
+            aria-label="Remove image"
           >
-            {" "}
-            <X size={16} />{" "}
-          </Button>{" "}
-          {uploading && (
-            <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center gap-2 rounded-md px-6">
-              {" "}
-              <Progress value={progress} className="w-full" />{" "}
-              <p className="text-xs text-white">
-                {" "}
-                {progress}% uploading{" "}
-              </p>{" "}
+            <X size={16} />
+          </Button>
+
+          {(uploading || deleting) && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-md bg-black/60 px-6">
+              {uploading ? (
+                <>
+                  <Progress value={progress} className="w-full" />
+                  <p className="text-xs text-white">
+                    {progress}% uploading
+                  </p>
+                </>
+              ) : (
+                <p className="text-xs text-white">Removing image...</p>
+              )}
             </div>
-          )}{" "}
+          )}
         </div>
       ) : (
-        <label className="flex flex-col items-center gap-2 cursor-pointer">
-          {" "}
-          <UploadCloud className="h-8 w-8 text-muted-foreground" />{" "}
+        <label className="flex cursor-pointer flex-col items-center gap-2">
+          <UploadCloud className="h-8 w-8 text-muted-foreground" />
+
           <span className="text-sm text-muted-foreground">
-            {" "}
-            Click to upload image{" "}
-          </span>{" "}
+            {uploading ? "Uploading image..." : "Click to upload image"}
+          </span>
+
           <input
+            ref={inputRef}
             type="file"
             accept="image/*"
             className="hidden"
             onChange={handleFileChange}
-          />{" "}
+            disabled={uploading || deleting}
+          />
         </label>
-      )}{" "}
+      )}
     </Card>
   );
 };

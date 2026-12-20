@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Calendar, Globe, ExternalLink } from "lucide-react";
+import { Calendar, Globe, ExternalLink, Star } from "lucide-react";
 import { formatDate } from "@/utils";
 import { IPortfolioItem } from "@/types";
 import Image from "next/image";
@@ -39,21 +39,30 @@ export default function ViewPortfolioModal({
         <div className="space-y-6">
           {/* Image */}
           {selectedPortfolio.image && (
-            <div className="rounded-lg overflow-hidden border bg-muted relative h-[300px]">
+            <div className="group/preview relative h-[320px] overflow-hidden rounded-xl border border-line bg-surface">
               <Image
                 src={selectedPortfolio.image}
                 alt={selectedPortfolio.title}
                 fill
-                className="object-cover"
+                className="object-cover object-top transition-[object-position] duration-[3500ms] ease-linear group-hover/preview:object-bottom"
               />
+              <span className="pointer-events-none absolute right-3 bottom-3 rounded-full border border-line bg-surface-card/90 px-2.5 py-1 text-[11px] font-medium text-heading opacity-90 shadow-xs backdrop-blur-sm transition-opacity duration-300 group-hover/preview:opacity-0">
+                Hover to scroll preview
+              </span>
             </div>
           )}
 
-          {/* Category Badge */}
-          <div className="flex items-center gap-2">
-            <Badge className="capitalize text-sm px-3 py-1 text-white">
+          {/* Category & Featured Badges */}
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge className="capitalize text-xs px-3 py-1 bg-brand text-white">
               {selectedPortfolio.category}
             </Badge>
+            {selectedPortfolio.featured && (
+              <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 text-xs px-3 py-1 gap-1">
+                <Star className="h-3 w-3 fill-current" />
+                Featured
+              </Badge>
+            )}
           </div>
 
           {/* Description */}
@@ -71,12 +80,12 @@ export default function ViewPortfolioModal({
             <h3 className="text-sm font-medium text-muted-foreground mb-2">
               Project URL
             </h3>
-            <div className="rounded-lg p-3 break-all">
+            <div className="rounded-xl border border-line bg-surface p-3 break-all">
               <a
                 href={selectedPortfolio.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center text-blue-600 hover:underline group"
+                className="flex items-center text-hl-text hover:underline group"
               >
                 <Globe className="h-4 w-4 mr-2 flex-shrink-0" />
                 <span className="break-all">
@@ -117,7 +126,7 @@ export default function ViewPortfolioModal({
           <div className="flex justify-end gap-3 pt-4 py-2">
             <Button
               variant="outline"
-              className="hover:text-white"
+              className="rounded-xl border-line cursor-pointer"
               onClick={() => setIsModalOpen(false)}
             >
               Close

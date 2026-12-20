@@ -1,9 +1,33 @@
 import { IPortfolioItem } from "@/types";
 import { API_BASE_URL } from ".";
 
-export async function getPortfolios(): Promise<IPortfolioItem[]> {
+interface GetPortfoliosOptions {
+  featured?: boolean;
+  limit?: number;
+  page?: number;
+}
+
+export async function getPortfolios(
+  options?: GetPortfoliosOptions,
+): Promise<IPortfolioItem[]> {
   try {
-    const res = await fetch(`${API_BASE_URL}/portfolios`, {
+    const params = new URLSearchParams();
+    if (options?.featured !== undefined) {
+      params.set("featured", String(options.featured));
+    }
+    if (options?.limit !== undefined) {
+      params.set("limit", String(options.limit));
+    }
+    if (options?.page !== undefined) {
+      params.set("page", String(options.page));
+    }
+
+    const qs = params.toString();
+    const url = qs
+      ? `${API_BASE_URL}/portfolios?${qs}`
+      : `${API_BASE_URL}/portfolios`;
+
+    const res = await fetch(url, {
       next: { revalidate: 60 },
     });
 

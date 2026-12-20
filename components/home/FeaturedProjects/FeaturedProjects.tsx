@@ -4,7 +4,7 @@ import FeaturedProjectsLoader from "./FeaturedProjectsLoader";
 import FeaturedProjectsWrapper from "./FeaturedProjectsWrapper";
 
 export default function FeaturedProjects() {
-  const portfoliosPromise = getPortfolios();
+  const portfoliosPromise = getPortfolios({ featured: true, limit: 6 });
 
   return (
     <Suspense fallback={<FeaturedProjectsLoader />}>

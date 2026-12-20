@@ -417,7 +417,7 @@ export default function EditLeadershipMessageModal({
                 variant="outline"
                 onClick={handleClose}
                 disabled={isLoading}
-                className="hover:text-white"
+                className="rounded-xl border-line cursor-pointer"
               >
                 Cancel
               </Button>

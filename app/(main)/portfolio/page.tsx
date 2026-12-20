@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, X } from "lucide-react";
+import { ExternalLink, Star, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { memo, useEffect, useMemo, useState } from "react";
@@ -10,12 +10,24 @@ import { Container } from "@/components/Container";
 import PortfolioCard from "@/components/portfolio/PortfolioCard";
 import PortfolioEmpty from "@/components/portfolio/PortfolioEmpty";
 import PortfolioLoading from "@/components/portfolio/PortfolioLoading";
+import { Pagination } from "@/components/ui/pagination";
 import { useFetch } from "@/hooks/swr/useFetch";
 import { IPortfolioItem } from "@/types/portfolio.type";
 
 const PortfolioPage = () => {
-  const { data, isLoading } = useFetch("/portfolios");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(9);
+
+  const queryParams = useMemo(() => {
+    const params: Record<string, string | number> = { page, limit };
+    if (selectedCategory !== "All") {
+      params.category = selectedCategory;
+    }
+    return params;
+  }, [page, limit, selectedCategory]);
+
+  const { data, isLoading } = useFetch("/portfolios", { params: queryParams });
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<IPortfolioItem | null>(
     null,
@@ -45,7 +57,18 @@ const PortfolioPage = () => {
     [data],
   );
 
+  const meta = data?.meta || {
+    page,
+    limit,
+    total: portfolioList.length,
+    totalPages: 1,
+  };
+
   const categories = useMemo(() => {
+    const apiCategories = data?.meta?.categories;
+    if (Array.isArray(apiCategories) && apiCategories.length > 0) {
+      return ["All", ...apiCategories];
+    }
     const unique = Array.from(
       new Set(
         portfolioList
@@ -54,14 +77,9 @@ const PortfolioPage = () => {
       ),
     );
     return ["All", ...unique];
-  }, [portfolioList]);
+  }, [data?.meta?.categories, portfolioList]);
 
-  const filteredPortfolios = useMemo(() => {
-    if (selectedCategory === "All") return portfolioList;
-    return portfolioList.filter(
-      (item) => item.category?.trim() === selectedCategory,
-    );
-  }, [portfolioList, selectedCategory]);
+  const filteredPortfolios = portfolioList;
 
   return (
     <>
@@ -104,7 +122,10 @@ const PortfolioPage = () => {
                     <button
                       key={category}
                       type="button"
-                      onClick={() => setSelectedCategory(category)}
+                      onClick={() => {
+                        setSelectedCategory(category);
+                        setPage(1);
+                      }}
                       className={`relative cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-200 sm:px-4 ${
                         isActive
                           ? "text-white"
@@ -147,12 +168,16 @@ const PortfolioPage = () => {
                   <strong className="text-heading">
                     {filteredPortfolios.length}
                   </strong>{" "}
-                  {filteredPortfolios.length === 1 ? "project" : "projects"}
+                  of <strong className="text-heading">{meta.total}</strong>{" "}
+                  {meta.total === 1 ? "project" : "projects"}
                 </span>
                 {selectedCategory !== "All" && (
                   <button
                     type="button"
-                    onClick={() => setSelectedCategory("All")}
+                    onClick={() => {
+                      setSelectedCategory("All");
+                      setPage(1);
+                    }}
                     className="cursor-pointer font-semibold text-brand hover:underline"
                   >
                     Reset filter
@@ -184,6 +209,26 @@ const PortfolioPage = () => {
                   ))}
                 </AnimatePresence>
               </motion.div>
+
+              <div className="mt-10">
+                <Pagination
+                  page={meta.page}
+                  totalPages={meta.totalPages}
+                  total={meta.total}
+                  limit={limit}
+                  pageSizeOptions={[6, 9, 12, 18]}
+                  onPageChange={(newPage) => {
+                    setPage(newPage);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                  onLimitChange={(newLimit) => {
+                    setLimit(newLimit);
+                    setPage(1);
+                  }}
+                  isLoading={isLoading}
+                  itemLabel="projects"
+                />
+              </div>
             </>
           )}
         </Container>
@@ -235,10 +280,20 @@ const PortfolioPage = () => {
                   Hover preview to scroll page
                 </span>
 
-                {selectedProject.category && (
-                  <span className="absolute top-3 left-3 inline-flex max-w-[calc(100%-64px)] items-center truncate rounded-full border border-brand/20 bg-surface-card/95 px-3 py-1 text-[11px] font-semibold text-hl-text shadow-md backdrop-blur-sm sm:top-4 sm:left-4 sm:px-3.5 sm:text-xs">
-                    {selectedProject.category}
-                  </span>
+                {(selectedProject.category || selectedProject.featured) && (
+                  <div className="absolute top-3 left-3 flex flex-wrap items-center gap-2 max-w-[calc(100%-64px)] sm:top-4 sm:left-4">
+                    {selectedProject.category && (
+                      <span className="inline-flex items-center truncate rounded-full border border-brand/20 bg-surface-card/95 px-3 py-1 text-[11px] font-semibold text-hl-text shadow-md backdrop-blur-sm sm:px-3.5 sm:text-xs">
+                        {selectedProject.category}
+                      </span>
+                    )}
+                    {selectedProject.featured && (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-surface-card/95 px-3 py-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400 shadow-md backdrop-blur-sm sm:text-xs">
+                        <Star className="h-3 w-3 fill-current" />
+                        Featured
+                      </span>
+                    )}
+                  </div>
                 )}
 
                 <button

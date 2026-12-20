@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Eye } from "lucide-react";
+import { ArrowRight, Eye, Star } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 
@@ -85,6 +85,13 @@ export default function PortfolioCard({
           {project.category && (
             <span className="absolute top-3 left-3 inline-flex max-w-[calc(100%-24px)] items-center truncate rounded-full border border-brand/20 bg-surface-card/95 px-3 py-1 text-[0.72rem] font-semibold text-hl-text shadow-[0_6px_18px_rgba(12,24,42,0.14)] backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-0.5 sm:top-4 sm:left-4 sm:px-3.5 sm:text-[0.75rem]">
               {project.category}
+            </span>
+          )}
+
+          {project.featured && (
+            <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-surface-card/95 px-2.5 py-1 text-[0.7rem] font-semibold text-amber-600 dark:text-amber-400 shadow-[0_6px_18px_rgba(12,24,42,0.14)] backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-0.5 sm:top-4 sm:right-4">
+              <Star className="h-3 w-3 fill-current" />
+              Featured
             </span>
           )}
 

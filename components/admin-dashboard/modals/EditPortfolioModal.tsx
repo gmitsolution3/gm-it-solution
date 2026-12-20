@@ -32,9 +32,9 @@ import {
 import { Loader2, Globe } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { usePatch } from "@/hooks/swr/usePatch";
-import Swal from "sweetalert2";
 import { IPortfolioItem } from "@/types";
 import { ImageUploader } from "@/components/image-uploader";
+import { notify } from "@/utils";
 import Image from "next/image";
 
 const formSchema = z.object({
@@ -121,38 +121,21 @@ export default function EditPortfolioModal({
 
   const onSubmit = async (data: FormValues) => {
     try {
-      const { imagePublicId, ...submitData } = data;
       const response = await updateData({
         id: portfolioData._id,
-        data: submitData,
+        data,
       });
 
       if (response.success) {
         setIsModalOpen(false);
         form.reset();
         onSuccess?.();
-
-        await Swal.fire({
-          title: "Success!",
-          text: "Portfolio item updated successfully",
-          icon: "success",
-          timer: 2000,
-          showConfirmButton: false,
-        });
+        notify.success("Portfolio item updated successfully.");
       } else {
-        await Swal.fire({
-          title: "Error",
-          text: response.message || "Failed to update portfolio item",
-          icon: "error",
-        });
+        notify.error(response.message || "Failed to update portfolio item.");
       }
-    } catch (error) {
-      console.log(error);
-      await Swal.fire({
-        title: "Error",
-        text: "An unexpected error occurred",
-        icon: "error",
-      });
+    } catch {
+      notify.error("An unexpected error occurred.");
     }
   };
 
@@ -373,14 +356,14 @@ export default function EditPortfolioModal({
               variant="outline"
               onClick={handleClose}
               disabled={isLoading}
-              className="hover:text-white"
+              className="rounded-xl border-line cursor-pointer"
             >
               Cancel
             </Button>
             <Button
               type="submit"
               disabled={isLoading}
-              className="text-white"
+              className="rounded-xl bg-brand hover:bg-brand-soft text-white cursor-pointer"
             >
               {isLoading && (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />

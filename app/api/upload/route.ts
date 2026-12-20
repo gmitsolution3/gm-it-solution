@@ -1,7 +1,22 @@
-import { NextResponse } from "next/server";
 import cloudinary from "@/lib/cloudinary";
+import { NextResponse } from "next/server";
+
+export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
+  const { getRequestSession } = await import("@/lib/auth-guards");
+  const session = await getRequestSession(req);
+  if (!session) {
+    return NextResponse.json(
+      { error: "Authentication required." },
+      { status: 401 },
+    );
+  }
+  const role = (session.user.role ?? "user").toLowerCase();
+  if (role !== "admin" && role !== "moderator") {
+    return NextResponse.json({ error: "Forbidden." }, { status: 403 });
+  }
+
   try {
     const formData = await req.formData();
     const file = formData.get("file") as File;
@@ -19,7 +34,10 @@ export async function POST(req: Request) {
     const uploadResult = await new Promise((resolve, reject) => {
       cloudinary.uploader
         .upload_stream(
-          { folder: process.env.CLOUDINARY_FOLDER_NAME },
+          {
+            folder: process.env.CLOUDINARY_FOLDER_NAME,
+            resource_type: "auto",
+          },
           (error, result) => {
             if (error) reject(error);
             else resolve(result);
@@ -29,7 +47,7 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json(uploadResult);
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: "Upload failed" },
       { status: 500 },

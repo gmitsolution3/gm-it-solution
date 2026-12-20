@@ -5,6 +5,7 @@ export interface IPortfolioItem {
   description: string;
   image: string;
   url: string;
+  featured?: boolean;
   createdAt: string;
   updatedAt: string;
   imagePublicId: string;
