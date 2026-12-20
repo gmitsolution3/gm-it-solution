@@ -1,10 +1,10 @@
-// components/admin-dashboard/modals/CreateBlogModal.tsx
+// components/admin-dashboard/modals/EditBlogModal.tsx
 "use client";
 
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -36,15 +36,17 @@ import {
   Loader2,
   User,
   Clock,
+  Calendar,
   Star,
   Upload,
 } from "lucide-react";
-import { usePost } from "@/hooks/swr/usePost";
-import Swal from "sweetalert2";
 import { ImageUploader } from "@/components/image-uploader";
+import { IBlog } from "@/types";
+import { formatDate, notify } from "@/utils";
 import Image from "next/image";
+import { usePatch } from "@/hooks/swr/usePatch";
 
-// Form validation schema - removed date field
+// Form validation schema
 const formSchema = z.object({
   title: z
     .string()
@@ -59,6 +61,7 @@ const formSchema = z.object({
     .string()
     .min(2, "Author name must be at least 2 characters")
     .max(100, "Author name must not exceed 100 characters"),
+  date: z.string().min(1, "Publication date is required"),
   readTime: z
     .string()
     .min(2, "Read time must be at least 2 characters")
@@ -91,18 +94,20 @@ const categories = [
   "Other",
 ];
 
-interface CreateBlogModalProps {
+interface EditBlogModalProps {
   isModalOpen: boolean;
   setIsModalOpen: (open: boolean) => void;
+  blogData: IBlog;
   onSuccess?: () => void;
 }
 
-export default function CreateBlogModal({
+export default function EditBlogModal({
   isModalOpen,
   setIsModalOpen,
+  blogData,
   onSuccess,
-}: CreateBlogModalProps) {
-  const { mutate: postData, isLoading } = usePost("/blogs", {
+}: EditBlogModalProps) {
+  const { mutate: updateData, isLoading } = usePatch(`/blogs`, {
     revalidateKey: "/blogs",
   });
 
@@ -113,6 +118,7 @@ export default function CreateBlogModal({
       excerpt: "",
       category: "",
       author: "",
+      date: "",
       readTime: "",
       image: "",
       featured: false,
@@ -129,44 +135,46 @@ export default function CreateBlogModal({
   const readTime = form.watch("readTime");
   const category = form.watch("category");
 
+  // Reset form when blogData changes or modal opens
+  useEffect(() => {
+    if (blogData && isModalOpen) {
+      // Format date to YYYY-MM-DD for date input
+      const formattedDate = blogData.date ? new Date(blogData.date).toISOString().split("T")[0] : "";
+      
+      form.reset({
+        title: blogData.title || "",
+        excerpt: blogData.excerpt || "",
+        category: blogData.category || "",
+        author: blogData.author || "",
+        date: formattedDate,
+        readTime: blogData.readTime || "",
+        image: blogData.image || "",
+        featured: blogData.featured || false,
+        content: blogData.content || "",
+        imagePublicId: blogData.imagePublicId || "",
+      });
+    }
+  }, [blogData, isModalOpen, form]);
+
   const onSubmit = async (data: FormValues) => {
     try {
-      const { imagePublicId, ...submitData } = data;
-      // Add current date to the data
-      const currentDate = new Date().toISOString();
-      const payload = {
-        ...submitData,
-        date: currentDate,
-      };
-      
-      const response = await postData(payload);
+      const response = await updateData({
+        id: blogData._id,
+        data,
+      });
 
       if (response.success) {
         setIsModalOpen(false);
         form.reset();
         onSuccess?.();
-
-        await Swal.fire({
-          title: "Success!",
-          text: "Blog post created successfully",
-          icon: "success",
-          timer: 2000,
-          showConfirmButton: false,
-        });
+        notify.success("Blog post updated successfully");
       } else {
-        await Swal.fire({
-          title: "Error",
-          text: response.message || "Failed to create blog post",
-          icon: "error",
-        });
+        notify.error(response.message || "Failed to update blog post");
       }
-    } catch (error) {
-      console.log(error);
-      await Swal.fire({
-        title: "Error",
-        text: "An unexpected error occurred",
-        icon: "error",
-      });
+    } catch (error: any) {
+      notify.error(
+        error?.message || "An unexpected error occurred",
+      );
     }
   };
 
@@ -185,10 +193,10 @@ export default function CreateBlogModal({
       <DialogContent className="!max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold">
-            Create New Blog Post
+            Edit Blog Post
           </DialogTitle>
           <DialogDescription>
-            Add a new blog post to your website. The publication date will be set to today.
+            Update the details of your blog post.
           </DialogDescription>
         </DialogHeader>
 
@@ -328,28 +336,53 @@ export default function CreateBlogModal({
             </FieldSet>
           </div>
 
-          {/* Read Time */}
-          <FieldSet>
-            <Field>
-              <FieldLabel>Read Time</FieldLabel>
-              <FieldContent>
-                <div className="flex">
-                  <div className="flex items-center px-3 border border-r-0 rounded-l-md bg-muted">
-                    <Clock className="h-4 w-4 text-muted-foreground" />
+          <div className="grid grid-cols-2 gap-6">
+            {/* Publication Date */}
+            <FieldSet>
+              <Field>
+                <FieldLabel>Publication Date</FieldLabel>
+                <FieldContent>
+                  <div className="flex">
+                    <div className="flex items-center px-3 border border-r-0 rounded-l-md bg-muted">
+                      <Calendar className="h-4 w-4 text-muted-foreground" />
+                    </div>
+                    <Input
+                      type="date"
+                      className="rounded-l-none"
+                      {...form.register("date")}
+                    />
                   </div>
-                  <Input
-                    className="rounded-l-none"
-                    placeholder="e.g., 5 min read"
-                    {...form.register("readTime")}
-                  />
-                </div>
-              </FieldContent>
-              <FieldDescription>
-                Estimated reading time
-              </FieldDescription>
-              <FieldError>{form.formState.errors.readTime?.message}</FieldError>
-            </Field>
-          </FieldSet>
+                </FieldContent>
+                <FieldDescription>
+                  When this post should be published
+                </FieldDescription>
+                <FieldError>{form.formState.errors.date?.message}</FieldError>
+              </Field>
+            </FieldSet>
+
+            {/* Read Time */}
+            <FieldSet>
+              <Field>
+                <FieldLabel>Read Time</FieldLabel>
+                <FieldContent>
+                  <div className="flex">
+                    <div className="flex items-center px-3 border border-r-0 rounded-l-md bg-muted">
+                      <Clock className="h-4 w-4 text-muted-foreground" />
+                    </div>
+                    <Input
+                      className="rounded-l-none"
+                      placeholder="e.g., 5 min read"
+                      {...form.register("readTime")}
+                    />
+                  </div>
+                </FieldContent>
+                <FieldDescription>
+                  Estimated reading time
+                </FieldDescription>
+                <FieldError>{form.formState.errors.readTime?.message}</FieldError>
+              </Field>
+            </FieldSet>
+          </div>
 
           {/* Featured Checkbox */}
           <FieldSet>
@@ -390,7 +423,7 @@ export default function CreateBlogModal({
                       src={imageUrl}
                       alt="Preview"
                       fill
-                      className="w-full h-full object-cover"
+                      className="object-cover"
                     />
                   </div>
                 )}
@@ -439,6 +472,41 @@ export default function CreateBlogModal({
             </div>
           )}
 
+          {/* Metadata - Show when editing */}
+          {blogData && (
+            <div className="rounded-lg border bg-muted/30 p-4 space-y-2">
+              <h4 className="text-sm font-medium flex items-center gap-2">
+                <Badge variant="outline" className="text-xs">
+                  Metadata
+                </Badge>
+              </h4>
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <div>
+                  <span className="text-muted-foreground">
+                    Created:
+                  </span>{" "}
+                  <span className="font-mono">
+                    {formatDate(blogData.createdAt)}
+                  </span>
+                </div>
+                <div>
+                  <span className="text-muted-foreground">
+                    Last updated:
+                  </span>{" "}
+                  <span className="font-mono">
+                    {formatDate(blogData.updatedAt)}
+                  </span>
+                </div>
+                <div className="col-span-2">
+                  <span className="text-muted-foreground">ID:</span>{" "}
+                  <span className="font-mono text-xs break-all">
+                    {blogData._id}
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Form Actions */}
           <div className="flex justify-end gap-3 pt-4 border-t">
             <Button
@@ -458,7 +526,7 @@ export default function CreateBlogModal({
               {isLoading && (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               )}
-              Create Blog Post
+              Update Blog Post
             </Button>
           </div>
         </form>

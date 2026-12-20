@@ -13,7 +13,6 @@ import {
   Calendar,
   User,
   Clock,
-  Star,
   ImageIcon,
   CalendarDays,
 } from "lucide-react";
@@ -36,14 +35,14 @@ export default function ViewBlogModal({
 
   return (
     <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-      <DialogContent className="!max-w-3xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="!max-w-3xl max-h-[90vh] overflow-y-auto overflow-x-hidden">
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold">
             Blog Post Details
           </DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-6">
+        <div className="space-y-6 min-w-0">
           {/* Featured Image */}
           {selectedBlog.image && (
             <div>
@@ -62,17 +61,11 @@ export default function ViewBlogModal({
             </div>
           )}
 
-          {/* Title and Featured Badge */}
-          <div className="flex items-start justify-between gap-4">
-            <h2 className="text-xl font-bold leading-tight">
+          {/* Title */}
+          <div>
+            <h2 className="text-xl font-bold leading-tight break-words [overflow-wrap:anywhere]">
               {selectedBlog.title}
             </h2>
-            {selectedBlog.featured && (
-              <Badge variant="default" className="gap-1 shrink-0">
-                <Star className="h-3 w-3" />
-                Featured
-              </Badge>
-            )}
           </div>
 
           {/* Meta Information */}
@@ -95,23 +88,23 @@ export default function ViewBlogModal({
           </div>
 
           {/* Excerpt */}
-          <div>
+          <div className="min-w-0">
             <h3 className="text-sm font-medium text-muted-foreground mb-2">
               Excerpt
             </h3>
-            <p className="text-base leading-relaxed italic text-muted-foreground">
+            <p className="text-base leading-relaxed italic text-muted-foreground break-words [overflow-wrap:anywhere]">
               {selectedBlog.excerpt}
             </p>
           </div>
 
-          {/* Full Content Placeholder */}
-          <div>
+          {/* Full Content */}
+          <div className="min-w-0">
             <h3 className="text-sm font-medium text-muted-foreground mb-2">
               Content
             </h3>
-            <div className="rounded-lg border bg-muted/30 p-4">
-              <div 
-                className="text-sm text-muted-foreground prose prose-sm max-w-none"
+            <div className="rounded-lg border bg-muted/30 p-4 overflow-hidden min-w-0">
+              <div
+                className="text-sm text-muted-foreground prose prose-sm max-w-none break-words [overflow-wrap:anywhere]"
                 dangerouslySetInnerHTML={{ __html: selectedBlog.content }}
               />
             </div>
