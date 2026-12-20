@@ -22,10 +22,10 @@ import { Linkedin } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { usePost } from "@/hooks/swr/usePost";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ImageIcon, Loader2, User } from "lucide-react";
+import { Globe, ImageIcon, Loader2, MessageCircle, User } from "lucide-react";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
-import Swal from "sweetalert2";
+import { notify } from "@/utils";
 import * as z from "zod";
 
 // Form validation schema - no email field
@@ -45,7 +45,18 @@ const formSchema = z.object({
   linkedin: z
     .string()
     .url("Please enter a valid LinkedIn URL")
-    .min(1, "LinkedIn URL is required"),
+    .or(z.literal(""))
+    .optional(),
+  facebook: z
+    .string()
+    .url("Please enter a valid Facebook URL")
+    .or(z.literal(""))
+    .optional(),
+  whatsapp: z
+    .string()
+    .trim()
+    .max(30, "WhatsApp number is too long")
+    .optional(),
   imagePublicId: z.string().optional(),
 });
 
@@ -73,6 +84,8 @@ export default function CreateTeamMemberModal({
       role: "",
       image: "",
       linkedin: "",
+      facebook: "",
+      whatsapp: "",
       imagePublicId: "",
     },
   });
@@ -83,36 +96,20 @@ export default function CreateTeamMemberModal({
 
   const onSubmit = async (data: FormValues) => {
     try {
-      const { imagePublicId, ...submitData } = data;
-      const response = await postData(submitData);
+      const response = await postData(data);
 
       if (response.success) {
         setIsModalOpen(false);
         form.reset();
         onSuccess?.();
-
-        await Swal.fire({
-          title: "Success!",
-          text: "Team member added successfully",
-          icon: "success",
-          timer: 2000,
-          showConfirmButton: false,
-        });
+        notify.success("Team member added successfully");
       } else {
-        await Swal.fire({
-          title: "Error",
-          text: response.message || "Failed to add team member",
-          icon: "error",
-        });
+        notify.error(response.message || "Failed to add team member");
       }
-    } catch (error) {
-      console.log(error);
-      setIsModalOpen(false);
-      await Swal.fire({
-        title: "Error",
-        text: "An unexpected error occurred",
-        icon: "error",
-      });
+    } catch (error: any) {
+      notify.error(
+        error?.message || "An unexpected error occurred",
+      );
     }
   };
 
@@ -221,7 +218,12 @@ export default function CreateTeamMemberModal({
           {/* LinkedIn URL */}
           <FieldSet>
             <Field>
-              <FieldLabel>LinkedIn Profile</FieldLabel>
+              <FieldLabel>
+                LinkedIn Profile{" "}
+                <span className="text-xs font-normal text-brand">
+                  (Recommended)
+                </span>
+              </FieldLabel>
               <FieldContent>
                 <div className="flex">
                   <div className="flex items-center px-3 border border-r-0 rounded-l-md bg-muted">
@@ -235,12 +237,56 @@ export default function CreateTeamMemberModal({
                 </div>
               </FieldContent>
               <FieldDescription>
-                Enter the team member's LinkedIn profile URL
+                Optional, but recommended — enter the team member&apos;s LinkedIn
+                profile URL
               </FieldDescription>
               <FieldError>
                 {form.formState.errors.linkedin?.message}
               </FieldError>
             </Field>
+          </FieldSet>
+
+          {/* Facebook & WhatsApp (Optional) */}
+          <FieldSet>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field>
+                <FieldLabel>Facebook Profile (Optional)</FieldLabel>
+                <FieldContent>
+                  <div className="flex">
+                    <div className="flex items-center px-3 border border-r-0 rounded-l-md bg-muted">
+                      <Globe className="h-4 w-4 text-muted-foreground" />
+                    </div>
+                    <Input
+                      className="rounded-l-none"
+                      placeholder="https://facebook.com/username"
+                      {...form.register("facebook")}
+                    />
+                  </div>
+                </FieldContent>
+                <FieldError>
+                  {form.formState.errors.facebook?.message}
+                </FieldError>
+              </Field>
+
+              <Field>
+                <FieldLabel>WhatsApp Number (Optional)</FieldLabel>
+                <FieldContent>
+                  <div className="flex">
+                    <div className="flex items-center px-3 border border-r-0 rounded-l-md bg-muted">
+                      <MessageCircle className="h-4 w-4 text-muted-foreground" />
+                    </div>
+                    <Input
+                      className="rounded-l-none"
+                      placeholder="+8801XXXXXXXXX"
+                      {...form.register("whatsapp")}
+                    />
+                  </div>
+                </FieldContent>
+                <FieldError>
+                  {form.formState.errors.whatsapp?.message}
+                </FieldError>
+              </Field>
+            </div>
           </FieldSet>
 
           {/* Live Preview Card */}
@@ -300,7 +346,7 @@ export default function CreateTeamMemberModal({
             <Button
               type="submit"
               disabled={isLoading}
-              className="text-white"
+              className="rounded-xl bg-brand hover:bg-brand-soft text-white cursor-pointer"
             >
               {isLoading && (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />

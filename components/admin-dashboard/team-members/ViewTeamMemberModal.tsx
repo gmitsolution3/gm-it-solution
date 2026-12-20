@@ -8,7 +8,8 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { User, Calendar } from "lucide-react";
+import { WhatsAppAction } from "@/components/ui/whatsapp-action";
+import { User, Calendar, Globe, MessageCircle } from "lucide-react";
 import { Linkedin } from "@/components/ui/icons";
 import { formatDate } from "@/utils";
 import { ITeamMember } from "@/types";
@@ -64,23 +65,59 @@ export default function ViewTeamMemberModal({
             </Badge>
           </div>
 
-          {/* LinkedIn Profile */}
-          {selectedMember.linkedin && (
-            <div className="space-y-2">
-              <h3 className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                <Linkedin />
-                LinkedIn Profile
-              </h3>
-              <a
-                href={selectedMember.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center text-blue-600 hover:underline group break-all"
-              >
-                <span className="truncate">
-                  {selectedMember.linkedin}
-                </span>
-              </a>
+          {/* Social & Contact */}
+          {(selectedMember.linkedin ||
+            selectedMember.facebook ||
+            selectedMember.whatsapp) && (
+            <div className="space-y-3">
+              {selectedMember.linkedin && (
+                <div className="space-y-1">
+                  <h3 className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+                    <Linkedin />
+                    LinkedIn Profile
+                  </h3>
+                  <a
+                    href={selectedMember.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center text-blue-600 hover:underline break-all"
+                  >
+                    <span className="truncate">{selectedMember.linkedin}</span>
+                  </a>
+                </div>
+              )}
+
+              {selectedMember.facebook && (
+                <div className="space-y-1">
+                  <h3 className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+                    <Globe className="h-4 w-4" />
+                    Facebook Profile
+                  </h3>
+                  <a
+                    href={selectedMember.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center text-blue-600 hover:underline break-all"
+                  >
+                    <span className="truncate">{selectedMember.facebook}</span>
+                  </a>
+                </div>
+              )}
+
+              {selectedMember.whatsapp && (
+                <div className="space-y-1">
+                  <h3 className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+                    <MessageCircle className="h-4 w-4" />
+                    WhatsApp Number
+                  </h3>
+                  <WhatsAppAction
+                    number={selectedMember.whatsapp}
+                    label={selectedMember.whatsapp}
+                    align="start"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
+                  />
+                </div>
+              )}
             </div>
           )}
 

@@ -7,12 +7,37 @@ import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 
 import { Container } from "@/components/Container";
 
-import {
-  Facebook,
-  Instagram,
-  Linkedin,
-  Twitter,
-} from "@/components/ui/icons";
+function LinkedinGlyph({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+    </svg>
+  );
+}
+
+function XGlyph({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+function FacebookGlyph({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M13.5 21v-7.5h2.5l.5-3h-3V8.75c0-.87.29-1.5 1.54-1.5H16.6V4.6c-.27-.04-1.2-.1-2.28-.1-2.26 0-3.82 1.38-3.82 3.9v2.1H8v3h2.5V21h3Z" />
+    </svg>
+  );
+}
+
+function InstagramGlyph({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z" />
+    </svg>
+  );
+}
 
 const quickLinks = [
   { name: "Home", path: "/" },
@@ -38,22 +63,22 @@ const resourceLinks = [
 
 const socialLinks = [
   {
-    icon: Linkedin,
+    icon: LinkedinGlyph,
     href: "https://www.linkedin.com/company/gmitsolution",
     label: "LinkedIn",
   },
   {
-    icon: Twitter,
+    icon: XGlyph,
     href: "https://x.com",
-    label: "Twitter",
+    label: "X",
   },
   {
-    icon: Facebook,
+    icon: FacebookGlyph,
     href: "https://www.facebook.com/gmitsolution.net",
     label: "Facebook",
   },
   {
-    icon: Instagram,
+    icon: InstagramGlyph,
     href: "https://www.instagram.com/gmitsolution",
     label: "Instagram",
   },
@@ -95,11 +120,11 @@ const FooterComponent = () => {
                 className="h-9 w-auto"
               />
             </Link>
-            <p className="mt-[22px] mb-7 max-w-[340px]">
+            <p className="mt-[22px] mb-6 max-w-[340px]">
               We design and engineer web platforms, mobile apps, and automation
               systems for growing businesses worldwide.
             </p>
-            <div className="flex gap-2.5">
+            <div className="flex flex-wrap gap-2 max-w-[320px]">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
@@ -107,15 +132,10 @@ const FooterComponent = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="group relative grid size-10 place-items-center overflow-hidden rounded-full border border-[color-mix(in_srgb,var(--primary)_20%,transparent)] bg-[color-mix(in_srgb,var(--primary)_8%,var(--card))] text-brand shadow-xs transition-all duration-300 ease-brand hover:-translate-y-1 hover:border-brand hover:text-white hover:shadow-[0_10px_22px_-8px_rgba(8,111,179,0.55)] [&_svg]:size-[18px]"
+                  className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface-card/80 px-3.5 py-1.5 text-xs font-medium text-body transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:bg-brand/10 hover:text-brand"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 translate-y-full rounded-full bg-[image:var(--grad)] transition-transform duration-300 ease-brand group-hover:translate-y-0"
-                  />
-                  <span className="relative z-10 grid place-items-center transition-transform duration-300 ease-brand group-hover:scale-110">
-                    <social.icon />
-                  </span>
+                  <social.icon className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                  <span>{social.label}</span>
                 </a>
               ))}
             </div>

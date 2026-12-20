@@ -3,8 +3,10 @@ export interface ITeamMember {
   name: string;
   role: string;
   image: string;
-  linkedin: string;
+  linkedin?: string;
+  facebook?: string;
+  whatsapp?: string;
   createdAt?: string;
   updatedAt?: string;
-  imagePublicId: string;
+  imagePublicId?: string;
 }

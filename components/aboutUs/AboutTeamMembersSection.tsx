@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Globe } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import { memo, useState } from "react";
@@ -8,6 +8,7 @@ import { memo, useState } from "react";
 import { Container } from "@/components/Container";
 import { ITeamMember } from "@/types";
 import { Linkedin } from "../ui/icons";
+import { WhatsAppAction } from "../ui/whatsapp-action";
 
 interface Props {
   teamMembers: ITeamMember[];
@@ -160,16 +161,40 @@ const AboutTeamMembersSectionComponent = ({ teamMembers }: Props) => {
                         </h3>
                       </div>
 
-                      {member.linkedin && (
-                        <a
-                          href={member.linkedin}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-surface-card px-4 py-2 text-xs font-semibold text-heading shadow-md transition-colors duration-200 hover:bg-brand hover:text-white"
-                        >
-                          <span>LinkedIn</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </a>
+                      {(member.linkedin ||
+                        member.facebook ||
+                        member.whatsapp) && (
+                        <div className="flex shrink-0 items-center gap-2">
+                          {member.facebook && (
+                            <a
+                              href={member.facebook}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${member.name}'s Facebook profile`}
+                              className="grid size-9 place-items-center rounded-full bg-surface-card text-heading shadow-md transition-colors duration-200 hover:bg-brand hover:text-white"
+                            >
+                              <Globe className="h-4 w-4" />
+                            </a>
+                          )}
+                          {member.whatsapp && (
+                            <WhatsAppAction
+                              number={member.whatsapp}
+                              iconOnly
+                              className="grid size-9 place-items-center rounded-full bg-surface-card text-emerald-600 dark:text-emerald-400 shadow-md transition-colors duration-200 hover:bg-emerald-600 hover:text-white cursor-pointer"
+                            />
+                          )}
+                          {member.linkedin && (
+                            <a
+                              href={member.linkedin}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-surface-card px-4 py-2 text-xs font-semibold text-heading shadow-md transition-colors duration-200 hover:bg-brand hover:text-white"
+                            >
+                              <span>LinkedIn</span>
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </a>
+                          )}
+                        </div>
                       )}
                     </div>
                   </article>
@@ -211,16 +236,38 @@ const AboutTeamMembersSectionComponent = ({ teamMembers }: Props) => {
                       {member.role}
                     </p>
                   </div>
-                  {member.linkedin && (
-                    <a
-                      href={member.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface text-heading hover:border-brand hover:bg-brand hover:text-white"
-                      aria-label={`${member.name}'s LinkedIn profile`}
-                    >
-                      <Linkedin />
-                    </a>
+                  {(member.linkedin || member.facebook || member.whatsapp) && (
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      {member.facebook && (
+                        <a
+                          href={member.facebook}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface text-heading hover:border-brand hover:bg-brand hover:text-white"
+                          aria-label={`${member.name}'s Facebook profile`}
+                        >
+                          <Globe className="h-4 w-4" />
+                        </a>
+                      )}
+                      {member.whatsapp && (
+                        <WhatsAppAction
+                          number={member.whatsapp}
+                          iconOnly
+                          className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface text-emerald-600 dark:text-emerald-400 hover:border-emerald-600 hover:bg-emerald-600 hover:text-white cursor-pointer"
+                        />
+                      )}
+                      {member.linkedin && (
+                        <a
+                          href={member.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-surface text-heading hover:border-brand hover:bg-brand hover:text-white"
+                          aria-label={`${member.name}'s LinkedIn profile`}
+                        >
+                          <Linkedin />
+                        </a>
+                      )}
+                    </div>
                   )}
                 </div>
               </article>
