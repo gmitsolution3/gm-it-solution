@@ -1,6 +1,7 @@
+// components/admin-dashboard/modals/CreateLeadershipMessageModal.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -28,22 +29,13 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs";
-import {
-  Loader2,
-  Quote,
-  Video,
-  User,
-  Upload,
-  Calendar,
-} from "lucide-react";
-import { usePatch } from "@/hooks/swr/usePatch";
-import Swal from "sweetalert2";
+import { Loader2, Quote, Video, User, Upload } from "lucide-react";
+import { usePost } from "@/hooks/swr/usePost";
+import { notify } from "@/utils";
 import { ImageUploader } from "@/components/image-uploader";
-import { ILeadershipMessage } from "@/types";
-import { formatDate } from "@/utils";
 import Image from "next/image";
 
-// Form validation schema - quote is optional
+// Form validation schema - quote is now optional
 const formSchema = z.object({
   role: z.string().min(1, "Role is required"),
   quote: z
@@ -68,31 +60,29 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-interface EditLeadershipMessageModalProps {
+interface CreateLeadershipMessageModalProps {
   isModalOpen: boolean;
   setIsModalOpen: (open: boolean) => void;
-  messageData: ILeadershipMessage;
   onSuccess?: () => void;
 }
 
-export default function EditLeadershipMessageModal({
+export default function CreateLeadershipMessageModal({
   isModalOpen,
   setIsModalOpen,
-  messageData,
   onSuccess,
-}: EditLeadershipMessageModalProps) {
-  const { mutate: updateData, isLoading } = usePatch(`/leadership-message`, {
+}: CreateLeadershipMessageModalProps) {
+  const { mutate: postData, isLoading } = usePost("/leadership-message", {
     revalidateKey: "/leadership-message",
   });
 
   const [activeTab, setActiveTab] = useState<"chairman" | "ceo">(
-    messageData.role === "chairman" ? "chairman" : "ceo",
+    "chairman",
   );
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      role: "",
+      role: "chairman",
       quote: "",
       image: "",
       message: "",
@@ -106,23 +96,6 @@ export default function EditLeadershipMessageModal({
   const message = form.watch("message");
   const videoUrl = form.watch("videoUrl");
 
-  // Reset form when messageData changes or modal opens
-  useEffect(() => {
-    if (messageData && isModalOpen) {
-      form.reset({
-        role: messageData.role || "",
-        quote: messageData.quote || "",
-        image: messageData.image || "",
-        message: messageData.message || "",
-        videoUrl: messageData.videoUrl || "",
-        imagePublicId: messageData.imagePublicId || "",
-      });
-      setActiveTab(
-        messageData.role === "chairman" ? "chairman" : "ceo",
-      );
-    }
-  }, [messageData, isModalOpen, form]);
-
   // Handle tab change
   const handleTabChange = (value: string) => {
     const newRole = value as "chairman" | "ceo";
@@ -132,44 +105,47 @@ export default function EditLeadershipMessageModal({
 
   const onSubmit = async (data: FormValues) => {
     try {
-      const { imagePublicId, ...submitData } = data;
-      const response = await updateData({
-        id: messageData._id,
-        data: submitData,
-      });
+      const response = await postData(data);
 
       if (response.success) {
         setIsModalOpen(false);
-        form.reset();
+        form.reset({
+          role: "chairman",
+          quote: "",
+          image: "",
+          message: "",
+          videoUrl: "",
+          imagePublicId: "",
+        });
+        setActiveTab("chairman");
         onSuccess?.();
-
-        await Swal.fire({
-          title: "Success!",
-          text: `${data.role === "chairman" ? "Chairman" : "CEO"} message updated successfully`,
-          icon: "success",
-          timer: 2000,
-          showConfirmButton: false,
-        });
+        notify.success(
+          `${data.role === "chairman" ? "Chairman" : "CEO"} message created successfully`,
+        );
       } else {
-        await Swal.fire({
-          title: "Error",
-          text:
-            response.message || "Failed to update leadership message",
-          icon: "error",
-        });
+        notify.error(
+          response.message || "Failed to create leadership message",
+        );
       }
-    } catch (error) {
-      console.log(error);
-      await Swal.fire({
-        title: "Error",
-        text: "An unexpected error occurred",
-        icon: "error",
-      });
+    } catch (error: any) {
+      notify.error(
+        error?.status === 409
+          ? "Leadership message for this role already exists"
+          : error?.message || "An unexpected error occurred",
+      );
     }
   };
 
   const handleClose = () => {
-    form.reset();
+    form.reset({
+      role: "chairman",
+      quote: "",
+      image: "",
+      message: "",
+      videoUrl: "",
+      imagePublicId: "",
+    });
+    setActiveTab("chairman");
     setIsModalOpen(false);
   };
 
@@ -183,11 +159,10 @@ export default function EditLeadershipMessageModal({
       <DialogContent className="!max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold">
-            Edit Leadership Message
+            Add Leadership Message
           </DialogTitle>
           <DialogDescription>
-            Update the leadership message for{" "}
-            {activeTab === "chairman" ? "Chairman" : "CEO"}.
+            Create a new leadership message for Chairman or CEO.
           </DialogDescription>
         </DialogHeader>
 
@@ -197,12 +172,12 @@ export default function EditLeadershipMessageModal({
             onValueChange={handleTabChange}
             className="w-full"
           >
-            <TabsList className="flex flex-row w-full mb-6">
-              <TabsTrigger value="chairman" className="flex-1 text-base">
+            <TabsList className="grid w-full grid-cols-2 mb-6">
+              <TabsTrigger value="chairman" className="text-base">
                 <User className="h-4 w-4 mr-2" />
                 Chairman
               </TabsTrigger>
-              <TabsTrigger value="ceo" className="flex-1 text-base">
+              <TabsTrigger value="ceo" className="text-base">
                 <User className="h-4 w-4 mr-2" />
                 CEO
               </TabsTrigger>
@@ -375,41 +350,6 @@ export default function EditLeadershipMessageModal({
               </div>
             )}
 
-            {/* Metadata - Show when editing */}
-            {messageData && (
-              <div className="rounded-lg border bg-muted/30 p-4 space-y-2">
-                <h4 className="text-sm font-medium flex items-center gap-2">
-                  <Badge variant="outline" className="text-xs">
-                    Metadata
-                  </Badge>
-                </h4>
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div>
-                    <span className="text-muted-foreground">
-                      Created:
-                    </span>{" "}
-                    <span className="font-mono">
-                      {formatDate(messageData.createdAt)}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="text-muted-foreground">
-                      Last updated:
-                    </span>{" "}
-                    <span className="font-mono">
-                      {formatDate(messageData.updatedAt)}
-                    </span>
-                  </div>
-                  <div className="col-span-2">
-                    <span className="text-muted-foreground">ID:</span>{" "}
-                    <span className="font-mono text-xs">
-                      {messageData._id}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            )}
-
             {/* Form Actions */}
             <div className="flex justify-end gap-3 pt-4 border-t">
               <Button
@@ -429,7 +369,8 @@ export default function EditLeadershipMessageModal({
                 {isLoading && (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 )}
-                Update {activeTab === "chairman" ? "Chairman" : "CEO"}{" "}
+                Create{" "}
+                {activeTab === "chairman" ? "Chairman" : "CEO"}{" "}
                 Message
               </Button>
             </div>
