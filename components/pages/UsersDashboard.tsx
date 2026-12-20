@@ -1,7 +1,7 @@
 "use client";
 
 import React, { Suspense } from "react";
-import { UserManagementSystem } from "@/components/features/admin/UserManagementSystem";
+import { UserManagementSystem } from "@/components/admin-dashboard/users/UserManagementSystem";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function UsersDashboard() {

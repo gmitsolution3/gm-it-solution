@@ -18,7 +18,7 @@ function buildIdQuery(userId: string) {
   return query;
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
     const session = await auth.api.getSession({
       headers: await headers(),
@@ -38,28 +38,106 @@ export async function GET() {
       );
     }
 
+    const { searchParams } = new URL(req.url);
+    const page = Math.max(1, Number(searchParams.get("page")) || 1);
+    const limit = Math.min(50, Math.max(1, Number(searchParams.get("limit")) || 10));
+    const search = (searchParams.get("search") || "").trim();
+    const role = (searchParams.get("role") || "all").toLowerCase();
+    const status = (searchParams.get("status") || "all").toLowerCase();
+    const sortParam = searchParams.get("sort") || "newest";
+
+    const andConditions: Record<string, any>[] = [];
+
+    if (search) {
+      const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(escaped, "i");
+      andConditions.push({ $or: [{ name: regex }, { email: regex }] });
+    }
+
+    if (role !== "all") {
+      if (role === "user") {
+        andConditions.push({
+          $or: [
+            { role: "user" },
+            { role: { $exists: false } },
+            { role: null },
+          ],
+        });
+      } else {
+        andConditions.push({ role });
+      }
+    }
+
+    if (status === "banned") {
+      andConditions.push({ banned: true });
+    } else if (status === "active") {
+      andConditions.push({
+        banned: { $ne: true },
+        role: { $in: ["admin", "moderator"] },
+      });
+    } else if (status === "pending") {
+      andConditions.push({
+        banned: { $ne: true },
+        $or: [
+          { role: "user" },
+          { role: { $exists: false } },
+          { role: null },
+        ],
+      });
+    }
+
+    const filter = andConditions.length > 0 ? { $and: andConditions } : {};
+
+    const sortStage: Record<string, 1 | -1> =
+      sortParam === "oldest"
+        ? { createdAt: 1 }
+        : sortParam === "name-asc"
+          ? { name: 1, createdAt: -1 }
+          : sortParam === "name-desc"
+            ? { name: -1, createdAt: -1 }
+            : { createdAt: -1 };
+
     const db = await getDB();
-    const users = await db
-      .collection("user")
-      .find({})
-      .project({
-        id: 1,
-        _id: 1,
-        name: 1,
-        email: 1,
-        emailVerified: 1,
-        role: 1,
-        phone: 1,
-        banned: 1,
-        banReason: 1,
-        banExpires: 1,
-        image: 1,
-        imagePublicId: 1,
-        createdAt: 1,
-        updatedAt: 1,
-      })
-      .sort({ createdAt: -1 })
-      .toArray();
+    const userCol = db.collection("user");
+
+    const [
+      filteredTotal,
+      users,
+      totalAll,
+      adminsCount,
+      moderatorsCount,
+      bannedCount,
+    ] = await Promise.all([
+      userCol.countDocuments(filter),
+      userCol
+        .find(filter)
+        .project({
+          id: 1,
+          _id: 1,
+          name: 1,
+          email: 1,
+          emailVerified: 1,
+          role: 1,
+          phone: 1,
+          banned: 1,
+          banReason: 1,
+          banExpires: 1,
+          image: 1,
+          imagePublicId: 1,
+          createdAt: 1,
+          updatedAt: 1,
+        })
+        .sort(sortStage)
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .toArray(),
+      userCol.countDocuments({}),
+      userCol.countDocuments({ role: "admin" }),
+      userCol.countDocuments({ role: "moderator" }),
+      userCol.countDocuments({ banned: true }),
+    ]);
+
+    const totalPages = Math.max(1, Math.ceil(filteredTotal / limit));
 
     const formattedUsers = users.map((u) => ({
       id: u.id || u._id.toString(),
@@ -88,7 +166,19 @@ export async function GET() {
 
     return NextResponse.json({
       users: formattedUsers,
-      total: formattedUsers.length,
+      total: filteredTotal,
+      meta: {
+        page,
+        limit,
+        total: filteredTotal,
+        totalPages,
+      },
+      stats: {
+        total: totalAll,
+        admins: adminsCount,
+        moderators: moderatorsCount,
+        banned: bannedCount,
+      },
     });
   } catch (err: any) {
     console.error("Failed to fetch users:", err);
