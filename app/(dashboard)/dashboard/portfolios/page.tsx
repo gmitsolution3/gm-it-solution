@@ -502,40 +502,83 @@ function PortfolioPageContent() {
 
         {/* Summary Strip */}
         <div className="grid gap-4 sm:grid-cols-3">
-          <Card className="rounded-2xl border border-line bg-surface-card p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-subtle">
-                Matching Projects
-              </span>
-              <FolderKanban className="h-4 w-4 text-brand" />
+          <Card className="rounded-2xl border border-line bg-surface-card p-5 gap-0">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-medium text-subtle">
+                  Matching Projects
+                </p>
+                <p className="mt-2 font-heading text-3xl font-bold tracking-tight text-heading tabular-nums">
+                  {meta.total}
+                </p>
+              </div>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/15 bg-brand/10 text-brand">
+                <FolderKanban className="h-5 w-5" />
+              </div>
             </div>
-            <p className="mt-2 font-heading text-2xl font-semibold text-heading tabular-nums">
-              {meta.total}
+            <p className="mt-3 text-xs text-subtle tabular-nums">
+              Showing {portfolioList.length} on page {meta.page} of{" "}
+              {meta.totalPages}
             </p>
           </Card>
 
-          <Card className="rounded-2xl border border-line bg-surface-card p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-subtle">
-                Featured Projects
-              </span>
-              <Star className="h-4 w-4 text-amber-500" />
+          <Card className="rounded-2xl border border-line bg-surface-card p-5 gap-0">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-medium text-subtle">
+                  Featured Projects
+                </p>
+                <div className="mt-2 flex items-baseline gap-1.5">
+                  <span className="font-heading text-3xl font-bold tracking-tight text-heading tabular-nums">
+                    {meta.featuredCount ??
+                      portfolioList.filter((p) => p.featured).length}
+                  </span>
+                  <span className="text-sm font-medium text-subtle tabular-nums">
+                    / 6
+                  </span>
+                </div>
+              </div>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-500">
+                <Star className="h-5 w-5" />
+              </div>
             </div>
-            <p className="mt-2 font-heading text-2xl font-semibold text-heading tabular-nums">
-              {meta.featuredCount ??
-                portfolioList.filter((p) => p.featured).length}
-            </p>
+            <div className="mt-3 flex items-center gap-2">
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-card-2">
+                <div
+                  className="h-full rounded-full bg-amber-500 transition-[width] duration-300"
+                  style={{
+                    width: `${Math.min(
+                      100,
+                      Math.round(
+                        (((meta.featuredCount ??
+                          portfolioList.filter((p) => p.featured).length) /
+                          6) *
+                          100),
+                      ),
+                    )}%`,
+                  }}
+                />
+              </div>
+              <span className="text-[11px] font-medium text-subtle whitespace-nowrap">
+                Home showcase
+              </span>
+            </div>
           </Card>
 
-          <Card className="rounded-2xl border border-line bg-surface-card p-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-subtle">
-                Categories
-              </span>
-              <Layers className="h-4 w-4 text-brand" />
+          <Card className="rounded-2xl border border-line bg-surface-card p-5 gap-0">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-medium text-subtle">Categories</p>
+                <p className="mt-2 font-heading text-3xl font-bold tracking-tight text-heading tabular-nums">
+                  {categories.length}
+                </p>
+              </div>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/15 bg-brand/10 text-brand">
+                <Layers className="h-5 w-5" />
+              </div>
             </div>
-            <p className="mt-2 font-heading text-2xl font-semibold text-heading tabular-nums">
-              {categories.length}
+            <p className="mt-3 text-xs text-subtle">
+              Active portfolio classifications
             </p>
           </Card>
         </div>
